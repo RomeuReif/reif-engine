@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 0.8.0 LANGUAGES C CXX)
+project(engine_survival VERSION 0.9.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -209,4 +209,20 @@ if(BUILD_TESTING)
         add_test(NAME network_two_clients_persistence_economy
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/network.py" "$<TARGET_FILE:reifnet>")
     endif()
+endif()
+
+add_executable(reifmcp src/mcp/main.cpp src/survival/project.cpp src/survival/session.cpp)
+target_include_directories(reifmcp PRIVATE src)
+target_link_libraries(reifmcp PRIVATE engine_runtime)
+if(ENGINE_VIDEO)
+    target_sources(reifmcp PRIVATE src/survival/view.cpp)
+    target_compile_definitions(reifmcp PRIVATE ENGINE_WITH_VIDEO)
+    target_link_libraries(reifmcp PRIVATE SDL3::SDL3-static)
+endif()
+install(TARGETS reifmcp RUNTIME DESTINATION .)
+if(BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME mcp_transaction_gate_replay
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mcp.py" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/survival" "${CMAKE_CURRENT_BINARY_DIR}/mcp-evidence" "${ENGINE_VIDEO}")
+    set_tests_properties(mcp_transaction_gate_replay PROPERTIES TIMEOUT 30)
 endif()

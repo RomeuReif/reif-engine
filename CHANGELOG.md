@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.9.0 · MCP transacional
+
+- Servidor stdio nativo para edição, replay, capturas, estado e relatório de validação.
+- Aceitação automatizada muda o custo do portão de um para dois cristais e testa backup, conflito e reversão.
+
 ## 0.8.0 · Servidor dedicado
 
 - Servidor TCP autoritativo, replicação por snapshot, persistência atômica e reposição de loot.

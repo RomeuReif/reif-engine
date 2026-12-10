@@ -1,0 +1,5 @@
+{
+  "schemaVersion":1,
+  "steps":[{"ticks":12,"forward":1},{"ticks":1,"interact":true},{"ticks":108,"forward":1},{"ticks":1,"interact":true}],
+  "assert":{"tick":122,"x":552,"y":224,"supply":1,"extracted":false,"dead":false,"events":["loot_collected","extraction_denied"]}
+}
