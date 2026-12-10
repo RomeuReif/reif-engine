@@ -1,0 +1,13 @@
+[
+  {"op":"wait","ticks":27},
+  {"op":"use","target":"infected","expectEvent":"npc_hit"},
+  {"op":"assert","path":"/objects/crate/exists","equals":false},
+  {"op":"use","target":"infected","expectEvent":"npc_defeated"},
+  {"op":"assert","path":"/objects/crate/exists","equals":true},
+  {"op":"assert","path":"/objects/crate/spawnTick","equals":27},
+  {"op":"checkpoint","name":"death-and-spawn"},
+  {"op":"move","dx":4.45,"dz":0},
+  {"op":"use","target":"crate","expectEvent":"item_collected"},
+  {"op":"move","dx":-0.85,"dz":-0.3},
+  {"op":"use","target":"radio","expectEvent":"mission_completed"}
+]

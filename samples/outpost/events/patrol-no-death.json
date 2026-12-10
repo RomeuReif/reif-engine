@@ -1,0 +1,10 @@
+[
+  {"op":"assert","path":"/objects/crate/exists","equals":false},
+  {"op":"checkpoint","name":"start"},
+  {"op":"wait","ticks":27},
+  {"op":"checkpoint","name":"patrol"},
+  {"op":"assert","path":"/objects/infected/alive","equals":true},
+  {"op":"assert","path":"/objects/crate/exists","equals":false},
+  {"op":"wait","ticks":600},
+  {"op":"assert","path":"/objects/crate/exists","equals":false}
+]

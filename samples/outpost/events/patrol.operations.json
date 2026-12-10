@@ -1,0 +1,7 @@
+[
+  {"op":"add","id":"infected","label":"Infectado em patrulha","asset":"infectado.obj","position":[-4.4,0,-1.05]},
+  {"op":"transform","entity":"infected","interaction":"npc","npc":{"hitPoints":2,"speed":2,"patrol":[[-4.8,-1.15],[-4.15,-1.65],[-4.25,-2.1]]}},
+  {"op":"add","id":"crate","label":"Engradado","asset":"suprimentos.obj","position":[0.6,0,-1.05]},
+  {"op":"transform","entity":"crate","interaction":"item","rules":{"grantsItem":"supply"},"spawn":{"afterDeath":"infected","offset":[5,0,0]}},
+  {"op":"transform","entity":"radio","rules":{"requiresItem":"supply"}}
+]

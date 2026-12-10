@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.9.0 · Patrulha e loot por evento
+
+- NPCs locais com patrulha, derrota por interação e drops condicionados em ticks fixos.
+- Replays do Studio registram checkpoints e provam o atraso exato via MCP.
+
 ## 1.8.0 · Regras de interação no Studio
 
 - Inventário tipado, dependências entre objetos e bloqueios desativados por itens consumíveis.

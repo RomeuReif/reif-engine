@@ -305,7 +305,7 @@ void Viewport::draw(const Document& doc,const ViewState& view) {
     std::vector<std::vector<Vec>> transformed;
     for(int i=0;i<int(scene.entities.size());++i) {
         auto& world=transformed.emplace_back();
-        if(view.session && view.session->collected()[i]) continue;
+        if(view.session && !view.session->visible(i)) continue;
         const auto& model=i==scene.actor?skinned.vertices:scene.meshes[i].vertices;
         const auto& entity=scene.entities[i];
         const auto orient=euler(entity.rotation);
@@ -456,7 +456,7 @@ void Viewport::draw(const Document& doc,const ViewState& view) {
         }
         for(int i=0;i<int(scene.entities.size());++i) {
             const auto& e=scene.entities[i];
-            if(e.interaction==Interaction::none || session.collected()[i]) continue;
+            if(e.interaction==Interaction::none || !session.visible(i)) continue;
             const auto p=map(e.position);
             box(renderer_,p.x-2,p.y-2,5,5,e.interaction==Interaction::door?muted:gold);
         }

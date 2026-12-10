@@ -1,0 +1,7 @@
+[
+  {"op":"add","id":"npc","label":"Infectado","asset":"infectado.obj","position":[-4.3,0,-1.65]},
+  {"op":"transform","entity":"npc","interaction":"npc","npc":{"hitPoints":1}},
+  {"op":"add","id":"loot_bag","label":"Bolsa de suprimentos","asset":"suprimentos.obj","position":[-4.3,0,-1.65],"scale":0.7},
+  {"op":"transform","entity":"loot_bag","interaction":"item","rules":{"grantsItem":"supply"},"spawn":{"afterDeath":"npc","delayTicks":300}},
+  {"op":"transform","entity":"radio","rules":{"requiresItem":"supply"}}
+]

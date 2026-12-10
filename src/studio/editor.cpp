@@ -59,10 +59,18 @@ public:
         view.focusX=actor.position.x;
         view.focusZ=actor.position.z;
         session_.emplace(doc.scene);
+        tickProgress_=0;
         actor.position.y=0;
         view.session=&*session_;
         view.firstPerson=false;
         view.status="WASD MOVER | F5 VOLTAR AO EDITOR";
+    }
+
+    bool advancePlaytest(float dt) {
+        tickProgress_+=dt*PlaySession::tickRate;
+        const int ticks=int(tickProgress_);
+        tickProgress_-=ticks;
+        return session_->advance(doc.scene,ticks);
     }
 
     void walk(const bool* keys,float dt) {
@@ -290,6 +298,8 @@ public:
                 else if(event=="item_collected") view.status="ITEM COLETADO";
                 else if(event=="container_opened") view.status="CONTEUDO COLETADO";
                 else if(event=="container_already_open") view.status="RECIPIENTE JA ABERTO";
+                else if(event=="npc_hit") view.status="ALVO ATINGIDO";
+                else if(event=="npc_defeated") view.status="ALVO DERROTADO";
                 else if(event=="hazard_extinguished") view.status="FOGO APAGADO";
                 else if(event=="mission_already_completed") view.status="RESGATE JA CONFIRMADO";
                 else view.status="SEM INTERACAO PROXIMA";
@@ -404,6 +414,7 @@ public:
 private:
     std::vector<Json> undo_,redo_;
     std::optional<PlaySession> session_;
+    float tickProgress_=0;
     std::string parentTarget_;
     Vec dragOrigin_,dragRotation_,dragMouse_,dragScreen_;
     float dragSize_{};
@@ -610,7 +621,8 @@ void editor(Document doc) {
         if(work.view.playtest) {
             const bool wasMoving=work.view.animated;
             work.walk(SDL_GetKeyboardState(nullptr),dt);
-            dirty=dirty || wasMoving!=work.view.animated;
+            const bool worldChanged=work.advancePlaytest(dt);
+            dirty=dirty || worldChanged || wasMoving!=work.view.animated;
         }
         if(work.view.animated) work.view.time+=dt;
         previous=now;

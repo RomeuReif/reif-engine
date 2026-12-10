@@ -1,5 +1,7 @@
 #pragma once
 #include <array>
+#include <cstdint>
+#include <optional>
 #include <cmath>
 #include <filesystem>
 #include <nlohmann/json.hpp>
@@ -45,10 +47,21 @@ struct Rig { Mesh mesh; std::vector<Bone> bones; std::vector<Weights> weights; }
 struct Skinned { std::vector<Vec> vertices, joints; };
 Skinned skin(const Rig& rig, const std::vector<Vec>& pose);
 struct CollisionBox { Vec lo, hi; };
-enum class Interaction { none, door, supply, radio, item, container, hazard };
+enum class Interaction { none, door, supply, radio, item, container, hazard, npc };
 struct InteractionRules {
     std::string requiresItem, grantsItem, requiresEntity;
     bool consumeRequiredItem=false;
+};
+struct NpcRules {
+    int hitPoints=1;
+    float speed=1.5f;
+    std::vector<Vec> patrol;
+};
+struct DropRule {
+    std::string afterDeath;
+    int delayTicks=0;
+    Vec offset;
+    int source=-1;
 };
 struct Entity {
     std::string id, label, asset;
@@ -62,6 +75,8 @@ struct Entity {
     Color lightColor{};
     int parent=-1;
     InteractionRules rules;
+    std::optional<NpcRules> npc;
+    std::optional<DropRule> drop;
 };
 struct Scene {
     std::string id;
@@ -87,17 +102,34 @@ public:
     int nearby(const Scene& scene) const;
     std::string interact(Scene& scene,const std::string& target={});
     Json state(const Scene& scene) const;
+    bool advance(Scene& scene,int ticks);
+    static constexpr int tickRate=60;
+    bool visible(int index) const;
+    std::int64_t tick() const { return tick_; }
     bool motion(Scene& scene,Vec displacement,bool crouching=false) const;
     const std::vector<Collider>& colliders() const { return colliders_; }
-    const std::vector<bool>& collected() const { return collected_; }
     int supplies() const { return supplies_; }
     bool finished() const { return complete_; }
     bool doorOpen(int value) const { return opened_[value]; }
 private:
+    struct NpcState {
+        int health=0;
+        std::size_t waypoint=0;
+        std::int64_t deathTick=-1;
+    };
+    struct DropState {
+        std::int64_t spawnTick=-1;
+    };
     bool inReach(const Scene& scene,int index) const;
+    bool spawnDue(Scene& scene);
+    std::string hitNpc(Scene& scene,int id);
     std::vector<Entity> authored_;
     std::vector<Collider> colliders_;
     std::vector<bool> opened_,collected_;
+    std::vector<NpcState> npcs_;
+    std::vector<DropState> drops_;
+    std::vector<int> npcIndices_,dropIndices_;
+    std::int64_t tick_=0;
     Json inventory_=Json::object();
     int supplies_=0;
     bool complete_=false;

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.8.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.9.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -313,4 +313,12 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "$<TARGET_FILE:reifmcp>" "$<TARGET_FILE:studio>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
             "${CMAKE_CURRENT_BINARY_DIR}/studio-rules-evidence" "${ENGINE_VIDEO}")
     set_tests_properties(mcp_studio_inventory_conditions_and_collision PROPERTIES TIMEOUT 40)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME mcp_studio_npc_patrol_and_timed_drops
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/studio_events.py"
+            "$<TARGET_FILE:reifmcp>" "$<TARGET_FILE:studio>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
+            "${CMAKE_CURRENT_BINARY_DIR}/studio-events-evidence" "${ENGINE_VIDEO}")
+    set_tests_properties(mcp_studio_npc_patrol_and_timed_drops PROPERTIES TIMEOUT 40)
 endif()

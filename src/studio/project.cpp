@@ -255,6 +255,7 @@ Scene parse(const Json& j,const fs::path& base) {
         else if(use=="item") e.interaction=Interaction::item;
         else if(use=="container") e.interaction=Interaction::container;
         else if(use=="hazard") e.interaction=Interaction::hazard;
+        else if(use=="npc") e.interaction=Interaction::npc;
         else if(!use.empty()) throw std::runtime_error("invalid interaction: "+use);
         if(row.contains("rules")) {
             const auto& rules=row.at("rules");
@@ -274,10 +275,37 @@ Scene parse(const Json& j,const fs::path& base) {
             throw std::runtime_error("grantsItem requires an item or container: "+e.id);
         if(kind==Interaction::hazard && (!e.solid || e.rules.requiresItem.empty() || !e.rules.consumeRequiredItem))
             throw std::runtime_error("hazard requires collision and a consumable: "+e.id);
-        if(e.rules.consumeRequiredItem && (e.rules.requiresItem.empty() || kind==Interaction::door))
+        if(e.rules.consumeRequiredItem && (e.rules.requiresItem.empty() || (kind==Interaction::door || kind==Interaction::npc)))
             throw std::runtime_error("consumption requires a required item and a single-use interaction: "+e.id);
         if((kind==Interaction::none || kind==Interaction::supply) && row.contains("rules"))
             throw std::runtime_error("rules require a supported gameplay interaction: "+e.id);
+        if(row.contains("npc")) {
+            const auto& npc=row.at("npc");
+            if(kind!=Interaction::npc || !npc.is_object() || e.solid)
+                throw std::runtime_error("npc settings require a non-solid NPC: "+e.id);
+            NpcRules config;
+            config.hitPoints=integer(npc.value("hitPoints",Json(1)),1,16,"npc.hitPoints");
+            config.speed=number(npc.value("speed",Json(1.5f)),.1f,5,"npc.speed");
+            const auto patrol=npc.value("patrol",Json::array());
+            if(!patrol.is_array() || patrol.size()>24 || patrol.size()==1)
+                throw std::runtime_error("NPC patrol needs zero or 2 to 24 waypoints: "+e.id);
+            const auto upper=terrain.origin+(terrain.n-1)*terrain.step;
+            for(const auto& waypoint:patrol) {
+                array(waypoint,2,2,"NPC waypoint [x,z]");
+                config.patrol.push_back({number(waypoint[0],terrain.origin+.26f,upper-.26f,"waypoint.x"),
+                                         e.position.y,number(waypoint[1],terrain.origin+.26f,upper-.26f,"waypoint.z")});
+            }
+            e.npc=std::move(config);
+        } else if(kind==Interaction::npc) throw std::runtime_error("NPC requires npc settings: "+e.id);
+        if(row.contains("spawn")) {
+            const auto& spawn=row.at("spawn");
+            if(kind!=Interaction::item || !spawn.is_object() || e.lightRadius>0)
+                throw std::runtime_error("spawn rules require an unlit item: "+e.id);
+            const auto afterDeath=label(spawn.at("afterDeath"));
+            const auto delay=integer(spawn.value("delayTicks",Json(0)),0,3600,"spawn.delayTicks");
+            const auto offset=vector(spawn.value("offset",Json::array({0,0,0})),-32,32,"spawn.offset");
+            e.drop=DropRule{afterDeath,delay,offset};
+        }
         if(e.interaction!=Interaction::none && e.asset=="@character")
             throw std::runtime_error("character cannot have an object interaction");
         if((e.interaction==Interaction::supply || e.interaction==Interaction::item) && e.solid)
@@ -318,13 +346,28 @@ Scene parse(const Json& j,const fs::path& base) {
     std::unordered_set<std::string> itemSources;
     for(const auto& e:scene.entities)
         if(!e.rules.grantsItem.empty()) itemSources.insert(e.rules.grantsItem);
-    for(const auto& e:scene.entities) {
+    for(auto& e:scene.entities) {
+        if(e.drop) {
+            auto& drop=*e.drop;
+            drop.source=int(entityIndex(objects,drop.afterDeath));
+            const auto& source=scene.entities[drop.source];
+            if(!source.npc) throw std::runtime_error("spawn source must be an NPC: "+drop.afterDeath);
+            const auto check=[&](Vec position) {
+                const auto p=position+drop.offset;
+                const auto hi=terrain.origin+(terrain.n-1)*terrain.step;
+                if(p.x<terrain.origin || p.x>hi || p.z<terrain.origin || p.z>hi)
+                    throw std::runtime_error("drop position outside terrain: "+e.id);
+            };
+            check(source.position);
+            for(const auto point:source.npc->patrol) check(point);
+        }
         if(!e.rules.requiresItem.empty() && !itemSources.contains(e.rules.requiresItem))
             throw std::runtime_error("required item has no source: "+e.rules.requiresItem);
         if(e.rules.requiresEntity.empty()) continue;
         const auto& target=scene.entities[entityIndex(objects,e.rules.requiresEntity)];
         if(target.id==e.id || (target.interaction!=Interaction::door && target.interaction!=Interaction::container &&
-           target.interaction!=Interaction::hazard && target.interaction!=Interaction::radio))
+           target.interaction!=Interaction::hazard && target.interaction!=Interaction::radio &&
+           target.interaction!=Interaction::npc))
             throw std::runtime_error("invalid required entity: "+e.rules.requiresEntity);
     }
     // Check reachability of the authored rule graph independently of level geometry.
@@ -336,7 +379,8 @@ Scene parse(const Json& j,const fs::path& base) {
             if(e.interaction==Interaction::none || unlocked.contains(e.id)) continue;
             const auto& rule=e.rules;
             if((!rule.requiresItem.empty() && !granted.contains(rule.requiresItem)) ||
-               (!rule.requiresEntity.empty() && !unlocked.contains(rule.requiresEntity))) continue;
+               (!rule.requiresEntity.empty() && !unlocked.contains(rule.requiresEntity)) ||
+               (e.drop && !unlocked.contains(e.drop->afterDeath))) continue;
             unlocked.insert(e.id);
             if(!rule.grantsItem.empty()) granted.insert(rule.grantsItem);
             progress=true;
@@ -444,7 +488,7 @@ void mutate(Json& data,const Scene& before,const Json& op) {
         }
         const auto original=entity;
         bool changed=false;
-        for(const char* key:{"position","rotation","scale","solid","collisionBoxes","interaction","swing","light","rules"}) {
+        for(const char* key:{"position","rotation","scale","solid","collisionBoxes","interaction","swing","light","rules","npc","spawn"}) {
             if(op.contains(key)) { entity[key]=op.at(key); changed=true; }
         }
         if(!changed) throw std::runtime_error("transform needs at least one supported property");

@@ -1,0 +1,21 @@
+[
+  {"op":"wait","ticks":12},
+  {"op":"use","target":"loot_bag","expectEvent":"target_unavailable"},
+  {"op":"use","target":"npc","expectEvent":"npc_defeated"},
+  {"op":"assert","path":"/objects/npc/deathTick","equals":12},
+  {"op":"assert","path":"/objects/loot_bag/exists","equals":false},
+  {"op":"checkpoint","name":"death"},
+  {"op":"wait","ticks":299},
+  {"op":"assert","path":"/objects/loot_bag/exists","equals":false},
+  {"op":"checkpoint","name":"before"},
+  {"op":"wait","ticks":1},
+  {"op":"assert","path":"/objects/loot_bag/spawnTick","equals":312},
+  {"op":"assert","path":"/objects/loot_bag/exists","equals":true},
+  {"op":"checkpoint","name":"spawn"},
+  {"op":"use","target":"npc","expectEvent":"target_unavailable"},
+  {"op":"use","target":"loot_bag","expectEvent":"item_collected"},
+  {"op":"use","target":"loot_bag","expectEvent":"target_unavailable"},
+  {"op":"assert","path":"/player/inventory/supply","equals":1},
+  {"op":"move","dx":1.8,"dz":-0.4},
+  {"op":"use","target":"radio","expectEvent":"mission_completed"}
+]

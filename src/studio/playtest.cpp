@@ -6,13 +6,80 @@
 namespace studio {
 PlaySession::PlaySession(Scene& scene)
     : authored_(scene.entities),colliders_(buildColliders(scene)),
-      opened_(scene.entities.size()),collected_(scene.entities.size()) {}
+      opened_(scene.entities.size()),collected_(scene.entities.size()),
+      npcs_(scene.entities.size()),drops_(scene.entities.size()) {
+    for(int i=0;i<int(scene.entities.size());++i) {
+        const auto& e=scene.entities[i];
+        if(e.npc) { npcIndices_.push_back(i); npcs_[i].health=e.npc->hitPoints; }
+        if(e.drop) dropIndices_.push_back(i);
+    }
+}
 
 void PlaySession::restore(Scene& scene) const { scene.entities=authored_; }
 
+bool PlaySession::visible(int index) const {
+    return !collected_[index] && (!authored_[index].drop || drops_[index].spawnTick>=0);
+}
+
+bool PlaySession::spawnDue(Scene& scene) {
+    bool spawned=false;
+    for(const int id:dropIndices_) {
+        auto& state=drops_[id];
+        if(state.spawnTick>=0) continue;
+        auto& entity=scene.entities[id];
+        const auto& rule=*entity.drop;
+        const auto death=npcs_[rule.source].deathTick;
+        if(death<0 || tick_-death<rule.delayTicks) continue;
+        entity.position=scene.entities[rule.source].position+rule.offset;
+        state.spawnTick=tick_;
+        spawned=true;
+    }
+    return spawned;
+}
+
+std::string PlaySession::hitNpc(Scene& scene,int id) {
+    auto& npc=npcs_[id];
+    if(--npc.health>0) return "npc_hit";
+    npc.deathTick=tick_;
+    opened_[id]=true;
+    scene.entities[id].rotation={0,scene.entities[id].rotation.y,87};
+    spawnDue(scene);
+    return "npc_defeated";
+}
+
+bool PlaySession::advance(Scene& scene,int ticks) {
+    bool changed=false;
+    for(int step=0;step<ticks;++step) {
+        ++tick_;
+        for(const int id:npcIndices_) {
+            auto& npc=npcs_[id];
+            auto& entity=scene.entities[id];
+            const auto& rules=*entity.npc;
+            if(npc.health==0 || rules.patrol.empty()) continue;
+            auto to=rules.patrol[npc.waypoint]-entity.position;
+            to.y=0;
+            const auto distance=std::hypot(to.x,to.z);
+            const float travel=rules.speed/float(tickRate);
+            if(distance<=travel*.5f) {
+                npc.waypoint=(npc.waypoint+1)%rules.patrol.size();
+                continue;
+            }
+            const auto delta=to*(std::min(distance,travel)/distance);
+            const auto next=moveCharacter(scene.terrain,colliders_,entity.position,delta);
+            const auto actual=next-entity.position;
+            if(dot(actual,actual)<.00000001f) continue;
+            entity.position=next;
+            entity.rotation.y=std::atan2(actual.x,actual.z)*57.2957795f;
+            changed=true;
+        }
+        changed=spawnDue(scene) || changed;
+    }
+    return changed;
+}
+
 bool PlaySession::inReach(const Scene& scene,int index) const {
     const auto& e=scene.entities[index];
-    if(e.interaction==Interaction::none || collected_[index]) return false;
+    if(e.interaction==Interaction::none || !visible(index) || (e.npc && npcs_[index].health==0)) return false;
     const auto eye=scene.worldPoint(scene.actor,{0,1.15f,0});
     const auto object=scene.worldPoint(index,{e.interaction==Interaction::door?.57f:0.f,.92f,0});
     return std::hypot(object.x-eye.x,object.z-eye.z)<1.85f &&
@@ -104,6 +171,7 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
             if(kind==Interaction::item) collected_[id]=true;
             else opened_[id]=true;
             return kind==Interaction::item?"item_collected":"container_opened";
+        case Interaction::npc: return hitNpc(scene,id);
         case Interaction::hazard:
             consume();
             e.solid=false;
@@ -130,9 +198,28 @@ Json PlaySession::state(const Scene& scene) const {
             default: break;
         }
         if(status) objects[e.id]={{"state",status},{"solid",e.solid}};
+        if(e.npc || e.drop) {
+            const auto p=scene.worldPoint(int(i),{});
+            const Json pos={p.x,p.y,p.z};
+            auto& object=objects[e.id];
+            if(e.npc) {
+                const auto& npc=npcs_[i];
+                object={{"state",npc.health>0?"alive":"defeated"},{"alive",npc.health>0},
+                        {"health",npc.health},{"position",pos},{"waypoint",npc.waypoint},
+                        {"deathTick",npc.deathTick>=0?Json(npc.deathTick):Json(nullptr)}};
+            } else {
+                const auto spawn=drops_[i].spawnTick;
+                const auto death=npcs_[e.drop->source].deathTick;
+                object["exists"]=spawn>=0;
+                object["visible"]=visible(int(i));
+                object["position"]=spawn>=0?pos:Json(nullptr);
+                object["spawnTick"]=spawn>=0?Json(spawn):Json(nullptr);
+                if(spawn<0) object["state"]=death>=0?"scheduled":"pending";
+            }
+        }
     }
     const auto position=scene.worldPoint(scene.actor,{});
-    return {{"player",{{"inventory",inventory_},{"position",{position.x,position.y,position.z}}}},
+    return {{"tick",tick_},{"player",{{"inventory",inventory_},{"position",{position.x,position.y,position.z}}}},
             {"objects",objects},{"complete",complete_}};
 }
 
@@ -152,6 +239,7 @@ Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
         throw std::runtime_error("playtest script needs between 1 and 256 steps");
     auto steps=Json::array();
     auto checks=Json::array();
+    auto checkpoints=Json::object();
     bool passed=true;
     auto coord=[](const Json& data,const char* key) {
         const auto value=data.at(key).get<float>();
@@ -167,6 +255,17 @@ Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
             if(!std::isfinite(yaw) || std::abs(yaw)>180) throw std::runtime_error("invalid playtest yaw");
             scene.entities[scene.actor].rotation.y=yaw;
         } else if(op=="use") result["event"]=play.interact(scene,step.value("target",std::string{}));
+        else if(op=="wait") {
+            const auto& count=step.at("ticks");
+            if(!count.is_number_integer() || count<1 || count>7200-play.tick())
+                throw std::runtime_error("replay wait exceeds tick budget");
+            play.advance(scene,count.get<int>());
+        }
+        else if(op=="checkpoint") {
+            const auto name=step.at("name").get<std::string>();
+            if(name.empty() || checkpoints.contains(name)) throw std::runtime_error("invalid replay checkpoint");
+            checkpoints[name]=play.state(scene);
+        }
         else if(op=="assert") {
             const auto pointer=Json::json_pointer(step.at("path").get<std::string>());
             const auto snapshot=play.state(scene);
@@ -188,8 +287,9 @@ Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
         check("expectBlocked","blocked");
         const auto pos=scene.entities[scene.actor].position;
         result["position"]={pos.x,scene.terrain.height(pos.x,pos.z)+pos.y,pos.z};
+        result["tick"]=play.tick();
         steps.push_back(std::move(result));
     }
-    return {{"ok",passed},{"supplies",play.supplies()},{"complete",play.finished()},{"steps",steps},{"checks",checks},{"state",play.state(scene)}};
+    return {{"ok",passed},{"supplies",play.supplies()},{"complete",play.finished()},{"steps",steps},{"checks",checks},{"checkpoints",checkpoints},{"state",play.state(scene)}};
 }
 }

@@ -1,0 +1,6 @@
+newmtl skin
+Kd 0.40 0.53 0.39
+newmtl cloth
+Kd 0.24 0.29 0.37
+newmtl shoes
+Kd 0.19 0.17 0.15
