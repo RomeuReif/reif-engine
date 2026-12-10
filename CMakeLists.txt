@@ -1,0 +1,126 @@
+cmake_minimum_required(VERSION 3.24)
+project(engine_survival VERSION 0.5.0 LANGUAGES C CXX)
+
+include(FetchContent)
+include(CTest)
+
+option(ENGINE_VIDEO "Build the SDL3 window and software capture" ON)
+set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(nlohmann_json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
+add_library(engine_runtime STATIC src/runtime.cpp)
+target_compile_features(engine_runtime PUBLIC cxx_std_20)
+target_link_libraries(engine_runtime PUBLIC nlohmann_json::nlohmann_json)
+
+add_executable(engine src/main.cpp)
+target_link_libraries(engine PRIVATE engine_runtime)
+
+if(ENGINE_VIDEO)
+    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+    set(SDL_STATIC ON CACHE BOOL "" FORCE)
+    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(SDL3
+        URL https://www.libsdl.org/release/SDL3-3.2.28.tar.gz
+        URL_HASH SHA256=1330671214d146f8aeb1ed399fc3e081873cdb38b5189d1f8bb6ab15bbc04211
+    )
+    FetchContent_MakeAvailable(SDL3)
+    target_sources(engine PRIVATE src/video.cpp)
+    target_compile_definitions(engine PRIVATE ENGINE_WITH_VIDEO)
+    target_link_libraries(engine PRIVATE SDL3::SDL3-static)
+endif()
+
+if(BUILD_TESTING)
+    set(scene "${CMAKE_CURRENT_SOURCE_DIR}/samples/movement/scene.json")
+    set(replay "${CMAKE_CURRENT_SOURCE_DIR}/samples/movement/replay.json")
+    add_test(NAME validate_scene COMMAND engine validate "${scene}")
+    add_test(NAME inspect_scene COMMAND engine inspect "${scene}")
+    set_tests_properties(inspect_scene PROPERTIES PASS_REGULAR_EXPRESSION "wall.center")
+    add_test(NAME replay_120_ticks COMMAND engine replay "${scene}" "${replay}")
+    add_test(NAME replay_repeat COMMAND engine replay "${scene}" "${replay}")
+    add_test(NAME reject_duplicate_entity
+        COMMAND "${CMAKE_COMMAND}"
+            "-DENGINE=$<TARGET_FILE:engine>"
+            "-DSCENE=${CMAKE_CURRENT_SOURCE_DIR}/tests/duplicate.json"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/reject.cmake"
+    )
+    if(ENGINE_VIDEO)
+        add_test(NAME render_replay
+            COMMAND engine replay "${scene}" "${replay}" --frame "${CMAKE_CURRENT_BINARY_DIR}/movement.bmp"
+        )
+    endif()
+endif()
+
+add_executable(survival src/survival/main.cpp src/survival/project.cpp src/survival/session.cpp)
+target_include_directories(survival PRIVATE src)
+target_link_libraries(survival PRIVATE engine_runtime)
+if(ENGINE_VIDEO)
+    target_sources(survival PRIVATE src/survival/view.cpp)
+    target_compile_definitions(survival PRIVATE ENGINE_WITH_VIDEO)
+    target_link_libraries(survival PRIVATE SDL3::SDL3-static)
+endif()
+
+if(BUILD_TESTING)
+    set(survival_sample "${CMAKE_CURRENT_SOURCE_DIR}/samples/survival")
+    foreach(case base danger consumables)
+        add_test(NAME survival_${case}
+            COMMAND survival replay "${survival_sample}/scene.json" "${survival_sample}/replay-${case}.json")
+    endforeach()
+    if(ENGINE_VIDEO)
+        add_test(NAME survival_first_person_capture
+            COMMAND survival frame "${survival_sample}/scene.json" "${CMAKE_CURRENT_BINARY_DIR}/valley.bmp")
+    endif()
+endif()
+install(TARGETS engine survival RUNTIME DESTINATION .)
+install(DIRECTORY samples DESTINATION .)
+if(BUILD_TESTING)
+    add_test(NAME survival_edit_and_play
+        COMMAND "${CMAKE_COMMAND}"
+            "-DPROGRAM=$<TARGET_FILE:survival>"
+            "-DSAMPLE=${survival_sample}"
+            "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/survival-patch-test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/survival_patch.cmake"
+    )
+endif()
+
+add_executable(studio src/studio/main.cpp src/studio/project.cpp src/studio/geometry.cpp src/studio/playtest.cpp)
+target_compile_features(studio PRIVATE cxx_std_20)
+target_link_libraries(studio PRIVATE nlohmann_json::nlohmann_json)
+if(ENGINE_VIDEO)
+    target_sources(studio PRIVATE src/studio/render.cpp src/studio/editor.cpp)
+    target_compile_definitions(studio PRIVATE ENGINE_WITH_VIDEO)
+    target_link_libraries(studio PRIVATE SDL3::SDL3-static)
+endif()
+if(BUILD_TESTING)
+    set(studio_sample "${CMAKE_CURRENT_SOURCE_DIR}/samples/studio")
+    add_test(NAME studio_validate COMMAND studio validate "${studio_sample}/scene.json")
+    add_test(NAME studio_authoring
+        COMMAND "${CMAKE_COMMAND}" "-DSTUDIO=$<TARGET_FILE:studio>"
+                "-DSAMPLE=${studio_sample}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/studio-authoring"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/studio.cmake")
+    if(ENGINE_VIDEO)
+        add_test(NAME studio_capture COMMAND studio capture "${studio_sample}/scene.json"
+                 "${CMAKE_CURRENT_BINARY_DIR}/studio-weights.bmp" weights 0.32)
+    endif()
+endif()
+install(TARGETS studio RUNTIME DESTINATION .)
+
+if(BUILD_TESTING)
+    add_test(NAME studio_valley_collision_and_rig
+        COMMAND "${CMAKE_COMMAND}" "-DSTUDIO=$<TARGET_FILE:studio>"
+                "-DSCENE=${CMAKE_CURRENT_SOURCE_DIR}/samples/valley/scene.json"
+                "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/valley-probe"
+                "-DVIDEO=${ENGINE_VIDEO}" "-DFRAME=${CMAKE_CURRENT_BINARY_DIR}/valley-crouch.bmp"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/valley.cmake")
+endif()
+
+if(BUILD_TESTING)
+    add_test(NAME studio_outpost_mission
+        COMMAND "${CMAKE_COMMAND}" "-DSTUDIO=$<TARGET_FILE:studio>"
+                "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
+                "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/outpost-proof" "-DVIDEO=${ENGINE_VIDEO}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/outpost.cmake")
+endif()

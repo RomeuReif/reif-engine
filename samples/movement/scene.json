@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "movement",
+  "width": 640,
+  "height": 360,
+  "movementPerTick": 4,
+  "entities": [
+    {"id":"player.main","role":"player","x":64,"y":104,"width":24,"height":24},
+    {"id":"wall.center","role":"solid","x":232,"y":72,"width":18,"height":136},
+    {"id":"exit.main","role":"exit","x":400,"y":210,"width":54,"height":60}
+  ]
+}

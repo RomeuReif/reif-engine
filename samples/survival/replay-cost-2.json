@@ -1,0 +1,9 @@
+{
+  "schemaVersion":1,
+  "steps":[
+    {"ticks":12,"forward":1},{"ticks":1,"interact":true},{"ticks":108,"forward":1},{"ticks":1,"interact":true},
+    {"ticks":26,"sideways":1},{"ticks":32,"forward":-1},{"ticks":1,"interact":true},
+    {"ticks":32,"forward":1},{"ticks":26,"sideways":-1},{"ticks":1,"interact":true},{"ticks":12,"interact":true}
+  ],
+  "assert":{"tick":240,"x":552,"y":224,"supply":0,"extracted":true,"dead":false,"events":["loot_collected","extraction_denied","loot_collected","extracted"]}
+}

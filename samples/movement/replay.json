@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {"ticks": 50, "actions": ["right"]},
+    {"ticks": 27, "actions": ["down"]},
+    {"ticks": 43, "actions": ["right"]}
+  ],
+  "expected": {"tick":120,"x":380,"y":212,"collisionTicks":14,"reachedExit":true}
+}

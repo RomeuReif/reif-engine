@@ -1,0 +1,13 @@
+# Como trabalhar neste repositório
+
+- Use C++20. O runtime continua independente de vídeo, do relógio real e de entrada física. O replay e o jogo interativo passam por World::step.
+- A engine base fica em src/runtime.*. Inspeção e edição da demo estão em src/survival/project.cpp. Regras da demo ficam em session.cpp. A apresentação consome estado do jogo em view.cpp.
+- Antes de editar conteúdo, rode survival capabilities e survival inspect. Preserve IDs. Use preview, apply e replay para regras tipadas.
+- Preserve ambos os projetos de exemplo. Um novo cenário deve incluir um replay que demonstra a mecânica principal.
+- Confirme mudanças com CTest. Para alterações de arte ou HUD, gere uma captura ou uma sequência gravada. stdout dos executáveis fica reservado para JSON.
+
+## Studio 3D
+
+- O Studio é um terceiro alvo CMake. Preserve os dois executáveis anteriores ao modificar sua integração.
+- Use `studio capabilities`, `inspect`, `preview`, `apply`, `pose`, `weights` e `capture` para provar alterações de cena. A interface do editor e a CLI compartilham a mesma validação e as mesmas operações.
+- Inclua uma captura de rig/pesos em mudanças que alterem o skinning. Identificadores anatômicos `.L` e `.R` são do personagem. Vértices guardam até quatro influências não negativas com soma de 1.

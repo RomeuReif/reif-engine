@@ -1,0 +1,8 @@
+{
+  "schemaVersion":1,
+  "steps":[
+    {"ticks":12,"sideways":-1},{"ticks":12,"forward":1},{"ticks":1,"interact":true},{"ticks":1,"drink":true},
+    {"ticks":12,"forward":1},{"ticks":1,"interact":true},{"ticks":1,"eat":true}
+  ],
+  "assert":{"hunger":100,"thirst":100,"water":0,"food":0,"events":["loot_collected","water_used","loot_collected","food_used"]}
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion":1,
+  "id":"linha-do-vale",
+  "width":768,
+  "height":480,
+  "movementPerTick":4,
+  "entities":[
+    {"id":"player.main","role":"player","x":72,"y":224,"width":16,"height":16},
+    {"id":"shed.north","role":"solid","x":267,"y":80,"width":44,"height":118},
+    {"id":"barrier.south","role":"solid","x":267,"y":263,"width":24,"height":67},
+    {"id":"storehouse","role":"solid","x":410,"y":104,"width":95,"height":60},
+    {"id":"fence.east","role":"solid","x":615,"y":172,"width":14,"height":166},
+    {"id":"extraction.radio","role":"exit","x":558,"y":219,"width":30,"height":34}
+  ],
+  "survival":{
+    "rules":{"extractionCost":1,"drainEvery":90,"enemySpeed":1,"sightRange":100,"contactDamage":20,"startingHealth":100,"startingHunger":80,"startingThirst":70},
+    "pickups":[
+      {"id":"crate.road","item":"supply","x":124,"y":227,"width":10,"height":10},
+      {"id":"crate.south","item":"supply","x":428,"y":331,"width":10,"height":10},
+      {"id":"bottle","item":"water","x":124,"y":176,"width":10,"height":10},
+      {"id":"ration","item":"food","x":172,"y":176,"width":10,"height":10},
+      {"id":"medical","item":"bandage","x":220,"y":176,"width":10,"height":10}
+    ],
+    "threats":[
+      {"id":"infected.orchard","x":141,"y":378,"width":14,"height":14},
+      {"id":"infected.north","x":474,"y":39,"width":14,"height":14}
+    ]
+  }
+}

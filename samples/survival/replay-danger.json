@@ -1,0 +1,5 @@
+{
+  "schemaVersion":1,
+  "steps":[{"ticks":34,"sideways":1},{"ticks":360}],
+  "assert":{"health":0,"dead":true,"extracted":false,"events":["infected_contact","infected_contact","infected_contact","infected_contact","infected_contact","died"]}
+}

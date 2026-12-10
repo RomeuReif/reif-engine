@@ -1,0 +1,126 @@
+#pragma once
+#include <array>
+#include <cmath>
+#include <filesystem>
+#include <nlohmann/json.hpp>
+#include <string>
+#include <vector>
+
+namespace studio {
+using Json = nlohmann::json;
+namespace fs = std::filesystem;
+
+struct Vec {
+    float x{}, y{}, z{};
+    constexpr Vec operator+(Vec b) const { return {x+b.x,y+b.y,z+b.z}; }
+    constexpr Vec operator-(Vec b) const { return {x-b.x,y-b.y,z-b.z}; }
+    constexpr Vec operator*(float s) const { return {x*s,y*s,z*s}; }
+};
+inline float dot(Vec a, Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z; }
+inline Vec cross(Vec a, Vec b) { return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x}; }
+inline Vec unit(Vec a) { const auto n=std::sqrt(dot(a,a)); return n>1e-7f?a*(1/n):Vec{}; }
+
+struct Rotation {
+    Vec x{1,0,0}, y{0,1,0}, z{0,0,1};
+    Vec apply(Vec v) const { return x*v.x+y*v.y+z*v.z; }
+    Rotation then(Rotation local) const { return {apply(local.x),apply(local.y),apply(local.z)}; }
+};
+Rotation euler(Vec degrees);
+
+struct Color { int r{},g{},b{}; };
+struct Face { std::array<int,3> vertices; Color color; };
+struct Mesh { std::vector<Vec> vertices; std::vector<Face> faces; };
+struct Terrain {
+    int n{};
+    float step{}, origin{};
+    std::vector<float> heights;
+    float height(float x, float z) const;
+    Mesh mesh() const;
+};
+
+struct Influence { int joint; float weight; };
+using Weights = std::vector<Influence>;
+struct Bone { std::string id; int parent; Vec bind; };
+struct Rig { Mesh mesh; std::vector<Bone> bones; std::vector<Weights> weights; };
+struct Skinned { std::vector<Vec> vertices, joints; };
+Skinned skin(const Rig& rig, const std::vector<Vec>& pose);
+struct CollisionBox { Vec lo, hi; };
+enum class Interaction { none, door, supply, radio };
+struct Entity {
+    std::string id, label, asset;
+    Vec position, rotation;
+    float scale;
+    bool solid{};
+    std::vector<CollisionBox> boxes;
+    Interaction interaction=Interaction::none;
+    float swing=90.f;
+    float lightRadius{},lightPower{};
+    Color lightColor{};
+};
+struct Scene {
+    std::string id;
+    Terrain terrain;
+    std::vector<Entity> entities;
+    std::vector<Mesh> meshes;
+    Rig rig;
+    std::vector<Vec> pose;
+    int actor{};
+    Vec worldPoint(int entity, Vec local) const;
+};
+struct Collider { Vec center, half; Rotation axes; int entity; };
+Vec colliderCorner(const Collider& box,int corner);
+float cameraClearance(Vec focus, Vec desired, const std::vector<Collider>& colliders,int ignore=-1);
+std::vector<Collider> buildColliders(const Scene& scene);
+Vec moveCharacter(const Terrain& terrain, const std::vector<Collider>& colliders,
+                  Vec local, Vec displacement, float radius=.26f, float height=1.72f);
+class PlaySession {
+public:
+    explicit PlaySession(Scene& scene);
+    void restore(Scene& scene) const;
+    int nearby(const Scene& scene) const;
+    std::string interact(Scene& scene);
+    bool motion(Scene& scene,Vec displacement,bool crouching=false) const;
+    const std::vector<Collider>& colliders() const { return colliders_; }
+    const std::vector<bool>& collected() const { return collected_; }
+    int supplies() const { return supplies_; }
+    bool finished() const { return complete_; }
+    bool doorOpen(int value) const { return opened_[value]; }
+private:
+    std::vector<Entity> authored_;
+    std::vector<Collider> colliders_;
+    std::vector<bool> opened_,collected_;
+    int supplies_=0;
+    bool complete_=false;
+};
+Json playMoves(Scene& scene,PlaySession& session,const fs::path& script);
+struct Document { fs::path path; Json data; Scene scene; std::string revision; };
+Document load(const fs::path& path);
+Scene parse(const Json& data, const fs::path& base);
+Mesh loadObj(const fs::path& path);
+Json inspect(const Document& doc);
+Json describeRig(const Scene& scene);
+Json inspectPose(const Scene& scene);
+void mutate(Json& data, const Scene& before, const Json& operation);
+std::string save(const fs::path& path, const Json& data, const std::string& revision);
+Json patch(const fs::path& path, const fs::path& request, bool apply);
+
+#ifdef ENGINE_WITH_VIDEO
+struct ViewState {
+    int entity{}, bone{}, vertex = -1;
+    int mode{}, listOffset{}, motion{}, movingAxis=-1;
+    bool skeleton = true, animated = false, playtest = false;
+    bool firstPerson=false, showColliders=false;
+    const PlaySession* session=nullptr;
+    float orbit = .35f, lift = .43f, distance = 6.8f, time{};
+    float focusX{}, focusZ{};
+    std::string status;
+    bool assetPicker{};
+    int assetSelection{};
+    std::vector<std::string> assets;
+};
+void capture(const Document& doc, const fs::path& image, const std::string& mode,
+             float seconds = 0);
+void capturePlay(Document doc,const fs::path& script,const fs::path& image,bool firstPerson);
+void editor(Document doc);
+#endif
+} // namespace studio

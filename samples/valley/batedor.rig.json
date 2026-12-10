@@ -1,0 +1,18818 @@
+{
+ "schemaVersion": 1,
+ "bones": [
+  {
+   "id": "hips",
+   "parent": -1,
+   "bind": [
+    0,
+    0.88,
+    0
+   ]
+  },
+  {
+   "id": "spine",
+   "parent": 0,
+   "bind": [
+    0,
+    1.04,
+    0
+   ]
+  },
+  {
+   "id": "chest",
+   "parent": 1,
+   "bind": [
+    0,
+    1.31,
+    0
+   ]
+  },
+  {
+   "id": "neck",
+   "parent": 2,
+   "bind": [
+    0,
+    1.55,
+    0
+   ]
+  },
+  {
+   "id": "head",
+   "parent": 3,
+   "bind": [
+    0,
+    1.65,
+    0
+   ]
+  },
+  {
+   "id": "clavicle.L",
+   "parent": 2,
+   "bind": [
+    0.1,
+    1.46,
+    0
+   ]
+  },
+  {
+   "id": "upper_arm.L",
+   "parent": 5,
+   "bind": [
+    0.235,
+    1.45,
+    0
+   ]
+  },
+  {
+   "id": "forearm.L",
+   "parent": 6,
+   "bind": [
+    0.39,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "hand.L",
+   "parent": 7,
+   "bind": [
+    0.51,
+    0.985,
+    0
+   ]
+  },
+  {
+   "id": "thigh.L",
+   "parent": 0,
+   "bind": [
+    0.105,
+    0.89,
+    0
+   ]
+  },
+  {
+   "id": "shin.L",
+   "parent": 9,
+   "bind": [
+    0.12,
+    0.49,
+    0.012
+   ]
+  },
+  {
+   "id": "foot.L",
+   "parent": 10,
+   "bind": [
+    0.126,
+    0.105,
+    0
+   ]
+  },
+  {
+   "id": "clavicle.R",
+   "parent": 2,
+   "bind": [
+    -0.1,
+    1.46,
+    0
+   ]
+  },
+  {
+   "id": "upper_arm.R",
+   "parent": 12,
+   "bind": [
+    -0.235,
+    1.45,
+    0
+   ]
+  },
+  {
+   "id": "forearm.R",
+   "parent": 13,
+   "bind": [
+    -0.39,
+    1.2,
+    0
+   ]
+  },
+  {
+   "id": "hand.R",
+   "parent": 14,
+   "bind": [
+    -0.51,
+    0.985,
+    0
+   ]
+  },
+  {
+   "id": "thigh.R",
+   "parent": 0,
+   "bind": [
+    -0.105,
+    0.89,
+    0
+   ]
+  },
+  {
+   "id": "shin.R",
+   "parent": 16,
+   "bind": [
+    -0.12,
+    0.49,
+    0.012
+   ]
+  },
+  {
+   "id": "foot.R",
+   "parent": 17,
+   "bind": [
+    -0.126,
+    0.105,
+    0
+   ]
+  },
+  {
+   "id": "thumb.L",
+   "parent": 8,
+   "bind": [
+    0.531,
+    0.968,
+    0.039
+   ]
+  },
+  {
+   "id": "fingers.L",
+   "parent": 8,
+   "bind": [
+    0.554,
+    0.918,
+    0.016
+   ]
+  },
+  {
+   "id": "toe.L",
+   "parent": 11,
+   "bind": [
+    0.126,
+    0.069,
+    0.102
+   ]
+  },
+  {
+   "id": "thumb.R",
+   "parent": 15,
+   "bind": [
+    -0.531,
+    0.968,
+    0.039
+   ]
+  },
+  {
+   "id": "fingers.R",
+   "parent": 15,
+   "bind": [
+    -0.554,
+    0.918,
+    0.016
+   ]
+  },
+  {
+   "id": "toe.R",
+   "parent": 18,
+   "bind": [
+    -0.126,
+    0.069,
+    0.102
+   ]
+  }
+ ],
+ "vertices": [
+  {
+   "position": [
+    0.18478,
+    0.84,
+    0.04592
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07654,
+    0.84,
+    0.11087
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07654,
+    0.84,
+    0.11087
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18478,
+    0.84,
+    0.04592
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18478,
+    0.84,
+    -0.04592
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07654,
+    0.84,
+    -0.11087
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07654,
+    0.84,
+    -0.11087
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18478,
+    0.84,
+    -0.04592
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18478,
+    0.98,
+    0.04784
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07654,
+    0.98,
+    0.11548
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07654,
+    0.98,
+    0.11548
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18478,
+    0.98,
+    0.04784
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18478,
+    0.98,
+    -0.04784
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07654,
+    0.98,
+    -0.11548
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07654,
+    0.98,
+    -0.11548
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18478,
+    0.98,
+    -0.04784
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.65
+    },
+    {
+     "bone": "spine",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1663,
+    1.11,
+    0.04592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06888,
+    1.11,
+    0.11087
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06888,
+    1.11,
+    0.11087
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1663,
+    1.11,
+    0.04592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1663,
+    1.11,
+    -0.04592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06888,
+    1.11,
+    -0.11087
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06888,
+    1.11,
+    -0.11087
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1663,
+    1.11,
+    -0.04592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.8
+    },
+    {
+     "bone": "chest",
+     "weight": 0.2
+    }
+   ]
+  },
+  {
+   "position": [
+    0.19956,
+    1.29,
+    0.05243
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    0.08266,
+    1.29,
+    0.12657
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.08266,
+    1.29,
+    0.12657
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.19956,
+    1.29,
+    0.05243
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.19956,
+    1.29,
+    -0.05243
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.08266,
+    1.29,
+    -0.12657
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    0.08266,
+    1.29,
+    -0.12657
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    0.19956,
+    1.29,
+    -0.05243
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.25
+    },
+    {
+     "bone": "chest",
+     "weight": 0.75
+    }
+   ]
+  },
+  {
+   "position": [
+    0.23097,
+    1.46,
+    0.04745
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09567,
+    1.46,
+    0.11456
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09567,
+    1.46,
+    0.11456
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.23097,
+    1.46,
+    0.04745
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.23097,
+    1.46,
+    -0.04745
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09567,
+    1.46,
+    -0.11456
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09567,
+    1.46,
+    -0.11456
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.23097,
+    1.46,
+    -0.04745
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09239,
+    1.53,
+    0.03368
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.03827,
+    1.53,
+    0.0813
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.03827,
+    1.53,
+    0.0813
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09239,
+    1.53,
+    0.03368
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09239,
+    1.53,
+    -0.03368
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.03827,
+    1.53,
+    -0.0813
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.03827,
+    1.53,
+    -0.0813
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09239,
+    1.53,
+    -0.03368
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.65
+    },
+    {
+     "bone": "neck",
+     "weight": 0.35
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06282,
+    1.5,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.02602,
+    1.5,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.02602,
+    1.5,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06282,
+    1.5,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06282,
+    1.5,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.02602,
+    1.5,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.02602,
+    1.5,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06282,
+    1.5,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.08223,
+    1.62,
+    0.03823
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    0.03406,
+    1.62,
+    0.08099
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.03406,
+    1.62,
+    0.08099
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.08223,
+    1.62,
+    0.03823
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.08223,
+    1.62,
+    -0.02223
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.03406,
+    1.62,
+    -0.06499
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    0.03406,
+    1.62,
+    -0.06499
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    0.08223,
+    1.62,
+    -0.02223
+   ],
+   "weights": [
+    {
+     "bone": "neck",
+     "weight": 0.35
+    },
+    {
+     "bone": "head",
+     "weight": 0.65
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10347,
+    1.68,
+    0.04997
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04286,
+    1.68,
+    0.10084
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04286,
+    1.68,
+    0.10084
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10347,
+    1.68,
+    0.04997
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10347,
+    1.68,
+    -0.02197
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04286,
+    1.68,
+    -0.07284
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04286,
+    1.68,
+    -0.07284
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10347,
+    1.68,
+    -0.02197
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10717,
+    1.77,
+    0.04818
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04439,
+    1.77,
+    0.10501
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04439,
+    1.77,
+    0.10501
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10717,
+    1.77,
+    0.04818
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10717,
+    1.77,
+    -0.03218
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04439,
+    1.77,
+    -0.08901
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04439,
+    1.77,
+    -0.08901
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10717,
+    1.77,
+    -0.03218
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07483,
+    1.85,
+    0.031
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.031,
+    1.85,
+    0.07483
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.031,
+    1.85,
+    0.07483
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07483,
+    1.85,
+    0.031
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07483,
+    1.85,
+    -0.031
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.031,
+    1.85,
+    -0.07483
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.031,
+    1.85,
+    -0.07483
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07483,
+    1.85,
+    -0.031
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13858,
+    1.02,
+    -0.15283
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0574,
+    1.02,
+    -0.1144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0574,
+    1.02,
+    -0.1144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13858,
+    1.02,
+    -0.15283
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13858,
+    1.02,
+    -0.20717
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0574,
+    1.02,
+    -0.2456
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0574,
+    1.02,
+    -0.2456
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13858,
+    1.02,
+    -0.20717
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14782,
+    1.32,
+    -0.15592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06123,
+    1.32,
+    -0.11479
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06123,
+    1.32,
+    -0.11479
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14782,
+    1.32,
+    -0.15592
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14782,
+    1.32,
+    -0.21408
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06123,
+    1.32,
+    -0.25521
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06123,
+    1.32,
+    -0.25521
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14782,
+    1.32,
+    -0.21408
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 0.15
+    },
+    {
+     "bone": "chest",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1201,
+    1.42,
+    -0.14704
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04975,
+    1.42,
+    -0.11457
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04975,
+    1.42,
+    -0.11457
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1201,
+    1.42,
+    -0.14704
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1201,
+    1.42,
+    -0.19296
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.04975,
+    1.42,
+    -0.22543
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.04975,
+    1.42,
+    -0.22543
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1201,
+    1.42,
+    -0.19296
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.27492,
+    1.50765,
+    0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.23455,
+    1.48559,
+    0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17745,
+    1.45441,
+    0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13708,
+    1.43235,
+    0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13708,
+    1.43235,
+    -0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17745,
+    1.45441,
+    -0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.23455,
+    1.48559,
+    -0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.27492,
+    1.50765,
+    -0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    0.34292,
+    1.43765,
+    0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.30255,
+    1.41559,
+    0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.24545,
+    1.38441,
+    0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.20508,
+    1.36235,
+    0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.20508,
+    1.36235,
+    -0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.24545,
+    1.38441,
+    -0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.30255,
+    1.41559,
+    -0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.34292,
+    1.43765,
+    -0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    0.40108,
+    1.2979,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.37116,
+    1.28156,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.32884,
+    1.25844,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.29892,
+    1.2421,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.29892,
+    1.2421,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.32884,
+    1.25844,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.37116,
+    1.28156,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.40108,
+    1.2979,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    0.43621,
+    1.22525,
+    0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.40914,
+    1.21046,
+    0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.37086,
+    1.18954,
+    0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.34379,
+    1.17475,
+    0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.34379,
+    1.17475,
+    -0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.37086,
+    1.18954,
+    -0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.40914,
+    1.21046,
+    -0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.43621,
+    1.22525,
+    -0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.47784,
+    1.15613,
+    0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.44981,
+    1.14082,
+    0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.41019,
+    1.11918,
+    0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.38216,
+    1.10387,
+    0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.38216,
+    1.10387,
+    -0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.41019,
+    1.11918,
+    -0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.44981,
+    1.14082,
+    -0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.47784,
+    1.15613,
+    -0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.L",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.L",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    0.53486,
+    1.02505,
+    0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.51444,
+    1.01389,
+    0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.48556,
+    0.99811,
+    0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.46514,
+    0.98695,
+    0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.46514,
+    0.98695,
+    -0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.48556,
+    0.99811,
+    -0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.51444,
+    1.01389,
+    -0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.53486,
+    1.02505,
+    -0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.56592,
+    0.98126,
+    0.02092
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.54312,
+    0.96881,
+    0.04203
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.51088,
+    0.95119,
+    0.04203
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.48808,
+    0.93874,
+    0.02092
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.48808,
+    0.93874,
+    -0.00892
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.51088,
+    0.95119,
+    -0.03003
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.54312,
+    0.96881,
+    -0.03003
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.56592,
+    0.98126,
+    -0.00892
+   ],
+   "weights": [
+    {
+     "bone": "forearm.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.57576,
+    0.92762,
+    0.02501
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.56008,
+    0.91905,
+    0.04341
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.53792,
+    0.90695,
+    0.04341
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.52224,
+    0.89838,
+    0.02501
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.52224,
+    0.89838,
+    -0.00101
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.53792,
+    0.90695,
+    -0.01941
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.56008,
+    0.91905,
+    -0.01941
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.57576,
+    0.92762,
+    -0.00101
+   ],
+   "weights": [
+    {
+     "bone": "hand.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18969,
+    0.91,
+    0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13774,
+    0.91,
+    0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06426,
+    0.91,
+    0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.01231,
+    0.91,
+    0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.01231,
+    0.91,
+    -0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06426,
+    0.91,
+    -0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13774,
+    0.91,
+    -0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18969,
+    0.91,
+    -0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.L",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    0.20454,
+    0.77,
+    0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1515,
+    0.77,
+    0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0765,
+    0.77,
+    0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.02346,
+    0.77,
+    0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.02346,
+    0.77,
+    -0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0765,
+    0.77,
+    -0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1515,
+    0.77,
+    -0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.20454,
+    0.77,
+    -0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1856,
+    0.57,
+    0.04161
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14717,
+    0.57,
+    0.08491
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09283,
+    0.57,
+    0.08491
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0544,
+    0.57,
+    0.04161
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0544,
+    0.57,
+    -0.01961
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09283,
+    0.57,
+    -0.06291
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14717,
+    0.57,
+    -0.06291
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1856,
+    0.57,
+    -0.01961
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18375,
+    0.49,
+    0.0427
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14641,
+    0.49,
+    0.08329
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09359,
+    0.49,
+    0.08329
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.05625,
+    0.49,
+    0.0427
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.05625,
+    0.49,
+    -0.0147
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09359,
+    0.49,
+    -0.05529
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14641,
+    0.49,
+    -0.05529
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18375,
+    0.49,
+    -0.0147
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18398,
+    0.41,
+    0.02994
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14826,
+    0.41,
+    0.06944
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09774,
+    0.41,
+    0.06944
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06202,
+    0.41,
+    0.02994
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06202,
+    0.41,
+    -0.02594
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09774,
+    0.41,
+    -0.06544
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14826,
+    0.41,
+    -0.06544
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18398,
+    0.41,
+    -0.02594
+   ],
+   "weights": [
+    {
+     "bone": "thigh.L",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.L",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17119,
+    0.17,
+    0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14413,
+    0.17,
+    0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10587,
+    0.17,
+    0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07881,
+    0.17,
+    0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.07881,
+    0.17,
+    -0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10587,
+    0.17,
+    -0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.14413,
+    0.17,
+    -0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17119,
+    0.17,
+    -0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1879,
+    0.1,
+    0.06959
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.15164,
+    0.1,
+    0.11992
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10036,
+    0.1,
+    0.11992
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0641,
+    0.1,
+    0.06959
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0641,
+    0.1,
+    -0.00159
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.10036,
+    0.1,
+    -0.05192
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.15164,
+    0.1,
+    -0.05192
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1879,
+    0.1,
+    -0.00159
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.L",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18882,
+    0.025,
+    0.08518
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.15202,
+    0.025,
+    0.14201
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09998,
+    0.025,
+    0.14201
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06318,
+    0.025,
+    0.08518
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.06318,
+    0.025,
+    0.00482
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.09998,
+    0.025,
+    -0.05201
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.15202,
+    0.025,
+    -0.05201
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18882,
+    0.025,
+    0.00482
+   ],
+   "weights": [
+    {
+     "bone": "foot.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13708,
+    1.43235,
+    0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17745,
+    1.45441,
+    0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.23455,
+    1.48559,
+    0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.27492,
+    1.50765,
+    0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.27492,
+    1.50765,
+    -0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.23455,
+    1.48559,
+    -0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17745,
+    1.45441,
+    -0.08407
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13708,
+    1.43235,
+    -0.03482
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 0.43
+    },
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.57
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.20508,
+    1.36235,
+    0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.24545,
+    1.38441,
+    0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.30255,
+    1.41559,
+    0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.34292,
+    1.43765,
+    0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.34292,
+    1.43765,
+    -0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.30255,
+    1.41559,
+    -0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.24545,
+    1.38441,
+    -0.07668
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.20508,
+    1.36235,
+    -0.03176
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.95
+    },
+    {
+     "bone": "chest",
+     "weight": 0.05
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.29892,
+    1.2421,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.32884,
+    1.25844,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.37116,
+    1.28156,
+    0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.40108,
+    1.2979,
+    0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.40108,
+    1.2979,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.37116,
+    1.28156,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.32884,
+    1.25844,
+    -0.05728
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.29892,
+    1.2421,
+    -0.02373
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.84
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.16
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.34379,
+    1.17475,
+    0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.37086,
+    1.18954,
+    0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.40914,
+    1.21046,
+    0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.43621,
+    1.22525,
+    0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.43621,
+    1.22525,
+    -0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.40914,
+    1.21046,
+    -0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.37086,
+    1.18954,
+    -0.05266
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.34379,
+    1.17475,
+    -0.02181
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.38216,
+    1.10387,
+    0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.41019,
+    1.11918,
+    0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.44981,
+    1.14082,
+    0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.47784,
+    1.15613,
+    0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.47784,
+    1.15613,
+    -0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.44981,
+    1.14082,
+    -0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.41019,
+    1.11918,
+    -0.05081
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.38216,
+    1.10387,
+    -0.02105
+   ],
+   "weights": [
+    {
+     "bone": "upper_arm.R",
+     "weight": 0.15
+    },
+    {
+     "bone": "forearm.R",
+     "weight": 0.85
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.46514,
+    0.98695,
+    0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.48556,
+    0.99811,
+    0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.51444,
+    1.01389,
+    0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.53486,
+    1.02505,
+    0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.53486,
+    1.02505,
+    -0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.51444,
+    1.01389,
+    -0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.48556,
+    0.99811,
+    -0.04065
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.46514,
+    0.98695,
+    -0.01684
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.48808,
+    0.93874,
+    0.02092
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.51088,
+    0.95119,
+    0.04203
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.54312,
+    0.96881,
+    0.04203
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.56592,
+    0.98126,
+    0.02092
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.56592,
+    0.98126,
+    -0.00892
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.54312,
+    0.96881,
+    -0.03003
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.51088,
+    0.95119,
+    -0.03003
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.48808,
+    0.93874,
+    -0.00892
+   ],
+   "weights": [
+    {
+     "bone": "forearm.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "hand.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.52224,
+    0.89838,
+    0.02501
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.53792,
+    0.90695,
+    0.04341
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.56008,
+    0.91905,
+    0.04341
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.57576,
+    0.92762,
+    0.02501
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.57576,
+    0.92762,
+    -0.00101
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.56008,
+    0.91905,
+    -0.01941
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.53792,
+    0.90695,
+    -0.01941
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.52224,
+    0.89838,
+    -0.00101
+   ],
+   "weights": [
+    {
+     "bone": "hand.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.01231,
+    0.91,
+    0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06426,
+    0.91,
+    0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13774,
+    0.91,
+    0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18969,
+    0.91,
+    0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18969,
+    0.91,
+    -0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13774,
+    0.91,
+    -0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06426,
+    0.91,
+    -0.09793
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.01231,
+    0.91,
+    -0.04056
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 0.6
+    },
+    {
+     "bone": "thigh.R",
+     "weight": 0.4
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.02346,
+    0.77,
+    0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0765,
+    0.77,
+    0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1515,
+    0.77,
+    0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.20454,
+    0.77,
+    0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.20454,
+    0.77,
+    -0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1515,
+    0.77,
+    -0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0765,
+    0.77,
+    -0.09608
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.02346,
+    0.77,
+    -0.0398
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.92
+    },
+    {
+     "bone": "hips",
+     "weight": 0.08
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0544,
+    0.57,
+    0.04161
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09283,
+    0.57,
+    0.08491
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14717,
+    0.57,
+    0.08491
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1856,
+    0.57,
+    0.04161
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1856,
+    0.57,
+    -0.01961
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14717,
+    0.57,
+    -0.06291
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09283,
+    0.57,
+    -0.06291
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0544,
+    0.57,
+    -0.01961
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.88
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.12
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.05625,
+    0.49,
+    0.0427
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09359,
+    0.49,
+    0.08329
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14641,
+    0.49,
+    0.08329
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18375,
+    0.49,
+    0.0427
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18375,
+    0.49,
+    -0.0147
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14641,
+    0.49,
+    -0.05529
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09359,
+    0.49,
+    -0.05529
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.05625,
+    0.49,
+    -0.0147
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.5
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.5
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06202,
+    0.41,
+    0.02994
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09774,
+    0.41,
+    0.06944
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14826,
+    0.41,
+    0.06944
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18398,
+    0.41,
+    0.02994
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18398,
+    0.41,
+    -0.02594
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14826,
+    0.41,
+    -0.06544
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09774,
+    0.41,
+    -0.06544
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06202,
+    0.41,
+    -0.02594
+   ],
+   "weights": [
+    {
+     "bone": "thigh.R",
+     "weight": 0.12
+    },
+    {
+     "bone": "shin.R",
+     "weight": 0.88
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07881,
+    0.17,
+    0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10587,
+    0.17,
+    0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14413,
+    0.17,
+    0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17119,
+    0.17,
+    0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17119,
+    0.17,
+    -0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.14413,
+    0.17,
+    -0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10587,
+    0.17,
+    -0.05543
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.07881,
+    0.17,
+    -0.02296
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.9
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0641,
+    0.1,
+    0.06959
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10036,
+    0.1,
+    0.11992
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.15164,
+    0.1,
+    0.11992
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1879,
+    0.1,
+    0.06959
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1879,
+    0.1,
+    -0.00159
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.15164,
+    0.1,
+    -0.05192
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.10036,
+    0.1,
+    -0.05192
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0641,
+    0.1,
+    -0.00159
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 0.18
+    },
+    {
+     "bone": "foot.R",
+     "weight": 0.82
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06318,
+    0.025,
+    0.08518
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09998,
+    0.025,
+    0.14201
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.15202,
+    0.025,
+    0.14201
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18882,
+    0.025,
+    0.08518
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18882,
+    0.025,
+    0.00482
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.15202,
+    0.025,
+    -0.05201
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.09998,
+    0.025,
+    -0.05201
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.06318,
+    0.025,
+    0.00482
+   ],
+   "weights": [
+    {
+     "bone": "foot.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.518,
+    0.9155,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.544,
+    0.9155,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.518,
+    0.9685,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.544,
+    0.9685,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.518,
+    0.9155,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.544,
+    0.9155,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.518,
+    0.9685,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.544,
+    0.9685,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.541,
+    0.8655,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.567,
+    0.8655,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.541,
+    0.9185,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.567,
+    0.9185,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.541,
+    0.8655,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.567,
+    0.8655,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.541,
+    0.9185,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.567,
+    0.9185,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.072,
+    0.0275,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18,
+    0.0275,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.072,
+    0.0945,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18,
+    0.0945,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.072,
+    0.0275,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18,
+    0.0275,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.072,
+    0.0945,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.18,
+    0.0945,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13,
+    1.168,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.172,
+    1.168,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13,
+    1.478,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.172,
+    1.478,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13,
+    1.168,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.172,
+    1.168,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.13,
+    1.478,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.172,
+    1.478,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.128,
+    1.055,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.228,
+    1.055,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.128,
+    1.169,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.228,
+    1.169,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.128,
+    1.055,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.228,
+    1.055,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.128,
+    1.169,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.228,
+    1.169,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.068,
+    0.441,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17,
+    0.441,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.068,
+    0.553,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17,
+    0.553,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.068,
+    0.441,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17,
+    0.441,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.068,
+    0.553,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.17,
+    0.553,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.L",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.544,
+    0.9155,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.518,
+    0.9155,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.544,
+    0.9685,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.518,
+    0.9685,
+    0.0385
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.544,
+    0.9155,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.518,
+    0.9155,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.544,
+    0.9685,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.518,
+    0.9685,
+    0.0655
+   ],
+   "weights": [
+    {
+     "bone": "thumb.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.567,
+    0.8655,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.541,
+    0.8655,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.567,
+    0.9185,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.541,
+    0.9185,
+    0.0155
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.567,
+    0.8655,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.541,
+    0.8655,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.567,
+    0.9185,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.541,
+    0.9185,
+    0.0425
+   ],
+   "weights": [
+    {
+     "bone": "fingers.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18,
+    0.0275,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.072,
+    0.0275,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18,
+    0.0945,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.072,
+    0.0945,
+    0.084
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18,
+    0.0275,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.072,
+    0.0275,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.18,
+    0.0945,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.072,
+    0.0945,
+    0.182
+   ],
+   "weights": [
+    {
+     "bone": "toe.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.172,
+    1.168,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13,
+    1.168,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.172,
+    1.478,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13,
+    1.478,
+    0.1135
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.172,
+    1.168,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13,
+    1.168,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.172,
+    1.478,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.13,
+    1.478,
+    0.1385
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.228,
+    1.055,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.128,
+    1.055,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.228,
+    1.169,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.128,
+    1.169,
+    0.104
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.228,
+    1.055,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.128,
+    1.055,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.228,
+    1.169,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.128,
+    1.169,
+    0.144
+   ],
+   "weights": [
+    {
+     "bone": "spine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17,
+    0.441,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.068,
+    0.441,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17,
+    0.553,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.068,
+    0.553,
+    0.049
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17,
+    0.441,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.068,
+    0.441,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.17,
+    0.553,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.068,
+    0.553,
+    0.095
+   ],
+   "weights": [
+    {
+     "bone": "shin.R",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.095,
+    1.727,
+    0.0475
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.095,
+    1.727,
+    0.0475
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.095,
+    1.745,
+    0.0475
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.095,
+    1.745,
+    0.0475
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.095,
+    1.727,
+    0.1525
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.095,
+    1.727,
+    0.1525
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.095,
+    1.745,
+    0.1525
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.095,
+    1.745,
+    0.1525
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.065,
+    1.6325,
+    0.0875
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.065,
+    1.6325,
+    0.0875
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.065,
+    1.6815,
+    0.0875
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.065,
+    1.6815,
+    0.0875
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.065,
+    1.6325,
+    0.1145
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.065,
+    1.6325,
+    0.1145
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.065,
+    1.6815,
+    0.1145
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.065,
+    1.6815,
+    0.1145
+   ],
+   "weights": [
+    {
+     "bone": "head",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.153,
+    0.966,
+    0.124
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.153,
+    0.966,
+    0.124
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.153,
+    1.004,
+    0.124
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.153,
+    1.004,
+    0.124
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.153,
+    0.966,
+    0.15
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.153,
+    0.966,
+    0.15
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.153,
+    1.004,
+    0.15
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.153,
+    1.004,
+    0.15
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0225,
+    0.971,
+    0.1475
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0225,
+    0.971,
+    0.1475
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0225,
+    1.005,
+    0.1475
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0225,
+    1.005,
+    0.1475
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0225,
+    0.971,
+    0.1725
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0225,
+    0.971,
+    0.1725
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.0225,
+    1.005,
+    0.1725
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.0225,
+    1.005,
+    0.1725
+   ],
+   "weights": [
+    {
+     "bone": "hips",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1065,
+    1.08,
+    -0.3065
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1065,
+    1.08,
+    -0.3065
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1065,
+    1.32,
+    -0.3065
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1065,
+    1.32,
+    -0.3065
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1065,
+    1.08,
+    -0.2275
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1065,
+    1.08,
+    -0.2275
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    -0.1065,
+    1.32,
+    -0.2275
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "position": [
+    0.1065,
+    1.32,
+    -0.2275
+   ],
+   "weights": [
+    {
+     "bone": "chest",
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "triangles": [
+  {
+   "indices": [
+    0,
+    8,
+    1
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    1,
+    8,
+    9
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    1,
+    9,
+    2
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    2,
+    9,
+    10
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    2,
+    10,
+    3
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    3,
+    10,
+    11
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    3,
+    11,
+    4
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    4,
+    11,
+    12
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    4,
+    12,
+    5
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    5,
+    12,
+    13
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    5,
+    13,
+    6
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    6,
+    13,
+    14
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    6,
+    14,
+    7
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    7,
+    14,
+    15
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    7,
+    15,
+    0
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    15,
+    8
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    8,
+    16,
+    9
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    9,
+    16,
+    17
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    9,
+    17,
+    10
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    10,
+    17,
+    18
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    10,
+    18,
+    11
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    11,
+    18,
+    19
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    11,
+    19,
+    12
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    12,
+    19,
+    20
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    12,
+    20,
+    13
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    13,
+    20,
+    21
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    13,
+    21,
+    14
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    14,
+    21,
+    22
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    14,
+    22,
+    15
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    15,
+    22,
+    23
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    15,
+    23,
+    8
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    8,
+    23,
+    16
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    16,
+    24,
+    17
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    17,
+    24,
+    25
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    17,
+    25,
+    18
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    18,
+    25,
+    26
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    18,
+    26,
+    19
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    19,
+    26,
+    27
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    19,
+    27,
+    20
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    20,
+    27,
+    28
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    20,
+    28,
+    21
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    21,
+    28,
+    29
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    21,
+    29,
+    22
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    22,
+    29,
+    30
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    22,
+    30,
+    23
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    23,
+    30,
+    31
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    23,
+    31,
+    16
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    16,
+    31,
+    24
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    24,
+    32,
+    25
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    25,
+    32,
+    33
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    25,
+    33,
+    26
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    26,
+    33,
+    34
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    26,
+    34,
+    27
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    27,
+    34,
+    35
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    27,
+    35,
+    28
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    28,
+    35,
+    36
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    28,
+    36,
+    29
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    29,
+    36,
+    37
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    29,
+    37,
+    30
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    30,
+    37,
+    38
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    30,
+    38,
+    31
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    31,
+    38,
+    39
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    31,
+    39,
+    24
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    24,
+    39,
+    32
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    32,
+    40,
+    33
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    33,
+    40,
+    41
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    33,
+    41,
+    34
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    34,
+    41,
+    42
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    34,
+    42,
+    35
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    35,
+    42,
+    43
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    35,
+    43,
+    36
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    36,
+    43,
+    44
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    36,
+    44,
+    37
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    37,
+    44,
+    45
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    37,
+    45,
+    38
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    38,
+    45,
+    46
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    38,
+    46,
+    39
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    39,
+    46,
+    47
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    39,
+    47,
+    32
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    32,
+    47,
+    40
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    0,
+    1,
+    2
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    2,
+    3
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    3,
+    4
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    4,
+    5
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    5,
+    6
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    0,
+    6,
+    7
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    40,
+    41,
+    42
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    40,
+    42,
+    43
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    40,
+    43,
+    44
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    40,
+    44,
+    45
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    40,
+    45,
+    46
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    40,
+    46,
+    47
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    48,
+    56,
+    49
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    49,
+    56,
+    57
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    49,
+    57,
+    50
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    50,
+    57,
+    58
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    50,
+    58,
+    51
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    51,
+    58,
+    59
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    51,
+    59,
+    52
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    52,
+    59,
+    60
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    52,
+    60,
+    53
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    53,
+    60,
+    61
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    53,
+    61,
+    54
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    54,
+    61,
+    62
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    54,
+    62,
+    55
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    55,
+    62,
+    63
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    55,
+    63,
+    48
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    63,
+    56
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    56,
+    64,
+    57
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    57,
+    64,
+    65
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    57,
+    65,
+    58
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    58,
+    65,
+    66
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    58,
+    66,
+    59
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    59,
+    66,
+    67
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    59,
+    67,
+    60
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    60,
+    67,
+    68
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    60,
+    68,
+    61
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    61,
+    68,
+    69
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    61,
+    69,
+    62
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    62,
+    69,
+    70
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    62,
+    70,
+    63
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    63,
+    70,
+    71
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    63,
+    71,
+    56
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    56,
+    71,
+    64
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    64,
+    72,
+    65
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    65,
+    72,
+    73
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    65,
+    73,
+    66
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    66,
+    73,
+    74
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    66,
+    74,
+    67
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    67,
+    74,
+    75
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    67,
+    75,
+    68
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    68,
+    75,
+    76
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    68,
+    76,
+    69
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    69,
+    76,
+    77
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    69,
+    77,
+    70
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    70,
+    77,
+    78
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    70,
+    78,
+    71
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    71,
+    78,
+    79
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    71,
+    79,
+    64
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    64,
+    79,
+    72
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    72,
+    80,
+    73
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    73,
+    80,
+    81
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    73,
+    81,
+    74
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    74,
+    81,
+    82
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    74,
+    82,
+    75
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    75,
+    82,
+    83
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    75,
+    83,
+    76
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    76,
+    83,
+    84
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    76,
+    84,
+    77
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    77,
+    84,
+    85
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    77,
+    85,
+    78
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    78,
+    85,
+    86
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    78,
+    86,
+    79
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    79,
+    86,
+    87
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    79,
+    87,
+    72
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    72,
+    87,
+    80
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    48,
+    49,
+    50
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    50,
+    51
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    51,
+    52
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    52,
+    53
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    53,
+    54
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    48,
+    54,
+    55
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    80,
+    81,
+    82
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    80,
+    82,
+    83
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    80,
+    83,
+    84
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    80,
+    84,
+    85
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    80,
+    85,
+    86
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    80,
+    86,
+    87
+   ],
+   "color": [
+    47,
+    69,
+    68
+   ]
+  },
+  {
+   "indices": [
+    88,
+    96,
+    89
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    89,
+    96,
+    97
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    89,
+    97,
+    90
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    90,
+    97,
+    98
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    90,
+    98,
+    91
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    91,
+    98,
+    99
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    91,
+    99,
+    92
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    92,
+    99,
+    100
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    92,
+    100,
+    93
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    93,
+    100,
+    101
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    93,
+    101,
+    94
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    94,
+    101,
+    102
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    94,
+    102,
+    95
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    95,
+    102,
+    103
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    95,
+    103,
+    88
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    103,
+    96
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    96,
+    104,
+    97
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    97,
+    104,
+    105
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    97,
+    105,
+    98
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    98,
+    105,
+    106
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    98,
+    106,
+    99
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    99,
+    106,
+    107
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    99,
+    107,
+    100
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    100,
+    107,
+    108
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    100,
+    108,
+    101
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    101,
+    108,
+    109
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    101,
+    109,
+    102
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    102,
+    109,
+    110
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    102,
+    110,
+    103
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    103,
+    110,
+    111
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    103,
+    111,
+    96
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    96,
+    111,
+    104
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    88,
+    89,
+    90
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    90,
+    91
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    91,
+    92
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    92,
+    93
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    93,
+    94
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    88,
+    94,
+    95
+   ],
+   "color": [
+    121,
+    94,
+    65
+   ]
+  },
+  {
+   "indices": [
+    104,
+    105,
+    106
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    104,
+    106,
+    107
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    104,
+    107,
+    108
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    104,
+    108,
+    109
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    104,
+    109,
+    110
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    104,
+    110,
+    111
+   ],
+   "color": [
+    145,
+    110,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    120,
+    113
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    113,
+    120,
+    121
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    113,
+    121,
+    114
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    114,
+    121,
+    122
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    114,
+    122,
+    115
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    115,
+    122,
+    123
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    115,
+    123,
+    116
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    116,
+    123,
+    124
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    116,
+    124,
+    117
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    117,
+    124,
+    125
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    117,
+    125,
+    118
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    118,
+    125,
+    126
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    118,
+    126,
+    119
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    119,
+    126,
+    127
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    119,
+    127,
+    112
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    127,
+    120
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    120,
+    128,
+    121
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    121,
+    128,
+    129
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    121,
+    129,
+    122
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    122,
+    129,
+    130
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    122,
+    130,
+    123
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    123,
+    130,
+    131
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    123,
+    131,
+    124
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    124,
+    131,
+    132
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    124,
+    132,
+    125
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    125,
+    132,
+    133
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    125,
+    133,
+    126
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    126,
+    133,
+    134
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    126,
+    134,
+    127
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    127,
+    134,
+    135
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    127,
+    135,
+    120
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    120,
+    135,
+    128
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    128,
+    136,
+    129
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    129,
+    136,
+    137
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    129,
+    137,
+    130
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    130,
+    137,
+    138
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    130,
+    138,
+    131
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    131,
+    138,
+    139
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    131,
+    139,
+    132
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    132,
+    139,
+    140
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    132,
+    140,
+    133
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    133,
+    140,
+    141
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    133,
+    141,
+    134
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    134,
+    141,
+    142
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    134,
+    142,
+    135
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    135,
+    142,
+    143
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    135,
+    143,
+    128
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    128,
+    143,
+    136
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    136,
+    144,
+    137
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    137,
+    144,
+    145
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    137,
+    145,
+    138
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    138,
+    145,
+    146
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    138,
+    146,
+    139
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    139,
+    146,
+    147
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    139,
+    147,
+    140
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    140,
+    147,
+    148
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    140,
+    148,
+    141
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    141,
+    148,
+    149
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    141,
+    149,
+    142
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    142,
+    149,
+    150
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    142,
+    150,
+    143
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    143,
+    150,
+    151
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    143,
+    151,
+    136
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    136,
+    151,
+    144
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    144,
+    152,
+    145
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    145,
+    152,
+    153
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    145,
+    153,
+    146
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    146,
+    153,
+    154
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    146,
+    154,
+    147
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    147,
+    154,
+    155
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    147,
+    155,
+    148
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    148,
+    155,
+    156
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    148,
+    156,
+    149
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    149,
+    156,
+    157
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    149,
+    157,
+    150
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    150,
+    157,
+    158
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    150,
+    158,
+    151
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    151,
+    158,
+    159
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    151,
+    159,
+    144
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    144,
+    159,
+    152
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    152,
+    160,
+    153
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    153,
+    160,
+    161
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    153,
+    161,
+    154
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    154,
+    161,
+    162
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    154,
+    162,
+    155
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    155,
+    162,
+    163
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    155,
+    163,
+    156
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    156,
+    163,
+    164
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    156,
+    164,
+    157
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    157,
+    164,
+    165
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    157,
+    165,
+    158
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    158,
+    165,
+    166
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    158,
+    166,
+    159
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    159,
+    166,
+    167
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    159,
+    167,
+    152
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    152,
+    167,
+    160
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    160,
+    168,
+    161
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    161,
+    168,
+    169
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    161,
+    169,
+    162
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    162,
+    169,
+    170
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    162,
+    170,
+    163
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    163,
+    170,
+    171
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    163,
+    171,
+    164
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    164,
+    171,
+    172
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    164,
+    172,
+    165
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    165,
+    172,
+    173
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    165,
+    173,
+    166
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    166,
+    173,
+    174
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    166,
+    174,
+    167
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    167,
+    174,
+    175
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    167,
+    175,
+    160
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    160,
+    175,
+    168
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    112,
+    113,
+    114
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    114,
+    115
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    115,
+    116
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    116,
+    117
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    117,
+    118
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    112,
+    118,
+    119
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    168,
+    169,
+    170
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    168,
+    170,
+    171
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    168,
+    171,
+    172
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    168,
+    172,
+    173
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    168,
+    173,
+    174
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    168,
+    174,
+    175
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    176,
+    184,
+    177
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    177,
+    184,
+    185
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    177,
+    185,
+    178
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    178,
+    185,
+    186
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    178,
+    186,
+    179
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    179,
+    186,
+    187
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    179,
+    187,
+    180
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    180,
+    187,
+    188
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    180,
+    188,
+    181
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    181,
+    188,
+    189
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    181,
+    189,
+    182
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    182,
+    189,
+    190
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    182,
+    190,
+    183
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    183,
+    190,
+    191
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    183,
+    191,
+    176
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    191,
+    184
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    184,
+    192,
+    185
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    185,
+    192,
+    193
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    185,
+    193,
+    186
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    186,
+    193,
+    194
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    186,
+    194,
+    187
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    187,
+    194,
+    195
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    187,
+    195,
+    188
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    188,
+    195,
+    196
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    188,
+    196,
+    189
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    189,
+    196,
+    197
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    189,
+    197,
+    190
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    190,
+    197,
+    198
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    190,
+    198,
+    191
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    191,
+    198,
+    199
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    191,
+    199,
+    184
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    184,
+    199,
+    192
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    192,
+    200,
+    193
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    193,
+    200,
+    201
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    193,
+    201,
+    194
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    194,
+    201,
+    202
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    194,
+    202,
+    195
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    195,
+    202,
+    203
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    195,
+    203,
+    196
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    196,
+    203,
+    204
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    196,
+    204,
+    197
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    197,
+    204,
+    205
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    197,
+    205,
+    198
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    198,
+    205,
+    206
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    198,
+    206,
+    199
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    199,
+    206,
+    207
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    199,
+    207,
+    192
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    192,
+    207,
+    200
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    200,
+    208,
+    201
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    201,
+    208,
+    209
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    201,
+    209,
+    202
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    202,
+    209,
+    210
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    202,
+    210,
+    203
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    203,
+    210,
+    211
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    203,
+    211,
+    204
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    204,
+    211,
+    212
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    204,
+    212,
+    205
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    205,
+    212,
+    213
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    205,
+    213,
+    206
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    206,
+    213,
+    214
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    206,
+    214,
+    207
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    207,
+    214,
+    215
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    207,
+    215,
+    200
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    200,
+    215,
+    208
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    208,
+    216,
+    209
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    209,
+    216,
+    217
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    209,
+    217,
+    210
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    210,
+    217,
+    218
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    210,
+    218,
+    211
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    211,
+    218,
+    219
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    211,
+    219,
+    212
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    212,
+    219,
+    220
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    212,
+    220,
+    213
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    213,
+    220,
+    221
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    213,
+    221,
+    214
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    214,
+    221,
+    222
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    214,
+    222,
+    215
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    215,
+    222,
+    223
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    215,
+    223,
+    208
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    208,
+    223,
+    216
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    216,
+    224,
+    217
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    217,
+    224,
+    225
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    217,
+    225,
+    218
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    218,
+    225,
+    226
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    218,
+    226,
+    219
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    219,
+    226,
+    227
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    219,
+    227,
+    220
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    220,
+    227,
+    228
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    220,
+    228,
+    221
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    221,
+    228,
+    229
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    221,
+    229,
+    222
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    222,
+    229,
+    230
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    222,
+    230,
+    223
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    223,
+    230,
+    231
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    223,
+    231,
+    216
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    216,
+    231,
+    224
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    224,
+    232,
+    225
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    225,
+    232,
+    233
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    225,
+    233,
+    226
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    226,
+    233,
+    234
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    226,
+    234,
+    227
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    227,
+    234,
+    235
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    227,
+    235,
+    228
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    228,
+    235,
+    236
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    228,
+    236,
+    229
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    229,
+    236,
+    237
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    229,
+    237,
+    230
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    230,
+    237,
+    238
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    230,
+    238,
+    231
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    231,
+    238,
+    239
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    231,
+    239,
+    224
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    224,
+    239,
+    232
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    176,
+    177,
+    178
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    178,
+    179
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    179,
+    180
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    180,
+    181
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    181,
+    182
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    176,
+    182,
+    183
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    232,
+    233,
+    234
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    232,
+    234,
+    235
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    232,
+    235,
+    236
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    232,
+    236,
+    237
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    232,
+    237,
+    238
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    232,
+    238,
+    239
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    240,
+    248,
+    241
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    241,
+    248,
+    249
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    241,
+    249,
+    242
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    242,
+    249,
+    250
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    242,
+    250,
+    243
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    243,
+    250,
+    251
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    243,
+    251,
+    244
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    244,
+    251,
+    252
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    244,
+    252,
+    245
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    245,
+    252,
+    253
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    245,
+    253,
+    246
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    246,
+    253,
+    254
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    246,
+    254,
+    247
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    247,
+    254,
+    255
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    247,
+    255,
+    240
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    255,
+    248
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    248,
+    256,
+    249
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    249,
+    256,
+    257
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    249,
+    257,
+    250
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    250,
+    257,
+    258
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    250,
+    258,
+    251
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    251,
+    258,
+    259
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    251,
+    259,
+    252
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    252,
+    259,
+    260
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    252,
+    260,
+    253
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    253,
+    260,
+    261
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    253,
+    261,
+    254
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    254,
+    261,
+    262
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    254,
+    262,
+    255
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    255,
+    262,
+    263
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    255,
+    263,
+    248
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    248,
+    263,
+    256
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    256,
+    264,
+    257
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    257,
+    264,
+    265
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    257,
+    265,
+    258
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    258,
+    265,
+    266
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    258,
+    266,
+    259
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    259,
+    266,
+    267
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    259,
+    267,
+    260
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    260,
+    267,
+    268
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    260,
+    268,
+    261
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    261,
+    268,
+    269
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    261,
+    269,
+    262
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    262,
+    269,
+    270
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    262,
+    270,
+    263
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    263,
+    270,
+    271
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    263,
+    271,
+    256
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    256,
+    271,
+    264
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    264,
+    272,
+    265
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    265,
+    272,
+    273
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    265,
+    273,
+    266
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    266,
+    273,
+    274
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    266,
+    274,
+    267
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    267,
+    274,
+    275
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    267,
+    275,
+    268
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    268,
+    275,
+    276
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    268,
+    276,
+    269
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    269,
+    276,
+    277
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    269,
+    277,
+    270
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    270,
+    277,
+    278
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    270,
+    278,
+    271
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    271,
+    278,
+    279
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    271,
+    279,
+    264
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    264,
+    279,
+    272
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    272,
+    280,
+    273
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    273,
+    280,
+    281
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    273,
+    281,
+    274
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    274,
+    281,
+    282
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    274,
+    282,
+    275
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    275,
+    282,
+    283
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    275,
+    283,
+    276
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    276,
+    283,
+    284
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    276,
+    284,
+    277
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    277,
+    284,
+    285
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    277,
+    285,
+    278
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    278,
+    285,
+    286
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    278,
+    286,
+    279
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    279,
+    286,
+    287
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    279,
+    287,
+    272
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    272,
+    287,
+    280
+   ],
+   "color": [
+    92,
+    116,
+    91
+   ]
+  },
+  {
+   "indices": [
+    280,
+    288,
+    281
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    281,
+    288,
+    289
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    281,
+    289,
+    282
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    282,
+    289,
+    290
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    282,
+    290,
+    283
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    283,
+    290,
+    291
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    283,
+    291,
+    284
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    284,
+    291,
+    292
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    284,
+    292,
+    285
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    285,
+    292,
+    293
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    285,
+    293,
+    286
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    286,
+    293,
+    294
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    286,
+    294,
+    287
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    287,
+    294,
+    295
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    287,
+    295,
+    280
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    280,
+    295,
+    288
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    288,
+    296,
+    289
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    289,
+    296,
+    297
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    289,
+    297,
+    290
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    290,
+    297,
+    298
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    290,
+    298,
+    291
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    291,
+    298,
+    299
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    291,
+    299,
+    292
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    292,
+    299,
+    300
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    292,
+    300,
+    293
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    293,
+    300,
+    301
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    293,
+    301,
+    294
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    294,
+    301,
+    302
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    294,
+    302,
+    295
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    295,
+    302,
+    303
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    295,
+    303,
+    288
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    288,
+    303,
+    296
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    240,
+    241,
+    242
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    242,
+    243
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    243,
+    244
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    244,
+    245
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    245,
+    246
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    240,
+    246,
+    247
+   ],
+   "color": [
+    75,
+    96,
+    73
+   ]
+  },
+  {
+   "indices": [
+    296,
+    297,
+    298
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    296,
+    298,
+    299
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    296,
+    299,
+    300
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    296,
+    300,
+    301
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    296,
+    301,
+    302
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    296,
+    302,
+    303
+   ],
+   "color": [
+    187,
+    136,
+    104
+   ]
+  },
+  {
+   "indices": [
+    304,
+    312,
+    305
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    305,
+    312,
+    313
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    305,
+    313,
+    306
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    306,
+    313,
+    314
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    306,
+    314,
+    307
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    307,
+    314,
+    315
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    307,
+    315,
+    308
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    308,
+    315,
+    316
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    308,
+    316,
+    309
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    309,
+    316,
+    317
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    309,
+    317,
+    310
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    310,
+    317,
+    318
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    310,
+    318,
+    311
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    311,
+    318,
+    319
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    311,
+    319,
+    304
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    319,
+    312
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    312,
+    320,
+    313
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    313,
+    320,
+    321
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    313,
+    321,
+    314
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    314,
+    321,
+    322
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    314,
+    322,
+    315
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    315,
+    322,
+    323
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    315,
+    323,
+    316
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    316,
+    323,
+    324
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    316,
+    324,
+    317
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    317,
+    324,
+    325
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    317,
+    325,
+    318
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    318,
+    325,
+    326
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    318,
+    326,
+    319
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    319,
+    326,
+    327
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    319,
+    327,
+    312
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    312,
+    327,
+    320
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    320,
+    328,
+    321
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    321,
+    328,
+    329
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    321,
+    329,
+    322
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    322,
+    329,
+    330
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    322,
+    330,
+    323
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    323,
+    330,
+    331
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    323,
+    331,
+    324
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    324,
+    331,
+    332
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    324,
+    332,
+    325
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    325,
+    332,
+    333
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    325,
+    333,
+    326
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    326,
+    333,
+    334
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    326,
+    334,
+    327
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    327,
+    334,
+    335
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    327,
+    335,
+    320
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    320,
+    335,
+    328
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    328,
+    336,
+    329
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    329,
+    336,
+    337
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    329,
+    337,
+    330
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    330,
+    337,
+    338
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    330,
+    338,
+    331
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    331,
+    338,
+    339
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    331,
+    339,
+    332
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    332,
+    339,
+    340
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    332,
+    340,
+    333
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    333,
+    340,
+    341
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    333,
+    341,
+    334
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    334,
+    341,
+    342
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    334,
+    342,
+    335
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    335,
+    342,
+    343
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    335,
+    343,
+    328
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    328,
+    343,
+    336
+   ],
+   "color": [
+    62,
+    84,
+    99
+   ]
+  },
+  {
+   "indices": [
+    336,
+    344,
+    337
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    337,
+    344,
+    345
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    337,
+    345,
+    338
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    338,
+    345,
+    346
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    338,
+    346,
+    339
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    339,
+    346,
+    347
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    339,
+    347,
+    340
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    340,
+    347,
+    348
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    340,
+    348,
+    341
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    341,
+    348,
+    349
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    341,
+    349,
+    342
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    342,
+    349,
+    350
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    342,
+    350,
+    343
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    343,
+    350,
+    351
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    343,
+    351,
+    336
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    336,
+    351,
+    344
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    344,
+    352,
+    345
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    345,
+    352,
+    353
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    345,
+    353,
+    346
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    346,
+    353,
+    354
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    346,
+    354,
+    347
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    347,
+    354,
+    355
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    347,
+    355,
+    348
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    348,
+    355,
+    356
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    348,
+    356,
+    349
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    349,
+    356,
+    357
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    349,
+    357,
+    350
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    350,
+    357,
+    358
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    350,
+    358,
+    351
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    351,
+    358,
+    359
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    351,
+    359,
+    344
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    344,
+    359,
+    352
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    352,
+    360,
+    353
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    353,
+    360,
+    361
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    353,
+    361,
+    354
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    354,
+    361,
+    362
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    354,
+    362,
+    355
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    355,
+    362,
+    363
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    355,
+    363,
+    356
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    356,
+    363,
+    364
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    356,
+    364,
+    357
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    357,
+    364,
+    365
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    357,
+    365,
+    358
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    358,
+    365,
+    366
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    358,
+    366,
+    359
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    359,
+    366,
+    367
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    359,
+    367,
+    352
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    352,
+    367,
+    360
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    304,
+    305,
+    306
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    306,
+    307
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    307,
+    308
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    308,
+    309
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    309,
+    310
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    304,
+    310,
+    311
+   ],
+   "color": [
+    56,
+    78,
+    94
+   ]
+  },
+  {
+   "indices": [
+    360,
+    361,
+    362
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    360,
+    362,
+    363
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    360,
+    363,
+    364
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    360,
+    364,
+    365
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    360,
+    365,
+    366
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    360,
+    366,
+    367
+   ],
+   "color": [
+    52,
+    54,
+    53
+   ]
+  },
+  {
+   "indices": [
+    368,
+    370,
+    371
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    368,
+    371,
+    369
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    372,
+    373,
+    375
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    372,
+    375,
+    374
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    368,
+    372,
+    374
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    368,
+    374,
+    370
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    369,
+    371,
+    375
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    369,
+    375,
+    373
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    370,
+    374,
+    375
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    370,
+    375,
+    371
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    368,
+    369,
+    373
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    368,
+    373,
+    372
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    378,
+    379
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    379,
+    377
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    380,
+    381,
+    383
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    380,
+    383,
+    382
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    380,
+    382
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    382,
+    378
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    377,
+    379,
+    383
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    377,
+    383,
+    381
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    378,
+    382,
+    383
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    378,
+    383,
+    379
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    377,
+    381
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    376,
+    381,
+    380
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    384,
+    386,
+    387
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    384,
+    387,
+    385
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    388,
+    389,
+    391
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    388,
+    391,
+    390
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    384,
+    388,
+    390
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    384,
+    390,
+    386
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    385,
+    387,
+    391
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    385,
+    391,
+    389
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    386,
+    390,
+    391
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    386,
+    391,
+    387
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    384,
+    385,
+    389
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    384,
+    389,
+    388
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    392,
+    394,
+    395
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    392,
+    395,
+    393
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    396,
+    397,
+    399
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    396,
+    399,
+    398
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    392,
+    396,
+    398
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    392,
+    398,
+    394
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    393,
+    395,
+    399
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    393,
+    399,
+    397
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    394,
+    398,
+    399
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    394,
+    399,
+    395
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    392,
+    393,
+    397
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    392,
+    397,
+    396
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    400,
+    402,
+    403
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    400,
+    403,
+    401
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    404,
+    405,
+    407
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    404,
+    407,
+    406
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    400,
+    404,
+    406
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    400,
+    406,
+    402
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    401,
+    403,
+    407
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    401,
+    407,
+    405
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    402,
+    406,
+    407
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    402,
+    407,
+    403
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    400,
+    401,
+    405
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    400,
+    405,
+    404
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    408,
+    410,
+    411
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    408,
+    411,
+    409
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    412,
+    413,
+    415
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    412,
+    415,
+    414
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    408,
+    412,
+    414
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    408,
+    414,
+    410
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    409,
+    411,
+    415
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    409,
+    415,
+    413
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    410,
+    414,
+    415
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    410,
+    415,
+    411
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    408,
+    409,
+    413
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    408,
+    413,
+    412
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    416,
+    418,
+    419
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    416,
+    419,
+    417
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    420,
+    421,
+    423
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    420,
+    423,
+    422
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    416,
+    420,
+    422
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    416,
+    422,
+    418
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    417,
+    419,
+    423
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    417,
+    423,
+    421
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    418,
+    422,
+    423
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    418,
+    423,
+    419
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    416,
+    417,
+    421
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    416,
+    421,
+    420
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    426,
+    427
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    427,
+    425
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    428,
+    429,
+    431
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    428,
+    431,
+    430
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    428,
+    430
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    430,
+    426
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    425,
+    427,
+    431
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    425,
+    431,
+    429
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    426,
+    430,
+    431
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    426,
+    431,
+    427
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    425,
+    429
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    424,
+    429,
+    428
+   ],
+   "color": [
+    79,
+    69,
+    54
+   ]
+  },
+  {
+   "indices": [
+    432,
+    434,
+    435
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    432,
+    435,
+    433
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    436,
+    437,
+    439
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    436,
+    439,
+    438
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    432,
+    436,
+    438
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    432,
+    438,
+    434
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    433,
+    435,
+    439
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    433,
+    439,
+    437
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    434,
+    438,
+    439
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    434,
+    439,
+    435
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    432,
+    433,
+    437
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    432,
+    437,
+    436
+   ],
+   "color": [
+    48,
+    53,
+    49
+   ]
+  },
+  {
+   "indices": [
+    440,
+    442,
+    443
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    440,
+    443,
+    441
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    444,
+    445,
+    447
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    444,
+    447,
+    446
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    440,
+    444,
+    446
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    440,
+    446,
+    442
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    441,
+    443,
+    447
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    441,
+    447,
+    445
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    442,
+    446,
+    447
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    442,
+    447,
+    443
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    440,
+    441,
+    445
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    440,
+    445,
+    444
+   ],
+   "color": [
+    145,
+    115,
+    73
+   ]
+  },
+  {
+   "indices": [
+    448,
+    450,
+    451
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    448,
+    451,
+    449
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    452,
+    453,
+    455
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    452,
+    455,
+    454
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    448,
+    452,
+    454
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    448,
+    454,
+    450
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    449,
+    451,
+    455
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    449,
+    455,
+    453
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    450,
+    454,
+    455
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    450,
+    455,
+    451
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    448,
+    449,
+    453
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    448,
+    453,
+    452
+   ],
+   "color": [
+    75,
+    87,
+    63
+   ]
+  },
+  {
+   "indices": [
+    456,
+    458,
+    459
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    456,
+    459,
+    457
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    460,
+    461,
+    463
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    460,
+    463,
+    462
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    456,
+    460,
+    462
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    456,
+    462,
+    458
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    457,
+    459,
+    463
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    457,
+    463,
+    461
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    458,
+    462,
+    463
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    458,
+    463,
+    459
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    456,
+    457,
+    461
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    456,
+    461,
+    460
+   ],
+   "color": [
+    78,
+    86,
+    77
+   ]
+  },
+  {
+   "indices": [
+    464,
+    466,
+    467
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    464,
+    467,
+    465
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    468,
+    469,
+    471
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    468,
+    471,
+    470
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    464,
+    468,
+    470
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    464,
+    470,
+    466
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    465,
+    467,
+    471
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    465,
+    471,
+    469
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    466,
+    470,
+    471
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    466,
+    471,
+    467
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    464,
+    465,
+    469
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    464,
+    469,
+    468
+   ],
+   "color": [
+    62,
+    83,
+    71
+   ]
+  },
+  {
+   "indices": [
+    472,
+    474,
+    475
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    472,
+    475,
+    473
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    476,
+    477,
+    479
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    476,
+    479,
+    478
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    472,
+    476,
+    478
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    472,
+    478,
+    474
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    473,
+    475,
+    479
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    473,
+    479,
+    477
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    474,
+    478,
+    479
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    474,
+    479,
+    475
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    472,
+    473,
+    477
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    472,
+    477,
+    476
+   ],
+   "color": [
+    82,
+    92,
+    78
+   ]
+  },
+  {
+   "indices": [
+    480,
+    482,
+    483
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    480,
+    483,
+    481
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    484,
+    485,
+    487
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    484,
+    487,
+    486
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    480,
+    484,
+    486
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    480,
+    486,
+    482
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    481,
+    483,
+    487
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    481,
+    487,
+    485
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    482,
+    486,
+    487
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    482,
+    487,
+    483
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    480,
+    481,
+    485
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    480,
+    485,
+    484
+   ],
+   "color": [
+    65,
+    68,
+    55
+   ]
+  },
+  {
+   "indices": [
+    488,
+    490,
+    491
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    488,
+    491,
+    489
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    492,
+    493,
+    495
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    492,
+    495,
+    494
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    488,
+    492,
+    494
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    488,
+    494,
+    490
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    489,
+    491,
+    495
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    489,
+    495,
+    493
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    490,
+    494,
+    495
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    490,
+    495,
+    491
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    488,
+    489,
+    493
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    488,
+    493,
+    492
+   ],
+   "color": [
+    149,
+    139,
+    101
+   ]
+  },
+  {
+   "indices": [
+    496,
+    498,
+    499
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    496,
+    499,
+    497
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    500,
+    501,
+    503
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    500,
+    503,
+    502
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    496,
+    500,
+    502
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    496,
+    502,
+    498
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    497,
+    499,
+    503
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    497,
+    503,
+    501
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    498,
+    502,
+    503
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    498,
+    503,
+    499
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    496,
+    497,
+    501
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  },
+  {
+   "indices": [
+    496,
+    501,
+    500
+   ],
+   "color": [
+    133,
+    109,
+    68
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[
+  {"op":"move","dx":0,"dz":-5},
+  {"op":"use"},
+  {"op":"move","dx":0,"dz":-2.55},
+  {"op":"use"},
+  {"op":"move","dx":0,"dz":4.4},
+  {"op":"move","dx":2.7,"dz":0},
+  {"op":"use"}
+]

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "bad.ids",
+  "width": 640,
+  "height": 360,
+  "movementPerTick": 4,
+  "entities": [
+    {"id":"same","role":"player","x":0,"y":0,"width":10,"height":10},
+    {"id":"same","role":"solid","x":20,"y":0,"width":10,"height":10}
+  ]
+}
