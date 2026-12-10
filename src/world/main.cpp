@@ -1,4 +1,6 @@
 #include "world.hpp"
+#include "multiplayer.hpp"
+#include "../network/transport.hpp"
 #ifdef ENGINE_WITH_VIDEO
 #include "graphics.hpp"
 #endif
@@ -31,18 +33,33 @@ int main(int argc,char** argv) {
                 "create <world> <entity.json>","remove <world> <id>",
                 "force <world> <id> <fx> <fy> <fz> <ticks>",
                 "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>",
-                "profile <world> <replay.json>"});
+                "profile <world> <replay.json>", "net-replay <world> <ipv4> <port> <player>"});
 #ifdef ENGINE_WITH_VIDEO
             commands.push_back("render <world> <bmp> <gpu|cpu|auto> [replay.json [marker]]");
 #endif
 #ifdef ENGINE_GPU
             commands.push_back("play <world>");
+            commands.push_back("net-play <world> <ipv4> <port> <player>");
 #endif
             emit({{"ok",true},{"physics","Jolt"},{"hertz",60},{"commands",commands}});
         } else if((command=="create" || command=="remove") && argc==4) {
             emit(editProject(argv[2],command,argv[3]));
         } else if(argc>=3) {
             World world(loadProject(argv[2]));
+            if((command=="net-play" || command=="net-replay") && argc==6) {
+#ifndef ENGINE_GPU
+                if(command=="net-play") throw std::runtime_error("net-play requires ENGINE_GPU");
+#endif
+                MultiplayerClient client(world,argv[2],argv[3],reif::net::parsePort(argv[4]),argv[5]);
+#ifdef ENGINE_GPU
+                if(command=="net-play") {
+                    playGpu(world,&client);
+                    return 0;
+                }
+#endif
+                multiplayerReplay(world,client);
+                return 0;
+            }
 #ifdef ENGINE_WITH_VIDEO
             if(command=="render" && (argc>=5 && argc<=7)) {
                 const auto marker=argc==7?std::optional<std::string>(argv[6]):std::nullopt;

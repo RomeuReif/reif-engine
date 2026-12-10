@@ -24,3 +24,9 @@
 - Use o fluxo transacional de PHASE_09.md para mudanças via MCP. Guarde o diff, as asserções, o estado e a captura.
 - No Studio, aplique hierarquia e prefabs por patches revisados. Rode o pipeline de assets de PHASE_10.md quando mudar o importador.
 - Use `world profile` para medir CPU e `world render ... gpu` para medir a captura GPU. Mantenha os tempos fora do estado determinístico do replay.
+
+## Multiplayer 3D
+
+- Use PHASE_11.md e o replay do Posto Florestal para mudanças no servidor ou no cliente.
+- Verifique os dois pontos de vista, o estado após o reinício e as capturas do cliente observador.
+- Envie intenção de movimento pelo cliente. Resolva posição, coleta e construção no servidor.

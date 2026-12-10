@@ -345,6 +345,11 @@ void World::emitDust(int count) {
     particles_.emit(registry_.transforms.at(player_).position,count);
 }
 
+void World::replicateActor(const Transform& transform,float speed,float elapsed) {
+    registry_.transforms.at(player_)=transform;
+    animation_.step(scene(),transform,speed,elapsed,[this](float x,float z){return floor(x,z);});
+}
+
 void World::placeEffects() {
     effects_.place(registry_.transforms.at(player_).position,
         [this](float x,float z){return floor(x,z);});

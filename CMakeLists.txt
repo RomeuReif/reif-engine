@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.0.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.1.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -147,7 +147,7 @@ if(ENGINE_PHYSICS)
 endif()
 if(ENGINE_PHYSICS)
     add_executable(world src/world/main.cpp src/world/project.cpp src/world/physics.cpp src/world/features.cpp
-        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/studio/project.cpp src/studio/geometry.cpp)
+        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/world/multiplayer.cpp)
     target_compile_features(world PRIVATE cxx_std_20)
     target_link_libraries(world PRIVATE Jolt nlohmann_json::nlohmann_json)
     install(TARGETS world RUNTIME DESTINATION .)
@@ -196,11 +196,17 @@ if(ENGINE_PHYSICS AND BUILD_TESTING)
     endif()
 endif()
 
-add_executable(reifnet src/network/server.cpp src/network/transport.cpp)
-target_compile_features(reifnet PRIVATE cxx_std_20)
-target_link_libraries(reifnet PRIVATE nlohmann_json::nlohmann_json)
+add_library(reif_net STATIC src/network/transport.cpp src/network/level.cpp
+    src/studio/project.cpp src/studio/geometry.cpp)
+target_compile_features(reif_net PUBLIC cxx_std_20)
+target_link_libraries(reif_net PUBLIC nlohmann_json::nlohmann_json)
 if(WIN32)
-    target_link_libraries(reifnet PRIVATE ws2_32)
+    target_link_libraries(reif_net PRIVATE ws2_32)
+endif()
+add_executable(reifnet src/network/server.cpp)
+target_link_libraries(reifnet PRIVATE reif_net)
+if(ENGINE_PHYSICS)
+    target_link_libraries(world PRIVATE reif_net)
 endif()
 install(TARGETS reifnet RUNTIME DESTINATION .)
 if(BUILD_TESTING)
@@ -249,4 +255,21 @@ if(ENGINE_PHYSICS AND BUILD_TESTING)
             ENVIRONMENT "SDL_VIDEODRIVER=offscreen"
             PASS_REGULAR_EXPRESSION "\"gpuElapsedMs\"[ \t]*:[ \t]*[0-9]")
     endif()
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    set(multiplayer_backend none)
+    if(ENGINE_VIDEO)
+        set(multiplayer_backend cpu)
+    endif()
+    if(ENGINE_VIDEO AND ENGINE_GPU AND ENGINE_GPU_SMOKE_TEST)
+        set(multiplayer_backend gpu)
+    endif()
+    add_test(NAME world_multiplayer_two_clients_loot_and_base
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/multiplayer.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/outpost.world.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/outpost.replay.json"
+            "${CMAKE_CURRENT_BINARY_DIR}/multiplayer-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_multiplayer_two_clients_loot_and_base PROPERTIES TIMEOUT 70)
 endif()

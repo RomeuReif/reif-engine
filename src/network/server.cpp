@@ -1,4 +1,5 @@
 #include "transport.hpp"
+#include "level.hpp"
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -6,10 +7,14 @@
 #include <fstream>
 #include <iostream>
 #include <random>
+#include <optional>
+#include <memory>
 #include <stdexcept>
 #include <unordered_map>
+#include <unordered_set>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
 #include <windows.h>
 #else
 #include <fcntl.h>
@@ -20,6 +25,10 @@
 namespace fs=std::filesystem;
 using reif::net::Json;
 using reif::net::Socket;
+using reif::net::Level;
+using reif::net::coordinates;
+using reif::net::parsePort;
+using studio::Vec;
 namespace {
 volatile std::sig_atomic_t stopping=0;
 void stop(int) { stopping=1; }
@@ -94,9 +103,21 @@ private:
 };
 Json player() { return {{"inventory",Json::object()},{"health",100},{"position",{0,0}}}; }
 class Authority {
+    using Clock=std::chrono::steady_clock;
+    struct Session {
+        std::string name;
+        Clock::time_point seen=Clock::now(), inputUntil{};
+        Vec axes{};
+        bool sprint=false;
+        std::uint64_t sequence=0;
+    };
+
 public:
-    Authority(fs::path path,std::string admin):path_(std::move(path)),lock_(path_),admin_(std::move(admin)) {
-        state_=fs::exists(path_)?read(path_):Json{
+    Authority(fs::path path,std::string admin,const std::optional<fs::path>& world)
+        : path_(std::move(path)),lock_(path_),admin_(std::move(admin)) {
+        if(world) level_=std::make_unique<Level>(*world);
+        const bool existing=fs::exists(path_);
+        state_=existing?read(path_):Json{
             {"schemaVersion",1},{"revision",0},{"weather","clear"},{"players",Json::object()},
             {"vehicles",{{"truck",{{"position",{3,4}},{"fuel",80}}}}},
             {"bases",{{"camp",{{"position",{2,2}},{"integrity",100}}}}},
@@ -104,9 +125,24 @@ public:
             {"items",{{"loot.0",{{"kind","supply"},{"available",true},{"position",{0,1}},
                                     {"respawnMs",4000},{"respawnAt",0}}}}}};
         if(state_.at("schemaVersion")!=1) throw std::runtime_error("unsupported save schema");
-        if(!fs::exists(path_)) save(path_,state_);
+        if(level_ && !existing) {
+            state_["map"]=level_->fingerprint;
+            state_["bases"]["camp"].update({{"position",coordinates(level_->base)},{"level",0}});
+            state_["items"]["loot.0"].update({{"position",coordinates(level_->loot)},{"respawnMs",level_->respawnMs}});
+        }
+        if((level_ && state_.value("map",std::string{})!=level_->fingerprint) || (!level_ && state_.contains("map")))
+            throw std::runtime_error("save belongs to a different world; choose a separate save");
+        if(!existing) save(path_,state_);
     }
+
     void tick() {
+        const auto instant=Clock::now();
+        if(level_ && instant>=nextTick_) {
+            if(instant-nextTick_>std::chrono::milliseconds(150)) nextTick_=instant;
+            nextTick_+=std::chrono::milliseconds(50);
+            ++tick_;
+            simulate(instant);
+        }
         auto next=state_;
         bool changed=false;
         for(auto& item:next.at("items")) {
@@ -116,51 +152,172 @@ public:
                 changed=true;
             }
         }
-        if(changed) commit(std::move(next));
+        if(changed || (dirty_ && instant>=nextCheckpoint_)) commit(std::move(next));
     }
+
+    void flush() { if(dirty_) commit(state_); }
+
     Json command(const Json& request) {
         const auto op=request.at("op").get<std::string>();
-        if(op=="connect") {
-            const auto name=identifier(request.at("player"));
-            if(!state_.at("players").contains(name)) {
-                if(state_.at("players").size()>=64) throw std::runtime_error("player limit reached");
-                auto next=state_;
-                next.at("players")[name]=player();
-                commit(std::move(next));
-            }
-            if(sessions_.size()>=128) throw std::runtime_error("session limit reached");
-            const auto token=std::to_string(random_())+"-"+std::to_string(random_())+"-"+std::to_string(random_());
-            sessions_[token]=name;
-            return {{"ok",true},{"session",token},{"state",state_}};
-        }
+        if(op=="connect") return connect(request);
         if(op=="event") return admin(request);
         const auto token=request.at("session").get<std::string>();
-        const auto session=sessions_.find(token);
-        if(session==sessions_.end()) throw std::runtime_error("invalid session");
-        if(op=="state") return {{"ok",true},{"state",state_}};
-        if(op=="disconnect") { sessions_.erase(session); return {{"ok",true}}; }
+        const auto found=sessions_.find(token);
+        if(found==sessions_.end()) throw std::runtime_error("invalid session");
+        auto& session=found->second;
+        session.seen=Clock::now();
+        if(op=="state") return reply();
+        if(op=="disconnect") {
+            flush();
+            sessions_.erase(found);
+            return {{"ok",true}};
+        }
+        if(level_ && op=="input") return input(session,request);
+        if(level_ && op=="build") return build(session.name,identifier(request.at("base")));
         if(op!="collect") throw std::runtime_error("unknown operation");
-        const auto id=identifier(request.at("item"));
+        return collect(session.name,identifier(request.at("item")));
+    }
+
+private:
+    int baseLevel() const { return state_.at("bases").at("camp").value("level",0); }
+
+    Json reply(bool ok=true,const std::string& error={}) const {
+        auto state=state_;
+        if(level_) {
+            auto online=Json::object();
+            for(const auto& [token,session]:sessions_) {
+                online[session.name]={{"moving",moving_.contains(session.name)},{"sequence",session.sequence}};
+            }
+            state["multiplayer"]={{"tick",tick_},{"online",online}};
+        }
+        Json result={{"ok",ok},{"state",std::move(state)}};
+        if(!ok) result["error"]=error;
+        return result;
+    }
+
+    Json connect(const Json& request) {
+        const auto name=identifier(request.at("player"));
+        if(sessions_.size()>=(level_?level_->spawns.size():128))
+            throw std::runtime_error("session limit reached");
+        if(level_) {
+            if(request.value("map",std::string{})!=level_->fingerprint)
+                throw std::runtime_error("client world does not match server world");
+            for(const auto& [token,session]:sessions_)
+                if(session.name==name) throw std::runtime_error("player already connected");
+        }
+        if(!state_.at("players").contains(name)) {
+            if(state_.at("players").size()>=64) throw std::runtime_error("player limit reached");
+            auto next=state_;
+            auto actor=player();
+            if(level_) {
+                auto spawn=level_->spawns[0];
+                for(const auto& [token,other]:sessions_) {
+                    const auto position=level_->point(state_.at("players").at(other.name).at("position"));
+                    if(std::hypot(position.x-spawn.x,position.z-spawn.z)<1.f) spawn=level_->spawns[1];
+                }
+                actor.update({{"position",coordinates(spawn)},{"yaw",180}});
+            }
+            next.at("players")[name]=std::move(actor);
+            commit(std::move(next));
+        }
+        const auto token=std::to_string(random_())+"-"+std::to_string(random_())+"-"+std::to_string(random_());
+        sessions_.emplace(token,Session{name});
+        auto result=reply();
+        result["session"]=token;
+        return result;
+    }
+
+    Json input(Session& session,const Json& request) {
+        const auto& seq=request.at("sequence");
+        if(!seq.is_number_unsigned() || seq.get<std::uint64_t>()<=session.sequence)
+            throw std::runtime_error("input sequence must increase");
+        const auto& axes=request.at("axes");
+        if(!axes.is_array() || axes.size()!=2 || !axes[0].is_number() || !axes[1].is_number())
+            throw std::runtime_error("axes must be [x,z]");
+        const auto x=axes[0].get<float>(),z=axes[1].get<float>();
+        if(!std::isfinite(x) || !std::isfinite(z) || std::abs(x)>1 || std::abs(z)>1)
+            throw std::runtime_error("axes outside [-1,1]");
+        session.sprint=request.value("sprint",false);
+        session.sequence=seq.get<std::uint64_t>();
+        const Vec direction{x,0,z};
+        session.axes=studio::dot(direction,direction)>1 ? studio::unit(direction) : direction;
+        session.inputUntil=Clock::now()+std::chrono::milliseconds(300);
+        return reply();
+    }
+
+    void simulate(Clock::time_point instant) {
+        moving_.clear();
+        for(auto it=sessions_.begin();it!=sessions_.end();) {
+            if(instant-it->second.seen>std::chrono::seconds(15)) {
+                it=sessions_.erase(it);
+                continue;
+            }
+            const auto& session=(it++)->second;
+            auto& actor=state_.at("players").at(session.name);
+            if(actor.at("health")==0 || instant>=session.inputUntil ||
+               studio::dot(session.axes,session.axes)<1e-6f) continue;
+            const auto old=level_->point(actor.at("position"));
+            const auto next=level_->move(old,session.axes*(session.sprint?.25f:.15f),baseLevel());
+            const auto yaw=std::atan2(session.axes.x,session.axes.z)*57.2957795f;
+            if(next.x!=old.x || next.z!=old.z) {
+                actor["position"]=coordinates(next);
+                moving_.insert(session.name);
+                dirty_=true;
+            }
+            if(actor["yaw"]!=yaw) {
+                actor["yaw"]=yaw;
+                dirty_=true;
+            }
+        }
+    }
+
+    Json collect(const std::string& name,const std::string& id) {
         auto next=state_;
         auto& item=next.at("items").at(id);
-        if(!item.at("available").get<bool>()) return {{"ok",false},{"error","loot unavailable"},{"state",state_}};
-        auto& actor=next.at("players").at(session->second);
+        if(!item.at("available").get<bool>()) return reply(false,"loot unavailable");
+        auto& actor=next.at("players").at(name);
         const auto& a=actor.at("position"); const auto& b=item.at("position");
-        if(actor.at("health")==0 || std::hypot(a.at(0).get<float>()-b.at(0).get<float>(),
-            a.at(1).get<float>()-b.at(1).get<float>())>2.f) throw std::runtime_error("cannot collect from that position");
+        const bool near=level_?level_->reachable(level_->point(a),level_->point(b),2.f,baseLevel()):
+            std::hypot(a.at(0).get<float>()-b.at(0).get<float>(),a.at(1).get<float>()-b.at(1).get<float>())<=2.f;
+        if(actor.at("health")==0 || !near) return reply(false,"cannot collect from that position");
         auto& inventory=actor.at("inventory");
         const auto kind=item.at("kind").get<std::string>();
         inventory[kind]=inventory.value(kind,0)+1;
         item["available"]=false;
         item["respawnAt"]=now()+item.at("respawnMs").get<std::int64_t>();
         commit(std::move(next));
-        return {{"ok",true},{"state",state_}};
+        return reply();
     }
-private:
+
+    Json build(const std::string& name,const std::string& id) {
+        if(id!="camp") return reply(false,"unknown base");
+        if(baseLevel()!=0) return reply(false,"base already fortified");
+        auto next=state_;
+        auto& actor=next.at("players").at(name);
+        auto& inventory=actor.at("inventory");
+        if(actor.at("health")==0 || !level_->reachable(level_->point(actor.at("position")),level_->base,3.5f,0))
+            return reply(false,"base is out of reach");
+        if(inventory.value("supply",0)<1) return reply(false,"requires one supply");
+        const auto wall=level_->baseWall();
+        for(const auto& [token,session]:sessions_) {
+            const auto position=level_->point(next.at("players").at(session.name).at("position"));
+            if(std::abs(wall.center.x-position.x)<wall.half.x+.26f &&
+               std::abs(wall.center.z-position.z)<wall.half.z+.26f)
+                return reply(false,"base construction site is occupied");
+        }
+        inventory["supply"]=inventory.at("supply").get<int>()-1;
+        auto& base=next.at("bases").at(id);
+        base.update({{"level",1},{"builtBy",name},{"integrity",100}});
+        commit(std::move(next));
+        return reply();
+    }
+
     void commit(Json next) {
         next["revision"]=state_.at("revision").get<std::uint64_t>()+1;
         save(path_,next);
         state_=std::move(next);
+        dirty_=false;
+        nextCheckpoint_=Clock::now()+std::chrono::seconds(1);
     }
     Json admin(const Json& request) {
         if(admin_.empty() || request.value("admin",std::string{})!=admin_) throw std::runtime_error("invalid admin token");
@@ -194,35 +351,35 @@ private:
                 [type=="vehicle"?"fuel":"integrity"]=condition;
         } else throw std::runtime_error("unknown event");
         commit(std::move(next));
-        return {{"ok",true},{"state",state_}};
+        return reply();
     }
     fs::path path_;
     Lock lock_;
     std::string admin_;
     Json state_;
-    std::unordered_map<std::string,std::string> sessions_;
+    std::unordered_map<std::string,Session> sessions_;
+    std::unordered_set<std::string> moving_;
+    std::unique_ptr<Level> level_;
+    Clock::time_point nextTick_=Clock::now(), nextCheckpoint_=Clock::now();
+    std::uint64_t tick_=0;
+    bool dirty_=false;
     std::random_device random_;
 };
-unsigned port(const char* s) {
-    std::size_t used=0;
-    const std::string value(s);
-    const auto p=std::stoul(value,&used);
-    if(used!=value.size() || p==0 || p>65535) throw std::runtime_error("invalid port");
-    return unsigned(p);
-}
 }
 int main(int argc,char** argv) {
     try {
         const std::string action=argc>1?argv[1]:"";
-        if(action=="server" && argc==5) {
-            Authority world(argv[3],argv[4]);
-            auto server=Socket::listen(port(argv[2]));
+        if(action=="server" && (argc==5 || (argc>=7 && argc<=8 && std::string_view(argv[5])=="--world"))) {
+            const auto port=parsePort(argv[2]);
+            const std::string bind=argc==8?argv[7]:"127.0.0.1";
+            Authority world(argv[3],argv[4],argc>=7?std::optional<fs::path>(argv[6]):std::nullopt);
+            auto server=Socket::listen(port,bind);
             std::signal(SIGINT,stop);
             std::signal(SIGTERM,stop);
-            std::cout<<Json({{"ok",true},{"listening",port(argv[2])}}).dump()<<std::endl;
+            std::cout<<Json({{"ok",true},{"listening",port},{"bind",bind}}).dump()<<std::endl;
             while(!stopping) {
                 world.tick();
-                if(!server.ready(80)) continue;
+                if(!server.ready(argc>=7?10:80)) continue;
                 auto client=server.accept();
                 Json response;
                 try { response=world.command(client.read()); }
@@ -230,6 +387,7 @@ int main(int argc,char** argv) {
                 try { client.write(response); }
                 catch(const std::exception&) {} // O cliente pode fechar depois da publicação.
             }
+            world.flush();
             return 0;
         }
         if(action=="client" && argc>=5) {
@@ -240,13 +398,11 @@ int main(int argc,char** argv) {
             else if(op=="collect" && argc==6) { request["session"]=argv[4]; request["item"]=argv[5]; }
             else if(op=="event" && argc==6) { request["admin"]=argv[4]; request["event"]=read(argv[5]); }
             else throw std::runtime_error("invalid client arguments");
-            auto socket=Socket::connect(port(argv[2]));
-            socket.write(request);
-            auto response=socket.read();
+            auto response=reif::net::request(parsePort(argv[2]),"127.0.0.1",request);
             std::cout<<response.dump(2)<<'\n';
             return response.at("ok").get<bool>()?0:1;
         }
-        throw std::runtime_error("use reifnet server PORT SAVE ADMIN or reifnet client PORT connect|state|collect|event ...");
+        throw std::runtime_error("use reifnet server PORT SAVE ADMIN [--world MAP [BIND_IPV4]] or reifnet client PORT connect|state|collect|event ...");
     } catch(const std::exception& error) {
         std::cout<<Json({{"ok",false},{"error",error.what()}}).dump()<<'\n';
         return 2;

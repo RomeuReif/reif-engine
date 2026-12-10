@@ -337,6 +337,7 @@ struct Vertex {
 struct DrawList {
     std::vector<Vertex> vertices;
     int drawn=0,culled=0;
+    std::vector<std::string> visibleNetwork;
 
     void add(const studio::Mesh& mesh,const Transform& model,float scale,float roughness,float metalness,
              const Camera& camera,bool culling=true) {
@@ -362,7 +363,7 @@ struct DrawList {
     }
 };
 
-DrawList gather(const World& world,const Camera& camera,bool culling=true) {
+DrawList gather(const World& world,const Camera& camera,const std::vector<ReplicaObject>* replicas,bool culling=true) {
     DrawList result;
     const auto& scene=world.scene();
     const auto& ecs=world.registry();
@@ -387,9 +388,22 @@ DrawList gather(const World& world,const Camera& camera,bool culling=true) {
             result.add(mesh,transform,scene.entities[index].scale,.76f,.02f,camera,culling);
         }
     }
+    if(replicas) {
+        for(const auto& object:*replicas) {
+            const auto prior=result.vertices.size();
+            const auto mesh=object.avatar?*object.avatar:boxMesh(object.halfExtents,object.color);
+            auto scale=object.avatar?scene.entities[scene.actor].scale:1.f;
+            result.add(mesh,object.transform,scale,.70f,0.f,camera,culling);
+            if(result.vertices.size()!=prior && culling) result.visibleNetwork.push_back(object.id);
+        }
+    }
     return result;
 }
-struct DrawStats { int drawn,culled; std::size_t triangles,shadowTriangles,particles; };
+struct DrawStats {
+    int drawn,culled;
+    std::size_t triangles,shadowTriangles,particles;
+    std::vector<std::string> visibleNetwork;
+};
 
 void set(GL& gl,GLuint program,const char* name,Vec v) {
     gl.uniform3(gl.uniform(program,name),v.x,v.y,v.z);
@@ -481,11 +495,11 @@ struct FrameRenderer {
         return result;
     }
 
-    DrawStats draw(const World& world,const Camera& camera) {
+    DrawStats draw(const World& world,const Camera& camera,const std::vector<ReplicaObject>* replicas=nullptr) {
         const auto& air=world.atmosphere();
         const auto sun=unit(air.light);
-        const auto caster=gather(world,camera,false);
-        const auto visible=gather(world,camera);
+        const auto caster=gather(world,camera,replicas,false);
+        const auto visible=gather(world,camera,replicas);
         gl.enable(GL_DEPTH_TEST);
         submit(gl,depth,caster.vertices);
         gl.viewport(0,0,1024,1024);
@@ -538,12 +552,12 @@ struct FrameRenderer {
             gl.depthMask(GL_TRUE);
             gl.disable(GL_BLEND);
         }
-        return {visible.drawn,visible.culled,visible.vertices.size()/3,caster.vertices.size()/3,particles.size()};
+        return {visible.drawn,visible.culled,visible.vertices.size()/3,caster.vertices.size()/3,particles.size(),visible.visibleNetwork};
     }
 };
 }
 
-void playGpu(World& world) {
+void playGpu(World& world,MultiplayerClient* client) {
     Video video(true);
     GL gl;
     FrameRenderer renderer(gl);
@@ -554,6 +568,11 @@ void playGpu(World& world) {
     float orbit=.28f;
     bool debug=false;
     unsigned int frames=0;
+    auto networkUpdate=before;
+    std::string feedback;
+    auto status=[&](const Json& reply,const char* success) {
+        feedback=reply.at("ok").get<bool>()?success:reply.value("error",std::string("falha de rede"));
+    };
     SDL_SetWindowTitle(video.window,"Reif Engine GPU | WASD andar | Shift correr | mouse direito orbitar | Esc voltar");
     for(;;) {
         SDL_Event event;
@@ -562,13 +581,19 @@ void playGpu(World& world) {
                (event.type==SDL_EVENT_KEY_DOWN && event.key.scancode==SDL_SCANCODE_ESCAPE))
                 return;
             if(event.type==SDL_EVENT_KEY_DOWN && !event.key.repeat) {
-                if(event.key.scancode==SDL_SCANCODE_F3) {
-                    debug=!debug;
-                    if(!debug) SDL_SetWindowTitle(video.window,"Reif Engine GPU | F3 Debug | F6 FX | F7 Ragdoll | F8 Face");
+                if(client) {
+                    if(event.key.scancode==SDL_SCANCODE_E) status(client->collect(),"CAIXA COLETADA");
+                    if(event.key.scancode==SDL_SCANCODE_F) status(client->fortify(),"BASE FORTIFICADA");
+                    if(event.key.scancode==SDL_SCANCODE_F3) debug=!debug;
+                } else {
+                    if(event.key.scancode==SDL_SCANCODE_F3) {
+                        debug=!debug;
+                        if(!debug) SDL_SetWindowTitle(video.window,"Reif Engine GPU | F3 Debug | F6 FX | F7 Ragdoll | F8 Face");
+                    }
+                    if(event.key.scancode==SDL_SCANCODE_F6) world.placeEffects();
+                    if(event.key.scancode==SDL_SCANCODE_F7) world.toggleRagdoll({.4f,0,1.f});
+                    if(event.key.scancode==SDL_SCANCODE_F8) world.setFace({{"smile",1},{"jaw",.4f}});
                 }
-                if(event.key.scancode==SDL_SCANCODE_F6) world.placeEffects();
-                if(event.key.scancode==SDL_SCANCODE_F7) world.toggleRagdoll({.4f,0,1.f});
-                if(event.key.scancode==SDL_SCANCODE_F8) world.setFace({{"smile",1},{"jaw",.4f}});
             }
             if(event.type==SDL_EVENT_MOUSE_MOTION && (event.motion.state&SDL_BUTTON_RMASK))
                 orbit-=event.motion.xrel*.009f;
@@ -582,14 +607,33 @@ void playGpu(World& world) {
         const Vec motion=lateral*(int(keys[SDL_SCANCODE_D])-int(keys[SDL_SCANCODE_A]))+
             back*(int(keys[SDL_SCANCODE_S])-int(keys[SDL_SCANCODE_W]));
         const float speed=(keys[SDL_SCANCODE_LSHIFT] || keys[SDL_SCANCODE_RSHIFT])?5.4f:3.f;
-        while(lag>=World::timestep) {
-            world.step(unit(motion)*speed);
-            lag-=World::timestep;
+        if(client) {
+            if(now>=networkUpdate) {
+                networkUpdate=now+std::chrono::milliseconds(50);
+                const auto response=client->input(unit(motion),speed>4);
+                if(!response.at("ok").get<bool>())
+                    throw std::runtime_error(response.value("error",std::string("input rejected")));
+                const auto& state=client->snapshot();
+                const auto& own=state.at("players").at(client->player());
+                const auto supply=own.at("inventory").value("supply",0);
+                const auto base=state.at("bases").at("camp").at("level").get<int>();
+                const auto players=state.at("multiplayer").at("online").size();
+                const auto title="Reif Multiplayer | "+client->player()+" | "+std::to_string(players)+
+                    "/2 | suprimentos "+std::to_string(supply)+" | base "+std::to_string(base)+
+                    " | E coletar, F fortificar"+(feedback.empty()?"":" | "+feedback)+
+                    (debug?" | tick "+state.at("multiplayer").at("tick").dump():"");
+                SDL_SetWindowTitle(video.window,title.c_str());
+            }
+        } else {
+            while(lag>=World::timestep) {
+                world.step(unit(motion)*speed);
+                lag-=World::timestep;
+            }
         }
         const auto& player=world.registry().transforms.at(world.player()).position;
         const auto focus=player+Vec{0,1.05f,0};
-        const auto stats=renderer.draw(world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus});
-        if(debug && ++frames%10==1) {
+        const auto stats=renderer.draw(world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus},client?&client->objects():nullptr);
+        if(!client && debug && ++frames%10==1) {
             const auto profile=world.profile().inspect();
             const auto title="Reif Debug | tick "+std::to_string(profile.at("ticks").get<std::uint64_t>())
                 +" | cells "+std::to_string(world.stream()?world.stream()->active.size():0)
@@ -603,12 +647,13 @@ void playGpu(World& world) {
     }
 }
 
-Json renderGpuFrame(const World& world,const fs::path& output) {
+Json renderGpuFrame(const World& world,const fs::path& output,const std::vector<ReplicaObject>* replicas) {
     Video window;
     GL gl;
     FrameRenderer renderer(gl);
     const auto focus=world.registry().transforms.at(world.player()).position+Vec{0,.9f,0};
-    const auto camera=world.stream()?Camera{focus+Vec{3.75f,2.25f,5.75f},focus}:Camera{};
+    const auto camera=replicas?Camera{focus+Vec{1.7f,2.7f,6.f},focus+Vec{.65f,-.20f,-1.35f}}:
+        world.stream()?Camera{focus+Vec{3.75f,2.25f,5.75f},focus}:Camera{};
     GLint counterBits=0;
     gl.queryInfo(GL_TIMESTAMP,GL_QUERY_COUNTER_BITS,&counterBits);
     std::array<GLuint,2> query{};
@@ -617,7 +662,7 @@ Json renderGpuFrame(const World& world,const fs::path& output) {
         gl.queryTimestamp(query[0],GL_TIMESTAMP);
     }
     const auto cpuStart=std::chrono::steady_clock::now();
-    const auto batch=renderer.draw(world,camera);
+    const auto batch=renderer.draw(world,camera,replicas);
     const auto cpuMs=std::chrono::duration<double,std::milli>(
         std::chrono::steady_clock::now()-cpuStart).count();
     Json gpuMs=nullptr;
@@ -644,7 +689,7 @@ Json renderGpuFrame(const World& world,const fs::path& output) {
     return {{"ok",true},{"backend","gpu"},{"api","OpenGL 3.3"},
             {"device",device?device:"unknown"},{"drawn",batch.drawn},{"culled",batch.culled},
             {"triangles",batch.triangles},{"shadowTriangles",batch.shadowTriangles},
-            {"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
+            {"visibleNetwork",batch.visibleNetwork},{"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
             {"hour",world.atmosphere().hour},{"file",output.string()},
             {"profile",{{"cpuSubmitMs",cpuMs},{"gpuElapsedMs",gpuMs},{"simulation",world.profile().inspect()}}}};
 }

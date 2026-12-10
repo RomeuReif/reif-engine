@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.1.0 · Multiplayer 3D
+
+- Dois clientes World exibem a mesma cena, com avatares, loot e base replicados por um servidor dedicado.
+- O replay valida movimento autoritativo, disputa de loot, construção persistente e colisão depois do reinício.
+
 ## 1.0.0 · Ferramentas e simulação
 
 - Pipeline OBJ/MTL, malha cozida nativa e pacote reproduzível com verificação SHA-256.

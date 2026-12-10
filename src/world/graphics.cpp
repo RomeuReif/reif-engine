@@ -18,14 +18,15 @@ studio::Mesh boxMesh(Vec h,studio::Color color) {
     return mesh;
 }
 
-Json renderFrame(const World& world,const fs::path& output,const std::string& backend) {
+Json renderFrame(const World& world,const fs::path& output,const std::string& backend,
+                 const std::vector<ReplicaObject>* replicas) {
     if(backend!="cpu" && backend!="gpu" && backend!="auto")
         throw std::runtime_error("backend must be cpu, gpu or auto");
     std::string fallback;
     if(backend!="cpu") {
 #ifdef ENGINE_GPU
         try {
-            return renderGpuFrame(world,output);
+            return renderGpuFrame(world,output,replicas);
         } catch(const std::runtime_error& error) {
             if(backend=="gpu") throw;
             fallback=error.what();
@@ -104,8 +105,22 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         scene.meshes.push_back(std::move(mesh));
         scene.entities.push_back({"@effect","Scene effect","@effect",{0,-scene.terrain.height(0,0),0},{},1.f});
     }
-    studio::capture(frame,output,world.stream()?"runtime":"scene");
+    auto replicated=Json::array();
+    if(replicas) {
+        for(const auto& object:*replicas) {
+            auto mesh=object.avatar?*object.avatar:boxMesh(object.halfExtents,object.color);
+            const float scale=object.avatar?scene.entities[scene.actor].scale:1.f;
+            for(auto& vertex:mesh.vertices) vertex=object.transform.rotation.apply(vertex*scale);
+            auto p=object.transform.position-offset;
+            p.y-=scene.terrain.height(p.x,p.z);
+            scene.meshes.push_back(std::move(mesh));
+            scene.entities.push_back({object.id,object.id,"@net",p,{},1});
+            replicated.push_back(object.id);
+        }
+    }
+    studio::capture(frame,output,(world.stream() || replicas)?"runtime":"scene");
     auto result=Json{{"ok",true},{"backend","cpu"},{"file",output.string()}};
+    if(replicas) result["submittedNetwork"]=std::move(replicated);
     if(!fallback.empty()) result["fallbackReason"]=fallback;
     return result;
 }

@@ -1,10 +1,12 @@
 #include "transport.hpp"
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <stdexcept>
 #include <utility>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #else
@@ -37,11 +39,12 @@ Socket openSocket() {
 #endif
     return Socket(SocketHandle(s));
 }
-sockaddr_in local(unsigned port) {
+sockaddr_in addressOf(unsigned port, std::string_view host) {
     if(port==0 || port>65535) throw std::runtime_error("port outside range");
     sockaddr_in address{};
     address.sin_family=AF_INET;
-    address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+    if(inet_pton(AF_INET,std::string(host).c_str(),&address.sin_addr)!=1)
+        throw std::runtime_error("expected a numeric IPv4 address");
     address.sin_port=htons(static_cast<unsigned short>(port));
     return address;
 }
@@ -66,7 +69,7 @@ Socket& Socket::operator=(Socket&& other) noexcept {
     }
     return *this;
 }
-Socket Socket::listen(unsigned port) {
+Socket Socket::listen(unsigned port, std::string_view host) {
     auto s=openSocket();
     const int reuse=1;
 #ifdef _WIN32
@@ -75,16 +78,16 @@ Socket Socket::listen(unsigned port) {
     const auto opt=SO_REUSEADDR;
 #endif
     setsockopt(fd(s.value_),SOL_SOCKET,opt,reinterpret_cast<const char*>(&reuse),sizeof(reuse));
-    const auto address=local(port);
+    const auto address=addressOf(port,host);
     if(::bind(fd(s.value_),reinterpret_cast<const sockaddr*>(&address),sizeof(address))!=0 ||
-       ::listen(fd(s.value_),16)!=0) throw std::runtime_error("cannot listen on loopback port "+std::to_string(port));
+       ::listen(fd(s.value_),16)!=0) throw std::runtime_error("cannot listen on "+std::string(host)+":"+std::to_string(port));
     return s;
 }
-Socket Socket::connect(unsigned port) {
+Socket Socket::connect(unsigned port, std::string_view host) {
     auto s=openSocket();
-    const auto address=local(port);
+    const auto address=addressOf(port,host);
     if(::connect(fd(s.value_),reinterpret_cast<const sockaddr*>(&address),sizeof(address))!=0)
-        throw std::runtime_error("cannot connect to local server");
+        throw std::runtime_error("cannot connect to "+std::string(host)+":"+std::to_string(port));
     timeouts(fd(s.value_));
     return s;
 }
@@ -142,4 +145,19 @@ void Socket::write(const Json& document) const {
         offset+=sent;
     }
 }
+unsigned parsePort(std::string_view value) {
+    unsigned port=0;
+    const auto end=value.data()+value.size();
+    const auto parsed=std::from_chars(value.data(),end,port);
+    if(parsed.ec!=std::errc{} || parsed.ptr!=end || port==0 || port>65535)
+        throw std::runtime_error("invalid port");
+    return port;
+}
+
+Json request(unsigned port,std::string_view host,const Json& document) {
+    auto socket=Socket::connect(port,host);
+    socket.write(document);
+    return socket.read();
+}
+
 }

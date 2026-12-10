@@ -90,6 +90,7 @@ public:
     World& operator=(const World&) = delete;
 
     void step(Vec desiredVelocity);
+    void replicateActor(const Transform& transform,float speed,float elapsed);
     Entity spawn(const AuthoredBody& body);
     void destroy(Entity entity);
     Json contacts() const;

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "players": ["alice", "bob"],
+  "move": {"alice": [0.35, -1], "bob": [-0.2, -1]},
+  "minimumProgress": 0.4,
+  "buildApproachX": -4.45,
+  "lootId": "loot.0",
+  "baseId": "camp",
+  "checkpoints": ["before", "after-collect", "after-build", "after-restart"]
+}
