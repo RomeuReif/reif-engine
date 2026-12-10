@@ -21,7 +21,11 @@ public:
 
     Json state();
     Json input(Vec direction,bool sprint);
-    Json collect();
+    Json collect(const std::string& item="loot.0");
+    Json collectNearby();
+    Json stash(const std::string& direction,const std::string& item);
+    Json consume(const std::string& item);
+    Json respawn();
     Json fortify();
     const Json& snapshot() const { return snapshot_; }
     const std::vector<ReplicaObject>& objects() const { return objects_; }

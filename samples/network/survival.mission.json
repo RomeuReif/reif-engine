@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "player": "alice",
+  "observer": "bob",
+  "lootWaypoint": [-4.62, -0.92],
+  "infectedWaypoint": [-5.8, -2.15],
+  "playerLoot": "loot.0",
+  "observerLoot": "loot.food"
+}

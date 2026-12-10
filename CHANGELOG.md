@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.4.0 · Loop de sobrevivência multiplayer
+
+- Necessidades, infectado, morte, corpo, respawn e stash no servidor dedicado.
+- Dois agentes determinísticos executam a missão e o MCP valida o save restaurado.
+
 ## 1.3.0 · Infraestrutura de benchmark OpenGL
 
 - Benchmark da Expedição separa CPU, GPU e FPS e rejeita renderizadores por software para o aceite de 60 FPS.

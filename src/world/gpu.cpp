@@ -584,9 +584,16 @@ void playGpu(World& world,MultiplayerClient* client) {
                 return;
             if(event.type==SDL_EVENT_KEY_DOWN && !event.key.repeat) {
                 if(client) {
-                    if(event.key.scancode==SDL_SCANCODE_E) status(client->collect(),"CAIXA COLETADA");
+                    if(event.key.scancode==SDL_SCANCODE_E) status(client->collectNearby(),"CAIXA COLETADA");
                     if(event.key.scancode==SDL_SCANCODE_F) status(client->fortify(),"BASE FORTIFICADA");
                     if(event.key.scancode==SDL_SCANCODE_F3) debug=!debug;
+                    if(client->snapshot().contains("survival")) {
+                        if(event.key.scancode==SDL_SCANCODE_G) status(client->stash("deposit","supply"),"GUARDADO");
+                        if(event.key.scancode==SDL_SCANCODE_H) status(client->stash("withdraw","supply"),"RETIRADO");
+                        if(event.key.scancode==SDL_SCANCODE_Q) status(client->consume("food"),"COMEU");
+                        if(event.key.scancode==SDL_SCANCODE_C) status(client->consume("water"),"BEBEU");
+                        if(event.key.scancode==SDL_SCANCODE_R) status(client->respawn(),"RESPAWN");
+                    }
                 } else {
                     if(event.key.scancode==SDL_SCANCODE_F3) {
                         debug=!debug;
@@ -620,10 +627,13 @@ void playGpu(World& world,MultiplayerClient* client) {
                 const auto supply=own.at("inventory").value("supply",0);
                 const auto base=state.at("bases").at("camp").at("level").get<int>();
                 const auto players=state.at("multiplayer").at("online").size();
-                const auto title="Reif Multiplayer | "+client->player()+" | "+std::to_string(players)+
+                auto title="Reif Multiplayer | "+client->player()+" | "+std::to_string(players)+
                     "/2 | suprimentos "+std::to_string(supply)+" | base "+std::to_string(base)+
                     " | E coletar, F fortificar"+(feedback.empty()?"":" | "+feedback)+
                     (debug?" | tick "+state.at("multiplayer").at("tick").dump():"");
+                if(state.contains("survival"))
+                    title += " | HP "+own.at("health").dump()+" | comida "+own.at("hunger").dump()+
+                        " | agua "+own.at("thirst").dump()+" | G/H stash, Q/C consumir, R respawn";
                 SDL_SetWindowTitle(video.window,title.c_str());
             }
         } else {

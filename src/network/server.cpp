@@ -1,5 +1,6 @@
 #include "transport.hpp"
 #include "level.hpp"
+#include "survival_loop.hpp"
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -26,6 +27,7 @@ namespace fs=std::filesystem;
 using reif::net::Json;
 using reif::net::Socket;
 using reif::net::Level;
+using reif::net::SurvivalLoop;
 using reif::net::coordinates;
 using reif::net::parsePort;
 using studio::Vec;
@@ -115,7 +117,10 @@ class Authority {
 public:
     Authority(fs::path path,std::string admin,const std::optional<fs::path>& world)
         : path_(std::move(path)),lock_(path_),admin_(std::move(admin)) {
-        if(world) level_=std::make_unique<Level>(*world);
+        if(world) {
+            level_=std::make_unique<Level>(*world);
+            if(!level_->survival.is_null()) survival_=std::make_unique<SurvivalLoop>(*level_,level_->survival);
+        }
         const bool existing=fs::exists(path_);
         state_=existing?read(path_):Json{
             {"schemaVersion",1},{"revision",0},{"weather","clear"},{"players",Json::object()},
@@ -132,6 +137,7 @@ public:
         }
         if((level_ && state_.value("map",std::string{})!=level_->fingerprint) || (!level_ && state_.contains("map")))
             throw std::runtime_error("save belongs to a different world; choose a separate save");
+        if(!existing && survival_) survival_->seed(state_);
         if(!existing) save(path_,state_);
     }
 
@@ -142,6 +148,14 @@ public:
             nextTick_+=std::chrono::milliseconds(50);
             ++tick_;
             simulate(instant);
+            if(survival_) {
+                std::vector<std::string> active;
+                for(const auto& [token,session]:sessions_) active.push_back(session.name);
+                std::ranges::sort(active);
+                const auto before=state_.at("survival").at("eventNumber");
+                dirty_=survival_->step(state_,active) || dirty_;
+                if(before!=state_.at("survival").at("eventNumber")) commit(state_);
+            }
         }
         auto next=state_;
         bool changed=false;
@@ -174,6 +188,13 @@ public:
         }
         if(level_ && op=="input") return input(session,request);
         if(level_ && op=="build") return build(session.name,identifier(request.at("base")));
+        if(survival_ && (op=="consume" || op=="stash" || op=="respawn")) {
+            auto next=state_;
+            if(const auto error=survival_->action(next,session.name,request)) return reply(false,*error);
+            if(op=="respawn") session.inputUntil={};
+            commit(std::move(next));
+            return reply();
+        }
         if(op!="collect") throw std::runtime_error("unknown operation");
         return collect(session.name,identifier(request.at("item")));
     }
@@ -217,7 +238,8 @@ private:
                 }
                 actor.update({{"position",coordinates(spawn)},{"yaw",180}});
             }
-            next.at("players")[name]=std::move(actor);
+            if(survival_) survival_->spawn(next,name,level_->point(actor.at("position")),false);
+            else next.at("players")[name]=std::move(actor);
             commit(std::move(next));
         }
         const auto token=std::to_string(random_())+"-"+std::to_string(random_())+"-"+std::to_string(random_());
@@ -285,6 +307,7 @@ private:
         inventory[kind]=inventory.value(kind,0)+1;
         item["available"]=false;
         item["respawnAt"]=now()+item.at("respawnMs").get<std::int64_t>();
+        if(survival_) survival_->collect(next,name,id);
         commit(std::move(next));
         return reply();
     }
@@ -338,6 +361,11 @@ private:
             const auto amount=event.at("amount").get<int>();
             if(amount<1 || amount>100) throw std::runtime_error("invalid damage");
             auto& target=next.at("players").at(id);
+            if(survival_) {
+                survival_->damage(next,id,amount,"admin");
+                commit(std::move(next));
+                return reply();
+            }
             const auto was=target.at("health").get<int>();
             target["health"]=std::max(0,was-amount);
             if(was>0 && target.at("health")==0) {
@@ -360,6 +388,7 @@ private:
     std::unordered_map<std::string,Session> sessions_;
     std::unordered_set<std::string> moving_;
     std::unique_ptr<Level> level_;
+    std::unique_ptr<SurvivalLoop> survival_;
     Clock::time_point nextTick_=Clock::now(), nextCheckpoint_=Clock::now();
     std::uint64_t tick_=0;
     bool dirty_=false;

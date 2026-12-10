@@ -113,6 +113,8 @@ Json tools() {
     result.push_back(description("studio_validate","Run a 3D world replay, optional capture and transaction verification",
         {{"world",file},{"replay",file},{"transaction",file},{"backend",{{"enum",{"cpu","gpu","auto","none"}}}}},{"world","replay"}));
 #endif
+    result.push_back(description("survival_validate_save","Validate the multiplayer survival loop and compare persisted snapshots",
+        {{"save",file},{"before",file},{"player",file},{"observer",file}},{"save","player","observer"}));
     return result;
 }
 
@@ -142,6 +144,7 @@ public:
             return replay(read(path), resolve(args.at("replay").get<std::string>()), name == "capture_screen");
         }
         if (name == "validate_report") return report(args);
+        if (name == "survival_validate_save") return validateSurvival(args);
 #ifdef ENGINE_WITH_STUDIO
         if (name == "studio_inspect") {
             const auto doc=studio::load(scenePath(args));
@@ -429,6 +432,53 @@ private:
         }
 #endif
         return {{"replay", result}, {"assertions", input.assertions}, {"capture", frame}, {"state", state_}};
+    }
+
+    Json validateSurvival(const Json& args) {
+        const auto save=Json::parse(read(resolve(args.at("save").get<std::string>())));
+        const auto name=args.at("player").get<std::string>();
+        const auto observer=args.at("observer").get<std::string>();
+        const auto& actors=save.at("players");
+        const auto& loop=save.at("survival");
+        const auto& events=loop.at("events");
+        const auto& actor=actors.at(name);
+        auto checks=Json::object();
+        const std::array<std::string,6> expected{"spawn","loot_collected","needs","infected_hit","death","respawn"};
+        std::size_t next=0;
+        std::uint64_t prior=0;
+        bool ordered=true,deposited=false,observedSpawn=false,observerConsumed=false,infectedDeath=false;
+        for(const auto& event:events) {
+            const auto seq=event.at("seq").get<std::uint64_t>();
+            ordered=ordered && seq>prior;
+            prior=seq;
+            const auto type=event.at("type");
+            if(event.at("player")==observer) {
+                if(type=="spawn") observedSpawn=true;
+                if(type=="consumed") observerConsumed=true;
+            }
+            if(event.at("player")!=name) continue;
+            if(type=="stash_deposit") deposited=true;
+            if(type=="death" && event.at("details").at("cause")=="infected") infectedDeath=true;
+            if(next<expected.size() && type==expected[next]) {
+                if(type!="needs" || (event.at("details").at("hunger")<100 && event.at("details").at("thirst")<100))
+                    ++next;
+            }
+        }
+        checks["orderedLoop"]=ordered && next==expected.size() && infectedDeath;
+        checks["twoPlayers"]=name!=observer && actors.contains(observer) && observedSpawn && observerConsumed;
+        const auto& inventory=loop.at("stash").at("items");
+        checks["stashRetained"]=deposited && inventory.contains(name) && inventory.at(name).value("supply",0)==1;
+        checks["corpseRetained"]=save.at("bodies").contains(name+".1");
+        checks["respawned"]=actor.at("life")==2 && actor.at("health")>0;
+        checks["lootCommitted"]=save.at("items").at("loot.0").at("available")==false;
+        if(args.contains("before")) {
+            const auto earlier=Json::parse(read(resolve(args.at("before").get<std::string>())));
+            checks["restartPreserved"]=earlier==save;
+        }
+        bool ok=true;
+        for(const auto& row:checks) ok=ok && row==true;
+        return {{"ok",ok},{"checks",checks},{"revision",save.at("revision")},{"events",events},
+                {"players",actors},{"stash",loop.at("stash")},{"bodies",save.at("bodies")}};
     }
 
     Json report(const Json& args) {

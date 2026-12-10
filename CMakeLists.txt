@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.3.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.4.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -205,7 +205,7 @@ target_link_libraries(reif_net PUBLIC nlohmann_json::nlohmann_json)
 if(WIN32)
     target_link_libraries(reif_net PRIVATE ws2_32)
 endif()
-add_executable(reifnet src/network/server.cpp)
+add_executable(reifnet src/network/server.cpp src/network/survival_loop.cpp)
 target_link_libraries(reifnet PRIVATE reif_net)
 if(ENGINE_PHYSICS)
     target_link_libraries(reif_world PUBLIC reif_net)
@@ -295,4 +295,14 @@ if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_VIDEO AND ENGINE_PHYSICS AND 
     set_tests_properties(world_opengl_benchmark_smoke PROPERTIES
         ENVIRONMENT "SDL_VIDEODRIVER=offscreen"
         PASS_REGULAR_EXPRESSION "acceptance60Fps.*false")
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME world_survival_two_agents_and_mcp_restart
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/survival_mission.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival.world.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival.mission.json"
+            "${CMAKE_CURRENT_BINARY_DIR}/survival-mission-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_survival_two_agents_and_mcp_restart PROPERTIES TIMEOUT 55)
 endif()

@@ -37,6 +37,7 @@ Level::Level(const studio::fs::path& file) {
         throw std::runtime_error("multiplayer scene path must be relative");
     scene = studio::load(file.parent_path() / sceneFile);
     const auto& rules = world.at("multiplayer");
+    survival=world.value("survival",Json(nullptr));
     const auto& starts = rules.at("spawns");
     if (!starts.is_array() || starts.size() != spawns.size()) throw std::runtime_error("expected two spawn points");
     for (std::size_t i = 0; i < spawns.size(); ++i) spawns[i] = point(starts[i]);
@@ -59,7 +60,7 @@ Level::Level(const studio::fs::path& file) {
     for (const auto& collider : solids)
         geometry.push_back({vec(collider.center),vec(collider.half),vec(collider.axes.x),
                             vec(collider.axes.y),vec(collider.axes.z)});
-    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump());
+    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump() + (survival.is_null()?std::string{}:survival.dump()));
 }
 
 studio::Vec Level::point(const studio::Json& data) const {
