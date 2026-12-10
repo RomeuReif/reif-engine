@@ -1,0 +1,31 @@
+file(MAKE_DIRECTORY "${WORK}")
+function(render backend via output)
+    execute_process(
+        COMMAND "${CMAKE_COMMAND}" -E env "SDL_VIDEODRIVER=${via}" "${WORLD}"
+            render "${SAMPLE}/outpost.world.json" "${WORK}/${output}.bmp" "${backend}"
+            "${SAMPLE}/acceptance.replay.json"
+        RESULT_VARIABLE code OUTPUT_VARIABLE reply)
+    if(NOT code EQUAL 0)
+        message(FATAL_ERROR "render failed for ${backend}: ${reply}")
+    endif()
+    file(SIZE "${WORK}/${output}.bmp" bytes)
+    if(bytes LESS 2000000)
+        message(FATAL_ERROR "capture is incomplete")
+    endif()
+    set(result "${reply}" PARENT_SCOPE)
+endfunction()
+
+render(gpu offscreen accelerated)
+string(JSON backend GET "${result}" backend)
+string(JSON visible GET "${result}" drawn)
+string(JSON culled GET "${result}" culled)
+string(JSON triangles GET "${result}" triangles)
+if(NOT backend STREQUAL "gpu" OR visible LESS 10 OR culled LESS 1 OR triangles LESS 8000)
+    message(FATAL_ERROR "invalid visibility statistics: ${result}")
+endif()
+render(auto dummy fallback)
+string(JSON backend GET "${result}" backend)
+string(JSON why GET "${result}" fallbackReason)
+if(NOT backend STREQUAL "cpu" OR why STREQUAL "")
+    message(FATAL_ERROR "auto did not exercise the CPU fallback: ${result}")
+endif()

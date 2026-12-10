@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.6.2 · Renderer OpenGL
+
+- Viewport de runtime OpenGL 3.3, PBR básico e culling por esfera no frustum.
+- Capturas do mesmo estado ECS em CPU ou OpenGL, inclusive após replay.
+- Playtest GPU e teste de fallback sem contexto OpenGL.
+
 ## 0.6.1 · ECS e física
 
 - Runtime `world` com IDs e componentes separados para transformação, apresentação e corpos.

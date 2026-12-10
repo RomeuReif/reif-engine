@@ -1,4 +1,7 @@
 #include "world.hpp"
+#ifdef ENGINE_WITH_VIDEO
+#include "graphics.hpp"
+#endif
 
 #include <iostream>
 #include <stdexcept>
@@ -28,11 +31,32 @@ int main(int argc,char** argv) {
                 "create <world> <entity.json>","remove <world> <id>",
                 "force <world> <id> <fx> <fy> <fz> <ticks>",
                 "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>"});
+#ifdef ENGINE_WITH_VIDEO
+            commands.push_back("render <world> <bmp> <gpu|cpu|auto> [replay.json]");
+#endif
+#ifdef ENGINE_GPU
+            commands.push_back("play <world>");
+#endif
             emit({{"ok",true},{"physics","Jolt"},{"hertz",60},{"commands",commands}});
         } else if((command=="create" || command=="remove") && argc==4) {
             emit(editProject(argv[2],command,argv[3]));
         } else if(argc>=3) {
             World world(loadProject(argv[2]));
+#ifdef ENGINE_WITH_VIDEO
+            if(command=="render" && (argc==5 || argc==6)) {
+                if(argc==6 && !replay(world,readJson(argv[5])).at("ok").get<bool>())
+                    throw std::runtime_error("render replay assertions failed");
+                emit(renderFrame(world,argv[3],argv[4]));
+                return 0;
+            }
+#endif
+#ifdef ENGINE_GPU
+            if(command=="play" && argc==3) {
+                playGpu(world);
+                emit({{"ok",true},{"final",world.snapshot()}});
+                return 0;
+            }
+#endif
             if(command=="list" && argc==3) emit({{"ok",true},{"entities",world.list()}});
             else if(command=="inspect" && argc==4)
                 emit({{"ok",true},{"entity",world.inspect(world.registry().find(argv[3]))}});

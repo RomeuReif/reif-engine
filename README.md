@@ -55,3 +55,9 @@ Os testes cobrem extração, dano e morte, uso de água e comida, geração de q
 ## Engine Studio
 
 A bancada 3D edita `samples/valley/scene.json`. Abra `studio editor samples/valley/scene.json` ou consulte [Studio 3D](STUDIO.md).
+
+## Runtime ECS e física
+
+A [Fase 0.6](PHASE_06.md) documenta o alvo `world`, a reprodução da colisão com a cabana,
+os comandos JSON e os renderizadores do runtime. O [histórico de versões](CHANGELOG.md)
+registra a evolução do projeto.

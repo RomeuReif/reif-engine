@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 0.5.0 LANGUAGES C CXX)
+project(engine_survival VERSION 0.6.2 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -153,10 +153,30 @@ if(ENGINE_PHYSICS)
     install(TARGETS world RUNTIME DESTINATION .)
 endif()
 
+option(ENGINE_GPU "Build the OpenGL renderer for the ECS world" ON)
+if(ENGINE_PHYSICS AND ENGINE_VIDEO)
+    target_sources(world PRIVATE src/world/graphics.cpp src/studio/render.cpp
+        src/studio/editor.cpp src/studio/playtest.cpp)
+    target_compile_definitions(world PRIVATE ENGINE_WITH_VIDEO)
+    target_link_libraries(world PRIVATE SDL3::SDL3-static)
+    if(ENGINE_GPU)
+        target_sources(world PRIVATE src/world/gpu.cpp)
+        target_compile_definitions(world PRIVATE ENGINE_GPU)
+    endif()
+endif()
 if(ENGINE_PHYSICS AND BUILD_TESTING)
     add_test(NAME world_ecs_jolt_replay_and_cli
         COMMAND "${CMAKE_COMMAND}" "-DWORLD=$<TARGET_FILE:world>"
                "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/physics"
                "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/world-test"
                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/world.cmake")
+endif()
+
+option(ENGINE_GPU_SMOKE_TEST "Run OpenGL render tests with SDL offscreen and EGL" OFF)
+if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_PHYSICS AND ENGINE_VIDEO AND BUILD_TESTING)
+    add_test(NAME world_gpu_culling_and_cpu_fallback
+        COMMAND "${CMAKE_COMMAND}" "-DWORLD=$<TARGET_FILE:world>"
+            "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/physics"
+            "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/world-gpu-test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/world_render.cmake")
 endif()

@@ -44,3 +44,30 @@ Criação e remoção na CLI alteram os corpos adicionais do manifesto; as opera
 alteram a sessão em memória, inclusive seus corpos no Jolt. Os objetos originais continuam na cena do Studio.
 O runtime ECS usa o terreno e os colisores autorados no Studio. O playtest de missão antigo continua
 num caminho separado. O teste de repetibilidade compara execuções do mesmo binário e ambiente.
+
+## 0.6.2 · OpenGL e fallback
+
+Com o vídeo habilitado, o alvo `world` compila o backend OpenGL 3.3. A iluminação PBR usa
+GGX, Fresnel de Schlick, rugosidade, metalicidade e luz direcional. O culling de frustum por esfera
+é feito na CPU antes do envio de triângulos. Esse backend usa cores dos materiais e valores
+de rugosidade/metalicidade por tipo de objeto. Ele ainda não lê texturas PBR, não gera sombras
+e não substitui o renderer do editor 0.5.
+
+```sh
+cmake -S . -B build-video -DCMAKE_BUILD_TYPE=Release
+cmake --build build-video --parallel
+W=samples/physics/outpost.world.json
+R=samples/physics/acceptance.replay.json
+./build-video/world play "$W"
+./build-video/world render "$W" resultado.bmp auto "$R"
+```
+
+No playtest GPU, WASD move, Shift corre, o botão direito do mouse orbita e Esc sai.
+`render ... gpu` exige OpenGL, `cpu` usa superfície SDL sem abrir janela e `auto`
+tenta OpenGL e informa o motivo quando precisa usar a CPU. Com `ENGINE_VIDEO=OFF`, a
+simulação, os testes de colisão e a CLI usam Jolt sem SDL, OpenGL ou janela.
+
+No Linux com Mesa/EGL, configure `-DSDL_UNIX_CONSOLE_BUILD=ON -DENGINE_GPU_SMOKE_TEST=ON`
+para executar o teste de render offscreen em máquinas sem X11 ou Wayland. O teste exige
+que pelo menos um objeto seja descartado e repete a captura com OpenGL forçadamente
+indisponível para verificar o fallback CPU.
