@@ -1,3 +1,4 @@
+#include <chrono>
 #include "world.hpp"
 
 #include <Jolt/Jolt.h>
@@ -344,7 +345,23 @@ void World::emitDust(int count) {
     particles_.emit(registry_.transforms.at(player_).position,count);
 }
 
+void World::placeEffects() {
+    effects_.place(registry_.transforms.at(player_).position,
+        [this](float x,float z){return floor(x,z);});
+}
+
+void World::toggleRagdoll(Vec velocity) {
+    effects_.fall(scene(), animation_.skin(), registry_.transforms.at(player_), velocity);
+}
+
+std::vector<Vec> World::characterVertices() const {
+    return effects_.deform(scene(), animation_.skin(), registry_.transforms.at(player_));
+}
+
 void World::step(Vec desired) {
+    using Clock=std::chrono::steady_clock;
+    const auto start=Clock::now();
+    if(effects_.ragdollActive()) desired={};
     auto before=registry_.transforms.at(player_).position;
     if(cells_) {
         const auto future=before+desired*timestep;
@@ -353,16 +370,36 @@ void World::step(Vec desired) {
     auto& transform=registry_.transforms.at(player_);
     if(std::hypot(desired.x,desired.z)>.001f)
         transform.rotation=studio::euler({0,std::atan2(desired.x,desired.z)*57.2957795f,0});
+    if(!effects_.water().vertices.empty()) {
+        for(const auto id:registry_.entities()) {
+            const auto body=registry_.bodies.find(id);
+            if(body==registry_.bodies.end() || body->second.kind!=BodyKind::dynamic) continue;
+            const auto p=registry_.transforms.at(id).position;
+            if(const auto surface=effects_.waterHeight(p.x,p.z)) {
+                const auto& item=body->second;
+                const auto submersion=std::clamp((*surface-p.y+item.half.y)/(2*item.half.y),0.f,1.f);
+                if(submersion>0)
+                    physics_->force(id,(Vec{0,14.f,0}-item.velocity*2.1f)*(item.mass*submersion));
+            }
+        }
+    }
     physics_->step(desired,registry_,player_);
+    const auto afterPhysics=Clock::now();
     ++tick_;
     const auto position=transform.position;
     streamNear(position);
+    const auto afterStreaming=Clock::now();
     const float speed=std::hypot(position.x-before.x,position.z-before.z)/timestep;
     animation_.step(scene(),registry_.transforms.at(player_),speed,timestep,
         [this](float x,float z){return floor(x,z);});
+    const auto afterAnimation=Clock::now();
     atmosphere_.advance(timestep);
     particles_.tick(timestep);
     if(speed>1.7f && tick_%9==0) particles_.emit(position,speed>4?3:1);
+    effects_.step(timestep,[this](float x,float z){return floor(x,z);});
+    const auto ms=[](auto elapsed){return std::chrono::duration<double,std::milli>(elapsed).count();};
+    profile_.sample({ms(afterPhysics-start),ms(afterStreaming-afterPhysics),
+        ms(afterAnimation-afterStreaming),ms(Clock::now()-afterAnimation)});
 }
 
 void World::force(Entity entity,Vec direction) {
@@ -409,6 +446,15 @@ Json World::snapshot() const {
     Json state={{"tick",tick_},{"entities",entities},{"animation",animation_.inspect()},
         {"environment",{{"hour",atmosphere_.hour},{"sun",vectorJson(atmosphere_.light)},
         {"ambient",atmosphere_.ambient},{"particles",particles_.live().size()},{"emitted",particles_.emitted()}}}};
+    auto effects=effects_.inspect();
+    const auto mesh=characterVertices();
+    float displacement=0;
+    for(std::size_t i=0;i<mesh.size();++i) {
+        const auto delta=mesh[i]-animation_.skin().vertices[i];
+        displacement=std::max(displacement,std::sqrt(dot(delta,delta)));
+    }
+    effects["meshDisplacement"]=displacement;
+    state["features"]=std::move(effects);
     if(cells_) state["streaming"]=cells_->inspect();
     return state;
 }

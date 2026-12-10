@@ -29,3 +29,7 @@ python tests/network.py build/reifnet
 A prova inicia dois clientes, exige exatamente um vencedor para a mesma coleta, compara
 snapshots, persiste clima, combustível, integridade e corpo com inventário, reinicia
 e espera o respawn do slot. CTest executa a prova quando Python está disponível.
+
+A versão 1.0 testa também o reinício após encerramento forçado e rejeita dois servidores
+gravando o mesmo save. O arquivo auxiliar `.lock` recebe um bloqueio liberado pelo
+sistema operacional quando o processo termina.

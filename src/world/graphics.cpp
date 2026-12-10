@@ -82,7 +82,7 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         const auto position=transform.position-offset;
         const auto ground=scene.terrain.height(position.x,position.z);
         if(entity==world.player()) {
-            scene.rig.mesh.vertices=world.animation().skin().vertices;
+            scene.rig.mesh.vertices=world.characterVertices();
             std::fill(scene.pose.begin(),scene.pose.end(),Vec{});
             scene.entities[scene.actor].position={position.x,position.y-ground,position.z};
             auto& rotation=scene.entities[scene.actor].rotation;
@@ -96,6 +96,13 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         } else if(world.stream()) {
             scene.entities[visual.sceneIndex].position={position.x,position.y-ground,position.z};
         }
+    }
+    for(const auto* effect:{&world.effects().cloth(),&world.effects().water()}) {
+        if(effect->faces.empty()) continue;
+        auto mesh=*effect;
+        for(auto& vertex:mesh.vertices) vertex=vertex-offset;
+        scene.meshes.push_back(std::move(mesh));
+        scene.entities.push_back({"@effect","Scene effect","@effect",{0,-scene.terrain.height(0,0),0},{},1.f});
     }
     studio::capture(frame,output,world.stream()?"runtime":"scene");
     auto result=Json{{"ok",true},{"backend","cpu"},{"file",output.string()}};

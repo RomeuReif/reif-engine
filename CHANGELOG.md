@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.0.0 · Ferramentas e simulação
+
+- Pipeline OBJ/MTL, malha cozida nativa e pacote reproduzível com verificação SHA-256.
+- Perfil CPU/GPU, debug ao vivo e replay 3D de rosto, ragdoll, tecido e água.
+- Gizmos de movimento, rotação e escala com snapping, prefabs e hierarquia no Studio.
+
 ## 0.9.0 · MCP transacional
 
 - Servidor stdio nativo para edição, replay, capturas, estado e relatório de validação.

@@ -56,6 +56,7 @@ struct Entity {
     float swing=90.f;
     float lightRadius{},lightPower{};
     Color lightColor{};
+    int parent=-1;
 };
 struct Scene {
     std::string id;
@@ -66,6 +67,7 @@ struct Scene {
     std::vector<Vec> pose;
     int actor{};
     Vec worldPoint(int entity, Vec local) const;
+    std::vector<int> hierarchy() const;
 };
 struct Collider { Vec center, half; Rotation axes; int entity; };
 Vec colliderCorner(const Collider& box,int corner);
@@ -97,6 +99,8 @@ struct Document { fs::path path; Json data; Scene scene; std::string revision; }
 Document load(const fs::path& path);
 Scene parse(const Json& data, const fs::path& base);
 Mesh loadObj(const fs::path& path);
+Mesh loadMesh(const fs::path& path);
+Json cookMesh(const fs::path& obj, const fs::path& output);
 Json inspect(const Document& doc);
 Json describeRig(const Scene& scene);
 Json inspectPose(const Scene& scene);
@@ -109,7 +113,8 @@ struct ViewState {
     int entity{}, bone{}, vertex = -1;
     int mode{}, listOffset{}, motion{}, movingAxis=-1;
     bool skeleton = true, animated = false, playtest = false;
-    bool firstPerson=false, showColliders=false;
+    bool firstPerson=false, showColliders=false, snap=false;
+    int gizmoMode=0;
     const PlaySession* session=nullptr;
     float orbit = .35f, lift = .43f, distance = 6.8f, time{};
     float focusX{}, focusZ{};

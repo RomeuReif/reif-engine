@@ -29,6 +29,13 @@ Json replay(World& world,const Json& document,const std::optional<std::string>& 
             }
             passed&=ok;
             checks.push_back({{"name",condition.at("name")},{"ok",ok},{"value",actual},{"tick",spent}});
+        } else if(input.contains("face")) {
+            world.setFace(input.at("face"));
+        } else if(input.contains("placeEffects")) {
+            if(input.at("placeEffects") != true) throw std::runtime_error("placeEffects requires true");
+            world.placeEffects();
+        } else if(input.contains("ragdoll")) {
+            world.toggleRagdoll(readVec(input.at("ragdoll"),12));
         } else if(input.contains("handLayer")) {
             world.handLayer(input.at("handLayer").get<bool>());
         } else if(input.contains("emitDust")) {

@@ -3,6 +3,7 @@
 #include "../studio/studio.hpp"
 #include "animation.hpp"
 #include "environment.hpp"
+#include "features.hpp"
 
 #include <cstdint>
 #include <filesystem>
@@ -106,6 +107,12 @@ public:
     const Dust& particles() const { return particles_; }
     void handLayer(bool active) { animation_.reach(active); }
     void emitDust(int count);
+    void setFace(const Json& weights) { effects_.face(weights); }
+    void placeEffects();
+    void toggleRagdoll(Vec velocity);
+    const SceneEffects& effects() const { return effects_; }
+    const CpuProfile& profile() const { return profile_; }
+    std::vector<Vec> characterVertices() const;
     Entity player() const { return player_; }
 
     static constexpr float timestep = 1.f / 60.f;
@@ -124,6 +131,8 @@ private:
     Animator animation_;
     Atmosphere atmosphere_;
     Dust particles_;
+    SceneEffects effects_;
+    CpuProfile profile_;
 };
 
 Json replay(World& world, const Json& document, const std::optional<std::string>& stopAt={});

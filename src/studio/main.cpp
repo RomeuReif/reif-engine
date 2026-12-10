@@ -29,7 +29,7 @@ int main(int argc,char* argv[]) {
     const std::string_view command=argc>1?argv[1]:"";
     try {
         if(command=="capabilities" && argc==2) {
-            auto commands=Json::array({"inspect <scene>","validate <scene>","pose <scene>",
+            auto commands=Json::array({"cook-mesh <obj> <rmesh>","inspect <scene>","validate <scene>","pose <scene>",
                 "weights <scene> <vertex>","simulate <scene> <script.json>","probe <scene> <x> <z> <dx> <dz>","preview <scene> <patch>","apply <scene> <patch>"});
 #ifdef ENGINE_WITH_VIDEO
             commands.push_back("editor <scene>");
@@ -37,11 +37,15 @@ int main(int argc,char* argv[]) {
             commands.push_back("capture <scene> <bmp> <scene|terrain|rig|weights|sprint|crouch|colliders> [seconds]");
 #endif
             emit({{"ok",true},{"schemaVersion",1},{"commands",commands},
-                {"operations",{"add","transform","duplicate","remove","sculpt","pose","weight"}}});
+                {"operations",{"add","transform","duplicate","remove","sculpt","pose","weight","reparent","prefab-save","prefab-instance"}}});
             return 0;
         }
         if((command=="preview" || command=="apply") && argc==4) {
             emit(patch(argv[2],argv[3],command=="apply"));
+            return 0;
+        }
+        if(command=="cook-mesh" && argc==4) {
+            emit(cookMesh(argv[2],argv[3]));
             return 0;
         }
         if(argc>=3) {

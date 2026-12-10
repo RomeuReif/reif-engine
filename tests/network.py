@@ -56,6 +56,9 @@ with tempfile.TemporaryDirectory() as work:
 
     server = start()
     try:
+        duplicate = subprocess.run([str(exe), "server", str(port), str(root / "world.json"), "local-test"],
+                                   text=True, capture_output=True, timeout=5)
+        assert duplicate.returncode == 2 and "world save is locked" in duplicate.stdout
         a = run(port, "connect", "alice")["session"]
         b = run(port, "connect", "bob")["session"]
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -77,7 +80,8 @@ with tempfile.TemporaryDirectory() as work:
         assert before["bodies"][owner]["inventory"] == {"supply": 1}
         result.update(winner=owner, replicated=left, saved=before)
     finally:
-        stop(server)
+        server.kill()
+        server.wait(5)
 
     server = start()
     try:
@@ -92,7 +96,7 @@ with tempfile.TemporaryDirectory() as work:
         assert after["items"]["loot.0"]["available"]
         assert after["weather"] == "rain" and after["vehicles"]["truck"]["fuel"] == 42
         assert after["bases"]["camp"]["integrity"] == 69 and after["players"][owner]["health"] == 0
-        result.update(restored=True, after_respawn=after)
+        result.update(restored=True, forced_restart=True, after_respawn=after)
     finally:
         stop(server)
 print(json.dumps(result, indent=2))

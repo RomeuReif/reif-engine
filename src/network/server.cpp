@@ -11,6 +11,10 @@
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#else
+#include <fcntl.h>
+#include <sys/file.h>
+#include <unistd.h>
 #endif
 
 namespace fs=std::filesystem;
@@ -49,12 +53,44 @@ std::string identifier(const Json& value) {
         throw std::runtime_error("invalid identifier");
     return key;
 }
-struct Lock {
-    fs::path path;
-    explicit Lock(const fs::path& save):path(save.string()+".lock") {
-        if(!fs::create_directory(path)) throw std::runtime_error("world save is locked");
+class Lock {
+public:
+    explicit Lock(const fs::path& save) {
+        auto path=save;
+        path+=".lock";
+#ifdef _WIN32
+        handle_=CreateFileW(path.c_str(),GENERIC_READ|GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,
+                            nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
+        if(handle_==INVALID_HANDLE_VALUE) throw std::runtime_error("cannot open world lock");
+        OVERLAPPED region{};
+        if(!LockFileEx(handle_,LOCKFILE_EXCLUSIVE_LOCK|LOCKFILE_FAIL_IMMEDIATELY,0,1,0,&region)) {
+            CloseHandle(handle_);
+            throw std::runtime_error("world save is locked");
+        }
+#else
+        fd_=open(path.c_str(),O_CREAT|O_RDWR|O_CLOEXEC,0600);
+        if(fd_<0) throw std::runtime_error("cannot open world lock");
+        if(flock(fd_,LOCK_EX|LOCK_NB)!=0) {
+            close(fd_);
+            throw std::runtime_error("world save is locked");
+        }
+#endif
     }
-    ~Lock() { std::error_code error; fs::remove(path,error); }
+    ~Lock() {
+#ifdef _WIN32
+        CloseHandle(handle_);
+#else
+        close(fd_);
+#endif
+    }
+    Lock(const Lock&)=delete;
+    Lock& operator=(const Lock&)=delete;
+private:
+#ifdef _WIN32
+    HANDLE handle_;
+#else
+    int fd_;
+#endif
 };
 Json player() { return {{"inventory",Json::object()},{"health",100},{"position",{0,0}}}; }
 class Authority {

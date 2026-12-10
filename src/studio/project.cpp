@@ -72,6 +72,52 @@ std::size_t entityIndex(const Json& objects,const std::string& name) {
     for(std::size_t i=0;i<objects.size();++i) if(objects[i].at("id")==name) return i;
     throw std::runtime_error("unknown entity: "+name);
 }
+Json prefabRow(Json entity) {
+    for(const char* key:{"id","parent","prefab","position"}) entity.erase(key);
+    return entity;
+}
+
+Vec angles(Rotation rotation) {
+    const auto pitch=std::asin(std::clamp(-rotation.z.y,-1.f,1.f));
+    constexpr float degrees=57.295779513f;
+    if(std::abs(std::cos(pitch))<1e-4f)
+        return {pitch*degrees,std::atan2(-rotation.x.z,rotation.x.x)*degrees,0};
+    return {pitch*degrees,std::atan2(rotation.z.x,rotation.z.z)*degrees,
+            std::atan2(rotation.x.y,rotation.y.y)*degrees};
+}
+
+void transformChildren(Json& objects,const Json& old,const Json& revised,const Terrain& terrain) {
+    const auto rotationOf=[](const Json& row) {return euler(vector(row.at("rotation"),-180,180,"rotation"));};
+    const auto positionOf=[&](const Json& row) {
+        auto p=vector(row.at("position"),-1500,1500,"position");
+        p.y+=terrain.height(p.x,p.z);
+        return p;
+    };
+    const auto prior=rotationOf(old), next=rotationOf(revised);
+    const Rotation inverse{{prior.x.x,prior.y.x,prior.z.x},{prior.x.y,prior.y.y,prior.z.y},
+                           {prior.x.z,prior.y.z,prior.z.z}};
+    const auto delta=next.then(inverse);
+    const auto origin=positionOf(old), target=positionOf(revised);
+    const auto scale=number(revised.at("scale"),.1f,12,"scale")/old.at("scale").get<float>();
+    std::unordered_set<std::string> descendants{old.at("id").get<std::string>()};
+    // Iterate to a fixed point because JSON entity order is independent of parent order.
+    bool found=true;
+    while(found) {
+        found=false;
+        for(auto& candidate:objects) {
+            const auto id=candidate.at("id").get<std::string>();
+            if(descendants.contains(id) || !descendants.contains(candidate.value("parent",std::string{}))) continue;
+            descendants.insert(id);
+            found=true;
+            auto position=target+delta.apply((positionOf(candidate)-origin)*scale);
+            position.y-=terrain.height(position.x,position.z);
+            candidate["position"]=serial(position);
+            candidate["rotation"]=serial(angles(delta.then(rotationOf(candidate))));
+            candidate["scale"]=candidate.at("scale").get<float>()*scale;
+        }
+    }
+}
+
 Weights parseWeights(const Json& j,const Rig& rig) {
     array(j,1,4,"weights");
     Weights row;
@@ -218,12 +264,30 @@ Scene parse(const Json& j,const fs::path& base) {
             scene.actor=int(scene.entities.size());
             scene.meshes.emplace_back();
         } else {
-            if(!cache.contains(e.asset)) cache.emplace(e.asset,loadObj(assetPath(base,e.asset)));
+            if(!cache.contains(e.asset)) cache.emplace(e.asset,loadMesh(assetPath(base,e.asset)));
             scene.meshes.push_back(cache.at(e.asset));
         }
         scene.entities.push_back(std::move(e));
     }
     if(scene.actor<0) throw std::runtime_error("scene has no character");
+    const auto prefabs=j.value("prefabs",Json::object());
+    if(!prefabs.is_object() || prefabs.size()>128) throw std::runtime_error("invalid prefab library");
+    for(const auto& [name,prefab]:prefabs.items()) {
+        label(name);
+        if(!prefab.is_object() || label(prefab.at("asset"))=="@character")
+            throw std::runtime_error("prefab needs a mesh");
+    }
+    for(std::size_t i=0;i<objects.size();++i) {
+        const auto& row=objects[i];
+        if(row.contains("prefab") && !prefabs.contains(label(row.at("prefab"))))
+            throw std::runtime_error("unknown prefab instance");
+        if(!row.contains("parent")) continue;
+        const int parent=int(entityIndex(objects,label(row.at("parent"))));
+        if(int(i)==scene.actor || parent==scene.actor)
+            throw std::runtime_error("character cannot participate in the object hierarchy");
+        scene.entities[i].parent=parent;
+    }
+    if(scene.hierarchy().size()!=scene.entities.size()) throw std::runtime_error("hierarchy cycle");
     return scene;
 }
 
@@ -242,7 +306,7 @@ Json describeRig(const Scene& s) {
 }
 Json inspect(const Document& d) {
     return {{"ok",true},{"revision",d.revision},{"scene",d.scene.id},
-            {"entities",d.data.at("entities")},{"terrain",{{"size",d.scene.terrain.n},
+            {"entities",d.data.at("entities")},{"prefabs",d.data.value("prefabs",Json::object())},{"terrain",{{"size",d.scene.terrain.n},
             {"spacing",d.scene.terrain.step},{"triangles",2*(d.scene.terrain.n-1)*(d.scene.terrain.n-1)}}},
             {"colliderCount",buildColliders(d.scene).size()},
             {"rig",describeRig(d.scene)},{"weightOverrides",d.data.at("weightOverrides").size()}};
@@ -271,13 +335,40 @@ void mutate(Json& data,const Scene& before,const Json& op) {
         data.at("entities").push_back({{"id",label(op.at("id"))},{"label",label(op.at("label"))},
              {"asset",asset},{"position",op.at("position")},{"rotation",op.value("rotation",serial({}))},
              {"scale",op.value("scale",1.f)},{"solid",op.value("solid",false)}});
+    } else if(type=="prefab-save" || type=="prefab-instance") {
+        auto& objects=data.at("entities");
+        const auto prefab=label(op.at("prefab"));
+        if(!data.contains("prefabs")) data["prefabs"]=Json::object();
+        auto& library=data.at("prefabs");
+        if(type=="prefab-save") {
+            if(library.contains(prefab)) throw std::runtime_error("prefab already exists");
+            library[prefab]=prefabRow(objects.at(entityIndex(objects,label(op.at("entity")))));
+        } else {
+            auto entity=library.at(prefab);
+            entity["id"]=label(op.at("id"));
+            entity["label"]=op.value("label",entity.at("label"));
+            entity["position"]=op.at("position");
+            entity["prefab"]=prefab;
+            objects.push_back(std::move(entity));
+        }
+    } else if(type=="reparent") {
+        auto& objects=data.at("entities");
+        auto& entity=objects.at(entityIndex(objects,label(op.at("entity"))));
+        const auto& parent=op.at("parent");
+        if(parent.is_null()) entity.erase("parent");
+        else entity["parent"]=label(parent);
     } else if(type=="transform" || type=="duplicate" || type=="remove") {
         auto& objects=data.at("entities");
         const auto index=entityIndex(objects,label(op.at("entity")));
         auto& entity=objects.at(index);
         if(type!="transform" && entity.at("asset")=="@character")
             throw std::runtime_error("the scene needs its character");
-        if(type=="remove") { objects.erase(index); return; }
+        if(type=="remove") {
+            const auto id=entity.at("id");
+            for(auto& child:objects) if(child.value("parent",Json())==id) child.erase("parent");
+            objects.erase(index);
+            return;
+        }
         if(type=="duplicate") {
             auto copy=entity;
             copy["id"]=label(op.at("id"));
@@ -286,11 +377,15 @@ void mutate(Json& data,const Scene& before,const Json& op) {
             objects.push_back(std::move(copy));
             return;
         }
+        const auto original=entity;
         bool changed=false;
         for(const char* key:{"position","rotation","scale","solid","collisionBoxes","interaction","swing","light"}) {
             if(op.contains(key)) { entity[key]=op.at(key); changed=true; }
         }
         if(!changed) throw std::runtime_error("transform needs at least one supported property");
+        if(entity.at("rotation")!=original.at("rotation") || entity.at("position")!=original.at("position")
+            || entity.at("scale")!=original.at("scale"))
+            transformChildren(objects,original,entity,before.terrain);
     } else if(type=="pose") {
         const auto id=label(op.at("bone"));
         boneIndex(before.rig,id);

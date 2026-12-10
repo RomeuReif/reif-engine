@@ -30,7 +30,8 @@ int main(int argc,char** argv) {
             auto commands=Json::array({"list <world>","state <world>","inspect <world> <id>",
                 "create <world> <entity.json>","remove <world> <id>",
                 "force <world> <id> <fx> <fy> <fz> <ticks>",
-                "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>"});
+                "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>",
+                "profile <world> <replay.json>"});
 #ifdef ENGINE_WITH_VIDEO
             commands.push_back("render <world> <bmp> <gpu|cpu|auto> [replay.json [marker]]");
 #endif
@@ -78,8 +79,9 @@ int main(int argc,char** argv) {
                     world.step({});
                 }
                 emit({{"ok",true},{"result",world.snapshot()}});
-            } else if(command=="replay" && argc==4) {
-                const auto result=replay(world,readJson(argv[3]));
+            } else if((command=="replay" || command=="profile") && argc==4) {
+                auto result=replay(world,readJson(argv[3]));
+                if(command=="profile") result["cpuProfile"]=world.profile().inspect();
                 emit(result);
                 return result.at("ok").get<bool>()?0:1;
             } else throw std::runtime_error("invalid invocation; run world capabilities");

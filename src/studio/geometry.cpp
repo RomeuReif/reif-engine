@@ -75,6 +75,19 @@ Skinned skin(const Rig& rig,const std::vector<Vec>& pose) {
     return result;
 }
 
+std::vector<int> Scene::hierarchy() const {
+    std::vector<int> order;
+    auto append=[&](const auto& self,int parent)->void {
+        for(int i=0;i<int(entities.size());++i) {
+            if(entities[i].parent!=parent) continue;
+            order.push_back(i);
+            self(self,i);
+        }
+    };
+    append(append,-1);
+    return order;
+}
+
 Vec Scene::worldPoint(int index,Vec local) const {
     const auto& e=entities[index];
     return euler(e.rotation).apply(local*e.scale)+
@@ -262,4 +275,50 @@ Mesh loadObj(const fs::path& path) {
     if(mesh.faces.empty()) throw std::runtime_error("OBJ contains no faces");
     return mesh;
 }
+Json cookMesh(const fs::path& obj, const fs::path& output) {
+    const auto mesh=loadObj(obj);
+    auto vertices=Json::array(), faces=Json::array();
+    for(const auto& p:mesh.vertices) vertices.push_back({p.x,p.y,p.z});
+    for(const auto& f:mesh.faces)
+        faces.push_back({f.vertices[0],f.vertices[1],f.vertices[2],f.color.r,f.color.g,f.color.b});
+    const auto bytes=Json::to_cbor({{"format","reif-mesh"},{"version",1},{"vertices",vertices},{"faces",faces}});
+    std::ofstream file(output,std::ios::binary|std::ios::trunc);
+    file.write(reinterpret_cast<const char*>(bytes.data()),static_cast<std::streamsize>(bytes.size()));
+    file.close();
+    if(!file) throw std::runtime_error("cannot write cooked mesh");
+    return {{"ok",true},{"vertices",mesh.vertices.size()},{"triangles",mesh.faces.size()}};
+}
+
+Mesh loadMesh(const fs::path& path) {
+    if(path.extension()!=".rmesh") return loadObj(path);
+    if(fs::file_size(path)>12*1024*1024) throw std::runtime_error("cooked mesh exceeds size budget");
+    std::ifstream file(path,std::ios::binary);
+    const auto data=Json::from_cbor(file);
+    if(data.at("format")!="reif-mesh" || data.at("version")!=1)
+        throw std::runtime_error("unsupported cooked mesh");
+    const auto& vertices=data.at("vertices");
+    const auto& faces=data.at("faces");
+    if(!vertices.is_array() || vertices.empty() || vertices.size()>100000 ||
+       !faces.is_array() || faces.empty() || faces.size()>100000)
+        throw std::runtime_error("invalid cooked mesh counts");
+    Mesh mesh;
+    for(const auto& vertex:vertices) {
+        const auto values=vertex.get<std::array<float,3>>();
+        for(float v:values) if(!std::isfinite(v) || std::abs(v)>10000)
+            throw std::runtime_error("invalid cooked vertex");
+        mesh.vertices.push_back({values[0],values[1],values[2]});
+    }
+    for(const auto& face:faces) {
+        if(!face.is_array() || face.size()!=6) throw std::runtime_error("invalid cooked face");
+        for(const auto& component:face)
+            if(!component.is_number_integer()) throw std::runtime_error("invalid cooked face component");
+        const auto values=face.get<std::array<std::int64_t,6>>();
+        for(int i=0;i<3;++i) if(values[i]<0 || values[i]>=static_cast<std::int64_t>(mesh.vertices.size()) ||
+            values[i+3]<0 || values[i+3]>255) throw std::runtime_error("invalid cooked face range");
+        mesh.faces.push_back({{int(values[0]),int(values[1]),int(values[2])},
+                             {int(values[3]),int(values[4]),int(values[5])}});
+    }
+    return mesh;
+}
+
 }

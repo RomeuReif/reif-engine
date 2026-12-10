@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {"face":{"smile":0.8,"blink":0.6,"jaw":1.0}},
+    {"sample":{"name":"Facial weights deform skinned vertices","path":"/features/meshDisplacement","min":0.005,"max":0.15}},
+    {"marker":"expression"},
+    {"placeEffects":true},
+    {"sample":{"name":"Cloth node count","path":"/features/cloth/vertices","equals":63}},
+    {"sample":{"name":"Water sample count","path":"/features/water/vertices","equals":441}},
+    {"ragdoll":[0.3,0,1.3]},
+    {"ticks":80},
+    {"sample":{"name":"Ragdoll remains active after falling","path":"/features/ragdoll/active","equals":true}},
+    {"sample":{"name":"Ragdoll constraints remain bounded","path":"/features/ragdoll/constraintError","min":0,"max":0.10}},
+    {"sample":{"name":"Cloth constraints remain bounded","path":"/features/cloth/constraintError","min":0,"max":0.035}},
+    {"sample":{"name":"Ragdoll drives the visible mesh","path":"/features/meshDisplacement","min":0.5,"max":4.5}},
+    {"marker":"features"}
+  ]
+}

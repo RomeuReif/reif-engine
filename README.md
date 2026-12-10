@@ -1,6 +1,6 @@
-# Engine própria para IA · 0.2
+# Reif Engine · 1.0
 
-Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. Há dois executáveis. **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
+Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. O executável **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
 
 ## Jogar Linha do Vale
 
@@ -64,3 +64,7 @@ registra a evolução do projeto.
 
 A [Fase 0.7](PHASE_07.md) acrescenta streaming de células, animação e IK, sombras
 em cascatas e uma expedição com replay de aceitação.
+
+A [Fase 0.8](PHASE_08.md) entrega o servidor dedicado local, replicação, persistência e economia.
+A [Fase 0.9](PHASE_09.md) apresenta as ferramentas MCP e a prova do portão.
+A [Fase 1.0](PHASE_10.md) documenta assets, profiling, efeitos físicos e operações de autoria para agentes.

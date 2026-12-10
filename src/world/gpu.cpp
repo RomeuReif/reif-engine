@@ -42,6 +42,11 @@ struct GL {
     decltype(&glTexParameteri) textureParameter=bind<decltype(&glTexParameteri)>("glTexParameteri");
     decltype(&glDrawBuffer) drawBuffer=bind<decltype(&glDrawBuffer)>("glDrawBuffer");
     decltype(&glReadBuffer) readBuffer=bind<decltype(&glReadBuffer)>("glReadBuffer");
+    PFNGLGENQUERIESPROC genQueries=bind<PFNGLGENQUERIESPROC>("glGenQueries");
+    PFNGLDELETEQUERIESPROC dropQueries=bind<PFNGLDELETEQUERIESPROC>("glDeleteQueries");
+    PFNGLQUERYCOUNTERPROC queryTimestamp=bind<PFNGLQUERYCOUNTERPROC>("glQueryCounter");
+    PFNGLGETQUERYOBJECTUI64VPROC queryResult=bind<PFNGLGETQUERYOBJECTUI64VPROC>("glGetQueryObjectui64v");
+    PFNGLGETQUERYIVPROC queryInfo=bind<PFNGLGETQUERYIVPROC>("glGetQueryiv");
     PFNGLACTIVETEXTUREPROC activeTexture=bind<PFNGLACTIVETEXTUREPROC>("glActiveTexture");
     PFNGLGENFRAMEBUFFERSPROC genFbo=bind<PFNGLGENFRAMEBUFFERSPROC>("glGenFramebuffers");
     PFNGLBINDFRAMEBUFFERPROC bindFbo=bind<PFNGLBINDFRAMEBUFFERPROC>("glBindFramebuffer");
@@ -367,6 +372,8 @@ DrawList gather(const World& world,const Camera& camera,bool culling=true) {
             result.add(cell.scenery,{},1.f,.80f,0.f,camera,culling);
         }
     } else result.add(scene.terrain.mesh(),{},1.f,.92f,0.f,camera,culling);
+    result.add(world.effects().cloth(),{},1.f,.82f,0.f,camera,culling);
+    result.add(world.effects().water(),{},1.f,.23f,.12f,camera,culling);
     for(const auto id:ecs.entities()) {
         const int index=ecs.renderables.at(id).sceneIndex;
         const auto& transform=ecs.transforms.at(id);
@@ -376,7 +383,7 @@ DrawList gather(const World& world,const Camera& camera,bool culling=true) {
                        transform,1.f,.44f,.16f,camera,culling);
         } else {
             auto mesh=id==world.player()?scene.rig.mesh:scene.meshes[index];
-            if(id==world.player()) mesh.vertices=world.animation().skin().vertices;
+            if(id==world.player()) mesh.vertices=world.characterVertices();
             result.add(mesh,transform,scene.entities[index].scale,.76f,.02f,camera,culling);
         }
     }
@@ -545,6 +552,8 @@ void playGpu(World& world) {
     auto before=Clock::now();
     double lag=0;
     float orbit=.28f;
+    bool debug=false;
+    unsigned int frames=0;
     SDL_SetWindowTitle(video.window,"Reif Engine GPU | WASD andar | Shift correr | mouse direito orbitar | Esc voltar");
     for(;;) {
         SDL_Event event;
@@ -552,6 +561,15 @@ void playGpu(World& world) {
             if(event.type==SDL_EVENT_QUIT ||
                (event.type==SDL_EVENT_KEY_DOWN && event.key.scancode==SDL_SCANCODE_ESCAPE))
                 return;
+            if(event.type==SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+                if(event.key.scancode==SDL_SCANCODE_F3) {
+                    debug=!debug;
+                    if(!debug) SDL_SetWindowTitle(video.window,"Reif Engine GPU | F3 Debug | F6 FX | F7 Ragdoll | F8 Face");
+                }
+                if(event.key.scancode==SDL_SCANCODE_F6) world.placeEffects();
+                if(event.key.scancode==SDL_SCANCODE_F7) world.toggleRagdoll({.4f,0,1.f});
+                if(event.key.scancode==SDL_SCANCODE_F8) world.setFace({{"smile",1},{"jaw",.4f}});
+            }
             if(event.type==SDL_EVENT_MOUSE_MOTION && (event.motion.state&SDL_BUTTON_RMASK))
                 orbit-=event.motion.xrel*.009f;
         }
@@ -570,7 +588,16 @@ void playGpu(World& world) {
         }
         const auto& player=world.registry().transforms.at(world.player()).position;
         const auto focus=player+Vec{0,1.05f,0};
-        renderer.draw(world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus});
+        const auto stats=renderer.draw(world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus});
+        if(debug && ++frames%10==1) {
+            const auto profile=world.profile().inspect();
+            const auto title="Reif Debug | tick "+std::to_string(profile.at("ticks").get<std::uint64_t>())
+                +" | cells "+std::to_string(world.stream()?world.stream()->active.size():0)
+                +" | triangles "+std::to_string(stats.triangles)
+                +" | Jolt "+std::to_string(profile.at("physics").at("lastMs").get<double>())+" ms"
+                +" | ragdoll "+(world.effects().ragdollActive()?"on":"off");
+            SDL_SetWindowTitle(video.window,title.c_str());
+        }
         if(!SDL_GL_SwapWindow(video.window)) throw std::runtime_error(SDL_GetError());
         SDL_Delay(1);
     }
@@ -582,7 +609,26 @@ Json renderGpuFrame(const World& world,const fs::path& output) {
     FrameRenderer renderer(gl);
     const auto focus=world.registry().transforms.at(world.player()).position+Vec{0,.9f,0};
     const auto camera=world.stream()?Camera{focus+Vec{3.75f,2.25f,5.75f},focus}:Camera{};
+    GLint counterBits=0;
+    gl.queryInfo(GL_TIMESTAMP,GL_QUERY_COUNTER_BITS,&counterBits);
+    std::array<GLuint,2> query{};
+    if(counterBits>0) {
+        gl.genQueries(2,query.data());
+        gl.queryTimestamp(query[0],GL_TIMESTAMP);
+    }
+    const auto cpuStart=std::chrono::steady_clock::now();
     const auto batch=renderer.draw(world,camera);
+    const auto cpuMs=std::chrono::duration<double,std::milli>(
+        std::chrono::steady_clock::now()-cpuStart).count();
+    Json gpuMs=nullptr;
+    if(query[0]) {
+        gl.queryTimestamp(query[1],GL_TIMESTAMP);
+        GLuint64 start=0,end=0;
+        gl.queryResult(query[0],GL_QUERY_RESULT,&start);
+        gl.queryResult(query[1],GL_QUERY_RESULT,&end);
+        gl.dropQueries(2,query.data());
+        if(start && end>=start) gpuMs=(end-start)/1.0e6;
+    }
     std::vector<unsigned char> pixels(width*height*4);
     gl.read(0,0,width,height,GL_RGBA,GL_UNSIGNED_BYTE,pixels.data());
     if(gl.getError()!=GL_NO_ERROR) throw std::runtime_error("OpenGL render/readback failed");
@@ -599,6 +645,7 @@ Json renderGpuFrame(const World& world,const fs::path& output) {
             {"device",device?device:"unknown"},{"drawn",batch.drawn},{"culled",batch.culled},
             {"triangles",batch.triangles},{"shadowTriangles",batch.shadowTriangles},
             {"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
-            {"hour",world.atmosphere().hour},{"file",output.string()}};
+            {"hour",world.atmosphere().hour},{"file",output.string()},
+            {"profile",{{"cpuSubmitMs",cpuMs},{"gpuElapsedMs",gpuMs},{"simulation",world.profile().inspect()}}}};
 }
 } // namespace ri

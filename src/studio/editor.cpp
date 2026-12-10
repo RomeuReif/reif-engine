@@ -88,21 +88,40 @@ public:
         if(view.movingAxis<0) return;
         auto& entity=doc.scene.entities[view.entity];
         const auto target=entity.position;
+        const auto rotation=entity.rotation;
+        const auto scale=entity.scale;
         entity.position=dragOrigin_;
+        entity.rotation=dragRotation_;
+        entity.scale=dragSize_;
         view.movingAxis=-1;
-        if(commit && dot(target-dragOrigin_,target-dragOrigin_)>1e-7f)
-            edit({{"op","transform"},{"entity",entity.id},{"position",jsonVector(target)}});
+        if(commit && (dot(target-dragOrigin_,target-dragOrigin_)>1e-7f ||
+            dot(rotation-dragRotation_,rotation-dragRotation_)>1e-7f || scale!=dragSize_))
+            edit({{"op","transform"},{"entity",entity.id},{"position",jsonVector(target)},
+                  {"rotation",jsonVector(rotation)},{"scale",scale}});
     }
 
     void drag(float x,float y) {
         if(view.movingAxis<0) return;
         const auto delta=Vec{x,y,0}-dragMouse_;
-        const auto position=dragOrigin_+axes[view.movingAxis]*
-            (dot(delta,dragScreen_)*dragScale_);
-        const auto& t=doc.scene.terrain;
-        const auto end=t.origin+(t.n-1)*t.step;
-        doc.scene.entities[view.entity].position={std::clamp(position.x,t.origin,end),
-             std::clamp(position.y,-1500.f,1500.f),std::clamp(position.z,t.origin,end)};
+        auto& entity=doc.scene.entities[view.entity];
+        const bool snapping=view.snap || bool(SDL_GetModState()&SDL_KMOD_SHIFT);
+        const auto quantize=[&](float value,float step) {
+            return snapping ? std::round(value/step)*step : value;
+        };
+        const auto motion=dot(delta,dragScreen_);
+        if(view.gizmoMode==1) {
+            const auto turn=axes[view.movingAxis]*quantize(motion,15.f);
+            const auto target=dragRotation_+turn;
+            entity.rotation={angle(target.x),angle(target.y),angle(target.z)};
+        } else if(view.gizmoMode==2) {
+            entity.scale=std::clamp(dragSize_+quantize(motion*.01f,.1f),.1f,12.f);
+        } else {
+            const auto position=dragOrigin_+axes[view.movingAxis]*quantize(motion*dragScale_,.25f);
+            const auto& t=doc.scene.terrain;
+            const auto end=t.origin+(t.n-1)*t.step;
+            entity.position={std::clamp(position.x,t.origin,end),
+                std::clamp(position.y,-1500.f,1500.f),std::clamp(position.z,t.origin,end)};
+        }
     }
 
     void mode(int tab) {
@@ -114,7 +133,8 @@ public:
     }
 
     void reveal() {
-        const int selected=view.mode<2?view.entity:view.bone;
+        const auto order=doc.scene.hierarchy();
+        const int selected=view.mode<2?int(std::ranges::find(order,view.entity)-order.begin()):view.bone;
         if(selected<view.listOffset) view.listOffset=selected;
         if(selected>=view.listOffset+21) view.listOffset=selected-20;
     }
@@ -167,6 +187,8 @@ public:
                 best=dot(diff,diff);
                 view.movingAxis=i;
                 dragOrigin_=doc.scene.entities[view.entity].position;
+                dragRotation_=doc.scene.entities[view.entity].rotation;
+                dragSize_=doc.scene.entities[view.entity].scale;
                 dragMouse_={x+viewX,y+viewY,0};
                 dragScreen_=unit(axis);
                 dragScale_=g.size/std::sqrt(len2);
@@ -242,7 +264,7 @@ public:
             view.assets.clear();
             const auto folder=doc.path.has_parent_path()?doc.path.parent_path():fs::path(".");
             for(const auto& file:fs::directory_iterator(folder))
-                if(file.is_regular_file() && file.path().extension()==".obj")
+                if(file.is_regular_file() && (file.path().extension()==".obj" || file.path().extension()==".rmesh"))
                     view.assets.push_back(file.path().filename().string());
             std::ranges::sort(view.assets);
             view.assetSelection=0;
@@ -276,6 +298,28 @@ public:
             if(code==SDL_SCANCODE_S) {
                 doc.revision=save(doc.path,doc.data,doc.revision);
                 view.status="CENA SALVA";
+            } else if(code==SDL_SCANCODE_P && view.mode==0) {
+                const auto entity=doc.scene.entities[view.entity];
+                if(shift) {
+                    edit({{"op","prefab-save"},{"entity",entity.id},{"prefab",entity.id}});
+                    view.status="PREFAB CRIADO";
+                } else {
+                    const auto library=doc.data.value("prefabs",Json::object());
+                    if(library.empty()) throw std::runtime_error("crie um prefab com Ctrl+Shift+P");
+                    const auto name=library.contains(entity.id)?entity.id:
+                        doc.data.at("entities").at(view.entity).value("prefab",library.begin().key());
+                    int suffix=1;
+                    std::string id;
+                    do { id=name+".instance"+std::to_string(suffix++); }
+                    while(std::ranges::find(doc.scene.entities,id,&Entity::id)!=doc.scene.entities.end());
+                    auto position=entity.position;
+                    const auto& terrain=doc.scene.terrain;
+                    position.x=std::min(position.x+.7f,terrain.origin+(terrain.n-1)*terrain.step);
+                    edit({{"op","prefab-instance"},{"prefab",name},{"id",id},{"position",jsonVector(position)}});
+                    view.entity=int(doc.scene.entities.size())-1;
+                    reveal();
+                    view.status="PREFAB INSTANCIADO";
+                }
             } else if(code==SDL_SCANCODE_Z) history(false);
             else if(code==SDL_SCANCODE_Y) history(true);
             else if(code==SDL_SCANCODE_D && view.mode==0) {
@@ -293,6 +337,21 @@ public:
                 reveal();
             }
             return;
+        }
+        if(!repeat && view.mode==0) {
+            if(code==SDL_SCANCODE_G || code==SDL_SCANCODE_R || code==SDL_SCANCODE_T) {
+                endDrag(false);
+                view.gizmoMode=code==SDL_SCANCODE_G?0:code==SDL_SCANCODE_R?1:2;
+            }
+            if(code==SDL_SCANCODE_N) view.snap=!view.snap;
+            if(code==SDL_SCANCODE_H && shift) {
+                parentTarget_=doc.scene.entities[view.entity].id;
+                view.status="PAI MARCADO | SELECIONE FILHO E APERTE H";
+            } else if(code==SDL_SCANCODE_H && !parentTarget_.empty()) {
+                edit({{"op","reparent"},{"entity",doc.scene.entities[view.entity].id},{"parent",parentTarget_}});
+            } else if(code==SDL_SCANCODE_J) {
+                edit({{"op","reparent"},{"entity",doc.scene.entities[view.entity].id},{"parent",nullptr}});
+            }
         }
         if(code>=SDL_SCANCODE_1 && code<=SDL_SCANCODE_4) {
             mode(code-SDL_SCANCODE_1);
@@ -339,7 +398,9 @@ public:
 private:
     std::vector<Json> undo_,redo_;
     std::optional<PlaySession> session_;
-    Vec dragOrigin_,dragMouse_,dragScreen_;
+    std::string parentTarget_;
+    Vec dragOrigin_,dragRotation_,dragMouse_,dragScreen_;
+    float dragSize_{};
     float dragScale_{};
     ViewState editCamera_;
 
@@ -496,7 +557,7 @@ void editor(Document doc) {
                         else if(x>=992 && y>=76 && y<454) {
                             const int row=int(y-76)/18+work.view.listOffset;
                             if(work.view.mode<2 && row<int(work.doc.scene.entities.size()))
-                                work.view.entity=row;
+                                work.view.entity=work.doc.scene.hierarchy().at(row);
                             if(work.view.mode>=2 && row<int(work.doc.scene.rig.bones.size()))
                                 work.view.bone=row;
                         } else if(viewHit(x,y)) {

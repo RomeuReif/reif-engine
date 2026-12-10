@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 0.9.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.0.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -146,7 +146,7 @@ if(ENGINE_PHYSICS)
     FetchContent_MakeAvailable(JoltPhysics)
 endif()
 if(ENGINE_PHYSICS)
-    add_executable(world src/world/main.cpp src/world/project.cpp src/world/physics.cpp
+    add_executable(world src/world/main.cpp src/world/project.cpp src/world/physics.cpp src/world/features.cpp
         src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/studio/project.cpp src/studio/geometry.cpp)
     target_compile_features(world PRIVATE cxx_std_20)
     target_link_libraries(world PRIVATE Jolt nlohmann_json::nlohmann_json)
@@ -213,6 +213,7 @@ endif()
 
 add_executable(reifmcp src/mcp/main.cpp src/survival/project.cpp src/survival/session.cpp)
 target_include_directories(reifmcp PRIVATE src)
+target_compile_definitions(reifmcp PRIVATE REIF_ENGINE_VERSION="${PROJECT_VERSION}")
 target_link_libraries(reifmcp PRIVATE engine_runtime)
 if(ENGINE_VIDEO)
     target_sources(reifmcp PRIVATE src/survival/view.cpp)
@@ -225,4 +226,27 @@ if(BUILD_TESTING AND Python3_Interpreter_FOUND)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mcp.py" "$<TARGET_FILE:reifmcp>"
             "${CMAKE_CURRENT_SOURCE_DIR}/samples/survival" "${CMAKE_CURRENT_BINARY_DIR}/mcp-evidence" "${ENGINE_VIDEO}")
     set_tests_properties(mcp_transaction_gate_replay PROPERTIES TIMEOUT 30)
+endif()
+
+if(BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME studio_asset_pipeline_prefabs_and_hierarchy
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/phase10.py" "$<TARGET_FILE:studio>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tools/assets.py" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
+            "${CMAKE_CURRENT_BINARY_DIR}/phase10-studio" "${ENGINE_VIDEO}")
+    set_tests_properties(studio_asset_pipeline_prefabs_and_hierarchy PROPERTIES TIMEOUT 60)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING)
+    set(feature_world "${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition/expedition.world.json")
+    set(feature_replay "${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition/features.replay.json")
+    add_test(NAME runtime_face_ragdoll_cloth_water_profile
+        COMMAND world profile "${feature_world}" "${feature_replay}")
+    if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_VIDEO)
+        add_test(NAME runtime_effects_opengl_timing_and_capture
+            COMMAND world render "${feature_world}" "${CMAKE_CURRENT_BINARY_DIR}/features-gpu.bmp"
+                gpu "${feature_replay}" features)
+        set_tests_properties(runtime_effects_opengl_timing_and_capture PROPERTIES
+            ENVIRONMENT "SDL_VIDEODRIVER=offscreen"
+            PASS_REGULAR_EXPRESSION "\"gpuElapsedMs\"[ \t]*:[ \t]*[0-9]")
+    endif()
 endif()

@@ -271,7 +271,7 @@ Json rpc(Service& service, const Json& message) {
         const auto protocol = requested == "2024-11-05" || requested == "2025-03-26"
             || requested == "2025-06-18" || requested == "2025-11-25" ? requested : "2025-06-18";
         return {{"protocolVersion", protocol}, {"capabilities", {{"tools", Json::object()}}},
-                {"serverInfo", {{"name", "reif-engine"}, {"version", "0.9.0"}}}};
+                {"serverInfo", {{"name", "reif-engine"}, {"version", REIF_ENGINE_VERSION}}}};
     }
     if (method == "ping") return Json::object();
     if (method == "tools/list") return {{"tools", tools()}};

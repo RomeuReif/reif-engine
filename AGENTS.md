@@ -17,3 +17,10 @@
 - Use `world capabilities`, `world inspect` e o replay de aceitação descrito em PHASE_06.md. Autoria e simulação têm entradas JSON separadas.
 - Preserve a execução sem SDL e compare o replay antes de mudar o passo físico, os colisores ou a origem da cápsula.
 - Use `world render` com replay para documentar alterações do ECS ou do renderer. `auto` informa quando caiu para CPU.
+
+## Fluxo 0.8–1.0
+
+- Use `reifnet` e o teste de dois clientes para alterações de replicação. Confira o snapshot antes e depois de reiniciar.
+- Use o fluxo transacional de PHASE_09.md para mudanças via MCP. Guarde o diff, as asserções, o estado e a captura.
+- No Studio, aplique hierarquia e prefabs por patches revisados. Rode o pipeline de assets de PHASE_10.md quando mudar o importador.
+- Use `world profile` para medir CPU e `world render ... gpu` para medir a captura GPU. Mantenha os tempos fora do estado determinístico do replay.

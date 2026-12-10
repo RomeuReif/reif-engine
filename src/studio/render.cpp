@@ -484,13 +484,18 @@ void Viewport::draw(const Document& doc,const ViewState& view) {
         }
     } else {
     text(renderer_,1005,56,view.mode<2 ? "HIERARQUIA" : "ESQUELETO / "+std::to_string(scene.rig.bones.size())+" JUNTAS",mint);
-    const int count=view.mode<2?int(scene.entities.size()):int(scene.rig.bones.size());
+    const auto hierarchy=scene.hierarchy();
+    const int count=view.mode<2?int(hierarchy.size()):int(scene.rig.bones.size());
     for(int i=view.listOffset;i<std::min(count,view.listOffset+21);++i) {
         const float y=77+(i-view.listOffset)*18.f;
-        const bool selected=i==(view.mode<2?view.entity:view.bone);
+        const int index=view.mode<2?hierarchy[i]:i;
+        const bool selected=index==(view.mode<2?view.entity:view.bone);
         if(selected) box(renderer_,1000,y-1,253,16,{42,76,73});
-        const auto& name=view.mode<2?scene.entities[i].label:scene.rig.bones[i].id;
-        text(renderer_,1009,y+3,name.substr(0,28),selected?mint:ink);
+        const auto& name=view.mode<2?scene.entities[index].label:scene.rig.bones[i].id;
+        int depth=0;
+        if(view.mode<2) for(int parent=scene.entities[index].parent;parent>=0;parent=scene.entities[parent].parent)
+            depth=std::min(8,depth+1);
+        text(renderer_,1009+depth*10,y+3,name.substr(0,28-depth),selected?mint:ink);
     }
     const float info=469;
     line(renderer_,1002,info,1255,info,border);
@@ -501,9 +506,11 @@ void Viewport::draw(const Document& doc,const ViewState& view) {
         text(renderer_,1005,info+53,"X "+number(e.position.x)+"   Z "+number(e.position.z));
         text(renderer_,1005,info+70,"Y "+number(e.position.y)+"   escala "+number(e.scale));
         text(renderer_,1005,info+87,"Giro Y "+number(e.rotation.y));
-        text(renderer_,1005,info+116,"Clique e arraste os eixos",muted);
-        text(renderer_,1005,info+134,"PgUp/PgDn  mover Y",muted);
-        text(renderer_,1005,info+152,"Q/E  girar | -/=  escala",muted);
+        constexpr std::array modes{"MOVER","GIRAR","ESCALA"};
+        text(renderer_,1005,info+106,std::string(modes[view.gizmoMode])+(view.snap?" | SNAP ON":" | SNAP OFF"),mint);
+        text(renderer_,1005,info+124,"G/R/T  gizmo | N  snap",muted);
+        text(renderer_,1005,info+142,"Shift+H / H  pai | J  soltar",muted);
+        text(renderer_,1005,info+158,"Ctrl+Shift+P / Ctrl+P  prefab",muted);
         text(renderer_,1005,info+174,"Ctrl+D  copiar | Del  excluir",muted);
         text(renderer_,1005,info+192,view.showColliders?"V  ocultar colisores":"V  mostrar colisores",muted);
     } else if(view.mode==1) {
