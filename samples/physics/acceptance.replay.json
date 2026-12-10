@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "ticks": 60
+    },
+    {
+      "raycast": {
+        "name": "O raio encontra a parede da cabana",
+        "from": [
+          -5.8,
+          1.2,
+          0
+        ],
+        "to": [
+          -5.8,
+          1.2,
+          -7
+        ],
+        "expect": "cabin"
+      }
+    },
+    {
+      "ticks": 27,
+      "velocity": [
+        -3,
+        0,
+        0
+      ]
+    },
+    {
+      "ticks": 126,
+      "velocity": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "contact": "cabin"
+    },
+    {
+      "marker": "Contato com a cabana"
+    },
+    {
+      "check": {
+        "name": "Personagem para antes de atravessar a porta fechada",
+        "entity": "survivor",
+        "axis": 2,
+        "min": -3.65,
+        "max": -2.9
+      }
+    },
+    {
+      "ticks": 58,
+      "velocity": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "ticks": 88,
+      "velocity": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "marker": "Antes de empurrar a caixa"
+    },
+    {
+      "ticks": 84,
+      "velocity": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "ticks": 30
+    },
+    {
+      "check": {
+        "name": "Caixa deslocada pelo contato, sem comando force",
+        "entity": "crate.physics",
+        "axis": 2,
+        "mode": "delta",
+        "min": -6,
+        "max": -0.42,
+        "since": "Antes de empurrar a caixa"
+      }
+    },
+    {
+      "marker": "Depois de empurrar"
+    }
+  ]
+}

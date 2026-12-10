@@ -124,3 +124,39 @@ if(BUILD_TESTING)
                 "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/outpost-proof" "-DVIDEO=${ENGINE_VIDEO}"
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/outpost.cmake")
 endif()
+
+# Jolt is pinned and compiled without CPU features above the x86-64 baseline.
+option(ENGINE_PHYSICS "Build the ECS and Jolt runtime" ON)
+if(ENGINE_PHYSICS)
+    set(OVERRIDE_CXX_FLAGS OFF CACHE BOOL "" FORCE)
+    set(INTERPROCEDURAL_OPTIMIZATION OFF CACHE BOOL "" FORCE)
+    set(ENABLE_ALL_WARNINGS OFF CACHE BOOL "" FORCE)
+    set(ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+    set(CROSS_PLATFORM_DETERMINISTIC ON CACHE BOOL "" FORCE)
+    set(USE_STATIC_MSVC_RUNTIME_LIBRARY OFF CACHE BOOL "" FORCE)
+    set(DEBUG_RENDERER_IN_DEBUG_AND_RELEASE OFF CACHE BOOL "" FORCE)
+    set(PROFILER_IN_DEBUG_AND_RELEASE OFF CACHE BOOL "" FORCE)
+    foreach(extension AVX AVX2 AVX512 SSE4_1 SSE4_2 LZCNT TZCNT F16C FMADD)
+        set(USE_${extension} OFF CACHE BOOL "" FORCE)
+    endforeach()
+    FetchContent_Declare(JoltPhysics
+        URL https://codeload.github.com/jrouwe/JoltPhysics/tar.gz/refs/tags/v5.3.0
+        URL_HASH SHA256=e7f9621e480646c434150e1fbe3a9410f4ec4b04ffe54791e0678326b741b918
+        SOURCE_SUBDIR Build)
+    FetchContent_MakeAvailable(JoltPhysics)
+endif()
+if(ENGINE_PHYSICS)
+    add_executable(world src/world/main.cpp src/world/project.cpp src/world/physics.cpp
+        src/world/replay.cpp src/studio/project.cpp src/studio/geometry.cpp)
+    target_compile_features(world PRIVATE cxx_std_20)
+    target_link_libraries(world PRIVATE Jolt nlohmann_json::nlohmann_json)
+    install(TARGETS world RUNTIME DESTINATION .)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING)
+    add_test(NAME world_ecs_jolt_replay_and_cli
+        COMMAND "${CMAKE_COMMAND}" "-DWORLD=$<TARGET_FILE:world>"
+               "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/physics"
+               "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/world-test"
+               -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/world.cmake")
+endif()

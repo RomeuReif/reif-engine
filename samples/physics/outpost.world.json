@@ -1,0 +1,15 @@
+{
+  "schemaVersion":1,
+  "scene":"../outpost/scene.json",
+  "entities":[
+    {
+      "id":"crate.physics",
+      "label":"Caixa dinamica",
+      "motion":"dynamic",
+      "position":[-1.25,0.46,-1.55],
+      "halfExtents":[0.32,0.32,0.32],
+      "mass":9,
+      "color":[189,132,79]
+    }
+  ]
+}

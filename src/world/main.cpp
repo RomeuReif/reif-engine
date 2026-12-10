@@ -1,0 +1,65 @@
+#include "world.hpp"
+
+#include <iostream>
+#include <stdexcept>
+#include <string_view>
+
+namespace {
+void emit(const ri::Json& json) { std::cout<<json.dump(2)<<'\n'; }
+float number(const char* raw) {
+    std::size_t end;
+    const std::string value(raw);
+    const auto out=std::stof(value,&end);
+    if(end!=value.size() || !std::isfinite(out) || std::abs(out)>50000)
+        throw std::runtime_error("invalid number");
+    return out;
+}
+ri::Vec vec(char** values) {
+    return {number(values[0]),number(values[1]),number(values[2])};
+}
+}
+
+int main(int argc,char** argv) {
+    using namespace ri;
+    try {
+        const std::string command=argc>1?argv[1]:"";
+        if(command=="capabilities" && argc==2) {
+            auto commands=Json::array({"list <world>","inspect <world> <id>",
+                "create <world> <entity.json>","remove <world> <id>",
+                "force <world> <id> <fx> <fy> <fz> <ticks>",
+                "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>"});
+            emit({{"ok",true},{"physics","Jolt"},{"hertz",60},{"commands",commands}});
+        } else if((command=="create" || command=="remove") && argc==4) {
+            emit(editProject(argv[2],command,argv[3]));
+        } else if(argc>=3) {
+            World world(loadProject(argv[2]));
+            if(command=="list" && argc==3) emit({{"ok",true},{"entities",world.list()}});
+            else if(command=="inspect" && argc==4)
+                emit({{"ok",true},{"entity",world.inspect(world.registry().find(argv[3]))}});
+            else if(command=="raycast" && argc==9) {
+                auto result=world.raycast(vec(argv+3),vec(argv+6));
+                result["ok"]=true;
+                emit(result);
+            } else if(command=="force" && argc==8) {
+                const auto target=world.registry().find(argv[3]);
+                const auto force=vec(argv+4);
+                const auto ticks=number(argv[7]);
+                if(ticks<1 || ticks>3600 || std::trunc(ticks)!=ticks)
+                    throw std::runtime_error("force needs an integer tick count in [1, 3600]");
+                for(int i=0;i<int(ticks);++i) {
+                    world.force(target,force);
+                    world.step({});
+                }
+                emit({{"ok",true},{"result",world.snapshot()}});
+            } else if(command=="replay" && argc==4) {
+                const auto result=replay(world,readJson(argv[3]));
+                emit(result);
+                return result.at("ok").get<bool>()?0:1;
+            } else throw std::runtime_error("invalid invocation; run world capabilities");
+        } else throw std::runtime_error("invalid invocation; run world capabilities");
+        return 0;
+    } catch(const std::exception& error) {
+        emit({{"ok",false},{"error",error.what()}});
+        return 2;
+    }
+}
