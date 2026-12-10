@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 0.7.0 LANGUAGES C CXX)
+project(engine_survival VERSION 0.8.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -193,5 +193,20 @@ if(ENGINE_PHYSICS AND BUILD_TESTING)
                 "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition"
                 "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/expedition-gpu-test" -DGPU=ON
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/expedition.cmake")
+    endif()
+endif()
+
+add_executable(reifnet src/network/server.cpp src/network/transport.cpp)
+target_compile_features(reifnet PRIVATE cxx_std_20)
+target_link_libraries(reifnet PRIVATE nlohmann_json::nlohmann_json)
+if(WIN32)
+    target_link_libraries(reifnet PRIVATE ws2_32)
+endif()
+install(TARGETS reifnet RUNTIME DESTINATION .)
+if(BUILD_TESTING)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME network_two_clients_persistence_economy
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/network.py" "$<TARGET_FILE:reifnet>")
     endif()
 endif()

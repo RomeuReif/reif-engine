@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.8.0 · Servidor dedicado
+
+- Servidor TCP autoritativo, replicação por snapshot, persistência atômica e reposição de loot.
+- Replay de integração com dois clientes e reinício do servidor em PHASE_08.md.
+
 ## 0.7.0 · Expedição
 
 - Células residentes com terreno e colisores carregados e removidos juntos.
