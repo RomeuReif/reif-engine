@@ -75,3 +75,4 @@ A [Fase 1.1](PHASE_11.md) integra o servidor ao cliente 3D e inclui replay de do
 - [1.3 · Protocolo de benchmark OpenGL e estado da medição em hardware](PHASE_13.md)
 - [1.4 · Loop de sobrevivência multiplayer](PHASE_14.md)
 - [1.5 · Resultados de autonomia e comandos de reprodução](PHASE_15.md)
+- [1.6 · Medição em GPU física](PHASE_16.md) — duas medições físicas pendentes. Controle Mesa llvmpipe (software) com **133,24 FPS médios** e **18,58 ms de p95** a 1280×720.

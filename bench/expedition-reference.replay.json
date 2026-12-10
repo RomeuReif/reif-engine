@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {"ticks": 120, "velocity": [0, 0, 3]},
+    {"marker": "fim-do-aquecimento"},
+    {"ticks": 600, "velocity": [0, 0, 3]},
+    {"marker": "fim-da-medicao"}
+  ]
+}

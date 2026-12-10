@@ -1,0 +1,126 @@
+{
+  "scene": "samples/expedition/expedition.world.json",
+  "sceneManifestSha256": "d81ddca87205f6e31c974b3fa1599c1812653025ae6e6f42f3b16415d1abd987",
+  "replaySha256": "2da7c7d50fad36e7496c116c397950835f6159b164f34d9edc715e0e27831785",
+  "binarySha256": "718761e77a361e590469b89fefc9bc63c73279f471a5989fe216f1488824029d",
+  "softwareRenderer": true,
+  "recognizedHardwareRenderer": false,
+  "glVendor": "Mesa",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "glVersionAndDriver": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+  "engineVersion": "1.5.0",
+  "resolution": [
+    1280,
+    720
+  ],
+  "measuredFrames": 600,
+  "warmupFrames": 120,
+  "vsyncDisabled": true,
+  "averageFps": 133.24264456981663,
+  "frameP95Ms": 18.579106,
+  "cpuMeanMs": 7.491857473333334,
+  "cpuSimulation": {
+    "maxMs": 0.914241,
+    "meanMs": 0.03018249000000001,
+    "p95Ms": 0.063905,
+    "samples": 600
+  },
+  "cpuSubmit": {
+    "maxMs": 39.215776,
+    "meanMs": 7.461674983333334,
+    "p95Ms": 18.508762,
+    "samples": 600
+  },
+  "gpuTimestamps": {
+    "maxMs": 23.310995,
+    "meanMs": 7.497243969999993,
+    "p95Ms": 12.815939,
+    "samples": 600
+  },
+  "averageTriangles": 3707.39,
+  "initialEcsEntityCounts": {
+    "streamCell": 6,
+    "other": 1
+  },
+  "streamingInitial": {
+    "active": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "budget": 9,
+    "catalog": 39,
+    "peak": 6,
+    "resident": 6,
+    "unloaded": 0,
+    "visited": 6
+  },
+  "streamingFinal": {
+    "active": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "budget": 9,
+    "catalog": 39,
+    "peak": 6,
+    "resident": 6,
+    "unloaded": 2,
+    "visited": 8
+  },
+  "originalBenchmarkExitCode": 3,
+  "original60FpsVerdict": false,
+  "system": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "machine": "x86_64",
+    "distribution": "Debian GNU/Linux 13 (trixie)",
+    "pciDisplayAdapters": [],
+    "drmNodes": [],
+    "nvidiaNodes": []
+  },
+  "capture": "reference.bmp"
+}
