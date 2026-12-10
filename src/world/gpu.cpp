@@ -32,6 +32,24 @@ struct GL {
     decltype(&glClearColor) clearColor=bind<decltype(&glClearColor)>("glClearColor");
     decltype(&glDrawArrays) draw=bind<decltype(&glDrawArrays)>("glDrawArrays");
     decltype(&glReadPixels) read=bind<decltype(&glReadPixels)>("glReadPixels");
+    decltype(&glDisable) disable=bind<decltype(&glDisable)>("glDisable");
+    decltype(&glDepthMask) depthMask=bind<decltype(&glDepthMask)>("glDepthMask");
+    decltype(&glBlendFunc) blendFunc=bind<decltype(&glBlendFunc)>("glBlendFunc");
+    decltype(&glBindTexture) texture=bind<decltype(&glBindTexture)>("glBindTexture");
+    decltype(&glGenTextures) genTextures=bind<decltype(&glGenTextures)>("glGenTextures");
+    decltype(&glDeleteTextures) dropTextures=bind<decltype(&glDeleteTextures)>("glDeleteTextures");
+    decltype(&glTexImage2D) textureImage=bind<decltype(&glTexImage2D)>("glTexImage2D");
+    decltype(&glTexParameteri) textureParameter=bind<decltype(&glTexParameteri)>("glTexParameteri");
+    decltype(&glDrawBuffer) drawBuffer=bind<decltype(&glDrawBuffer)>("glDrawBuffer");
+    decltype(&glReadBuffer) readBuffer=bind<decltype(&glReadBuffer)>("glReadBuffer");
+    PFNGLACTIVETEXTUREPROC activeTexture=bind<PFNGLACTIVETEXTUREPROC>("glActiveTexture");
+    PFNGLGENFRAMEBUFFERSPROC genFbo=bind<PFNGLGENFRAMEBUFFERSPROC>("glGenFramebuffers");
+    PFNGLBINDFRAMEBUFFERPROC bindFbo=bind<PFNGLBINDFRAMEBUFFERPROC>("glBindFramebuffer");
+    PFNGLDELETEFRAMEBUFFERSPROC dropFbo=bind<PFNGLDELETEFRAMEBUFFERSPROC>("glDeleteFramebuffers");
+    PFNGLFRAMEBUFFERTEXTURE2DPROC framebufferTexture=bind<PFNGLFRAMEBUFFERTEXTURE2DPROC>("glFramebufferTexture2D");
+    PFNGLCHECKFRAMEBUFFERSTATUSPROC framebufferStatus=bind<PFNGLCHECKFRAMEBUFFERSTATUSPROC>("glCheckFramebufferStatus");
+    PFNGLUNIFORMMATRIX4FVPROC uniformMatrix=bind<PFNGLUNIFORMMATRIX4FVPROC>("glUniformMatrix4fv");
+    PFNGLUNIFORM1IPROC uniformInt=bind<PFNGLUNIFORM1IPROC>("glUniform1i");
     PFNGLCREATESHADERPROC createShader=bind<PFNGLCREATESHADERPROC>("glCreateShader");
     PFNGLSHADERSOURCEPROC source=bind<PFNGLSHADERSOURCEPROC>("glShaderSource");
     PFNGLCOMPILESHADERPROC compile=bind<PFNGLCOMPILESHADERPROC>("glCompileShader");
@@ -91,7 +109,42 @@ in vec3 n;
 in vec3 albedo;
 in vec2 surface;
 uniform vec3 camera;
+uniform vec3 forward;
+uniform vec3 sun;
+uniform vec3 sunlight;
+uniform vec3 sky;
+uniform vec3 ambientLevel;
+uniform vec3 cascadeEnds;
+uniform mat4 shadowVP[3];
+uniform sampler2D shadow0;
+uniform sampler2D shadow1;
+uniform sampler2D shadow2;
 out vec4 frag;
+float depthAt(int cascade,vec2 uv) {
+    if(cascade==0) return texture(shadow0,uv).r;
+    if(cascade==1) return texture(shadow1,uv).r;
+    return texture(shadow2,uv).r;
+}
+float visibility(int cascade,float nl) {
+    vec3 uv=(shadowVP[cascade]*vec4(p,1)).xyz*.5+.5;
+    if(any(lessThan(uv,vec3(.002))) || any(greaterThan(uv,vec3(.998)))) return 1.0;
+    float lit=0.0;
+    float bias=max(.00032,.0015*(1-nl));
+    for(int y=-1;y<=1;++y) for(int x=-1;x<=1;++x)
+        lit+=(uv.z-bias<=depthAt(cascade,uv.xy+vec2(x,y)/1024.0))?1.0:0.0;
+    return lit/9.0;
+}
+float sunMask(float nl) {
+    if(length(sunlight)<.01) return 1.0;
+    float d=dot(p-camera,forward);
+    if(d>cascadeEnds.z) return 1.0;
+    int layer=d<cascadeEnds.x?0:d<cascadeEnds.y?1:2;
+    float edge=layer==0?cascadeEnds.x:layer==1?cascadeEnds.y:cascadeEnds.z;
+    float a=visibility(layer,nl);
+    float blend=smoothstep(edge*.87,edge,d);
+    if(blend<=0.0) return a;
+    return mix(a,layer<2?visibility(layer+1,nl):1.0,blend);
+}
 const float pi=3.14159265;
 float hash(vec2 uv) {
     return fract(sin(dot(uv,vec2(127.1,311.7)))*43758.5453);
@@ -111,7 +164,7 @@ float smith(float nDot,float k) {
 void main() {
     vec3 view=normalize(camera-p);
     vec3 N=faceforward(normalize(n),-view,normalize(n));
-    vec3 light=normalize(vec3(-0.65,0.86,0.38));
+    vec3 light=normalize(sun);
     vec3 halfLight=normalize(light+view);
     float nl=max(dot(N,light),0.0);
     float nv=max(dot(N,view),0.001);
@@ -138,10 +191,46 @@ void main() {
     vec3 spec=d*smith(nl,k)*smith(nv,k)*f/max(4.0*nl*nv,0.001);
     vec3 diffuse=(1.0-f)*(1.0-m)*color/pi;
     vec3 ambient=mix(vec3(0.28,0.31,0.27),vec3(0.54,0.63,0.70),0.5+0.5*N.y);
-    vec3 lit=color*ambient+(diffuse+spec)*vec3(3.7,3.1,2.6)*nl;
+    vec3 lit=color*ambient*ambientLevel.x+(diffuse+spec)*sunlight*nl*sunMask(nl);
     lit=lit/(lit+vec3(1.0));
     lit=pow(lit,vec3(1.0/2.2));
-    frag=vec4(mix(lit,vec3(0.53,0.66,0.70),smoothstep(12.0,75.0,length(camera-p))),1.0);
+    frag=vec4(mix(lit,sky,smoothstep(12.0,75.0,length(camera-p))),1.0);
+}
+)";
+
+constexpr auto depthVertex=R"(
+#version 330 core
+layout(location=0) in vec3 position;
+uniform mat4 lightProjection;
+void main(){gl_Position=lightProjection*vec4(position,1);}
+)";
+constexpr auto depthFragment=R"(
+#version 330 core
+void main(){}
+)";
+constexpr auto particleVertex=R"(
+#version 330 core
+layout(location=0) in vec3 position;
+layout(location=3) in vec2 material;
+uniform vec3 camera,right,up,forward,projection;
+out float opacity;
+void main() {
+    vec3 delta=position-camera;
+    float z=dot(delta,forward);
+    gl_Position=vec4(dot(delta,right)/projection.x,dot(delta,up)/projection.y,
+        projection.z*z-0.15*(projection.z+1.0),z);
+    gl_PointSize=clamp(material.x*850.0/max(z,.1),2,74);
+    opacity=material.y;
+}
+)";
+constexpr auto particleFragment=R"(
+#version 330 core
+in float opacity;
+out vec4 frag;
+uniform vec3 sky;
+void main() {
+    float edge=length(gl_PointCoord-.5)*2.0;
+    frag=vec4(mix(sky,vec3(.82,.64,.41),.58),opacity*(1.0-smoothstep(.15,1.,edge))*.53);
 }
 )";
 
@@ -177,10 +266,10 @@ struct Pipeline {
         if(vao) gl.dropVao(1,&vao);
         if(program) gl.dropProgram(program);
     }
-    void setup() {
-        const auto vs=compile(GL_VERTEX_SHADER,vertexShader);
+    void setup(const char* vertex=vertexShader,const char* fragment=fragmentShader) {
+        const auto vs=compile(GL_VERTEX_SHADER,vertex);
         GLuint fs{};
-        try { fs=compile(GL_FRAGMENT_SHADER,fragmentShader); }
+        try { fs=compile(GL_FRAGMENT_SHADER,fragment); }
         catch(...) { gl.dropShader(vs); throw; }
         program=gl.createProgram();
         gl.attach(program,vs);
@@ -245,7 +334,7 @@ struct DrawList {
     int drawn=0,culled=0;
 
     void add(const studio::Mesh& mesh,const Transform& model,float scale,float roughness,float metalness,
-             const Camera& camera) {
+             const Camera& camera,bool culling=true) {
         if(mesh.faces.empty()) return;
         Vec lo=mesh.vertices.front(),hi=lo;
         for(const auto p:mesh.vertices) {
@@ -255,7 +344,7 @@ struct DrawList {
         const auto center=model.position+model.rotation.apply((lo+hi)*(.5f*scale));
         const auto extent=hi-lo;
         const float radius=std::sqrt(dot(extent,extent))*.5f*scale;
-        if(!camera.visible(center,radius)) { ++culled; return; }
+        if(culling && !camera.visible(center,radius)) { ++culled; return; }
         ++drawn;
         auto point=[&](int i) { return model.position+model.rotation.apply(mesh.vertices[i]*scale); };
         for(const auto& face:mesh.faces) {
@@ -268,61 +357,189 @@ struct DrawList {
     }
 };
 
-DrawList gather(const World& world,const Camera& camera) {
+DrawList gather(const World& world,const Camera& camera,bool culling=true) {
     DrawList result;
     const auto& scene=world.scene();
     const auto& ecs=world.registry();
-    result.add(scene.terrain.mesh(),{},1.f,.92f,0.f,camera);
+    if(const auto cells=world.stream()) {
+        for(const auto& [coord,cell]:cells->active) {
+            result.add(cell.ground,{},1.f,.92f,0.f,camera,culling);
+            result.add(cell.scenery,{},1.f,.80f,0.f,camera,culling);
+        }
+    } else result.add(scene.terrain.mesh(),{},1.f,.92f,0.f,camera,culling);
     for(const auto id:ecs.entities()) {
         const int index=ecs.renderables.at(id).sceneIndex;
         const auto& transform=ecs.transforms.at(id);
-        if(index==-2) continue;
+        if(index<=-2) continue;
         if(index==-1) {
             result.add(boxMesh(ecs.bodies.at(id).half,ecs.renderables.at(id).color),
-                       transform,1.f,.44f,.16f,camera);
+                       transform,1.f,.44f,.16f,camera,culling);
         } else {
             auto mesh=id==world.player()?scene.rig.mesh:scene.meshes[index];
-            if(id==world.player()) mesh.vertices=studio::skin(scene.rig,scene.pose).vertices;
-            result.add(mesh,transform,scene.entities[index].scale,.76f,.02f,camera);
+            if(id==world.player()) mesh.vertices=world.animation().skin().vertices;
+            result.add(mesh,transform,scene.entities[index].scale,.76f,.02f,camera,culling);
         }
     }
     return result;
 }
-struct DrawStats { int drawn,culled; std::size_t triangles; };
+struct DrawStats { int drawn,culled; std::size_t triangles,shadowTriangles,particles; };
 
-DrawStats drawWorld(GL& gl,Pipeline& pipeline,const World& world,const Camera& camera) {
-    const auto batch=gather(world,camera);
-    auto set=[&](const char* key,Vec v) {
-        gl.uniform3(gl.uniform(pipeline.program,key),v.x,v.y,v.z);
-    };
-    set("camera",camera.eye);
-    set("right",camera.right);
-    set("up",camera.up);
-    set("forward",camera.forward);
-    set("projection",{tanX,tanY,(farPlane+nearPlane)/(farPlane-nearPlane)});
-    gl.buffer(GL_ARRAY_BUFFER,GLsizeiptr(batch.vertices.size()*sizeof(Vertex)),
-              batch.vertices.data(),GL_STREAM_DRAW);
-    constexpr std::array<std::size_t,4> offsets={offsetof(Vertex,position),offsetof(Vertex,normal),
+void set(GL& gl,GLuint program,const char* name,Vec v) {
+    gl.uniform3(gl.uniform(program,name),v.x,v.y,v.z);
+}
+
+void cameraUniforms(GL& gl,GLuint program,const Camera& camera) {
+    set(gl,program,"camera",camera.eye);
+    set(gl,program,"right",camera.right);
+    set(gl,program,"up",camera.up);
+    set(gl,program,"forward",camera.forward);
+    set(gl,program,"projection",{tanX,tanY,(farPlane+nearPlane)/(farPlane-nearPlane)});
+}
+
+void submit(GL& gl,Pipeline& pipeline,const std::vector<Vertex>& vertices) {
+    gl.useProgram(pipeline.program);
+    gl.bindVao(pipeline.vao);
+    gl.bindBuffer(GL_ARRAY_BUFFER,pipeline.buffer);
+    gl.buffer(GL_ARRAY_BUFFER,GLsizeiptr(vertices.size()*sizeof(Vertex)),vertices.data(),GL_STREAM_DRAW);
+    constexpr std::array<std::size_t,4> offsets{offsetof(Vertex,position),offsetof(Vertex,normal),
                                       offsetof(Vertex,color),offsetof(Vertex,roughness)};
     for(GLuint i=0;i<offsets.size();++i) {
         gl.attribute(i,i==3?2:3,GL_FLOAT,GL_FALSE,sizeof(Vertex),
                      reinterpret_cast<const void*>(offsets[i]));
         gl.enableAttribute(i);
     }
-    gl.viewport(0,0,width,height);
-    gl.enable(GL_DEPTH_TEST);
-    gl.clearColor(.53f,.66f,.70f,1);
-    gl.clear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
-    gl.draw(GL_TRIANGLES,0,GLsizei(batch.vertices.size()));
-    return {batch.drawn,batch.culled,batch.vertices.size()/3};
 }
+
+using Matrix=std::array<float,16>;
+constexpr std::array<float,3> splits{13,31,66};
+
+Matrix shadowMatrix(const Camera& camera,Vec sun,float start,float end) {
+    // Ajusta o volume à fatia de câmera e fixa seu centro à grade do mapa.
+    const Vec x=unit(cross({0,1,0},sun));
+    const Vec y=cross(sun,x);
+    const auto center=camera.eye+camera.forward*((start+end)*.5f);
+    const auto slice=std::hypot(end*tanX,end*tanY);
+    const float radius=std::ceil(std::hypot((end-start)*.5f,slice)+2);
+    const float texel=2*radius/1024;
+    const float centerX=std::round(dot(center,x)/texel)*texel;
+    const float centerY=std::round(dot(center,y)/texel)*texel;
+    const float centerZ=dot(center,sun);
+    const float range=radius+48;
+    return {x.x/radius,y.x/radius,-sun.x/range,0,
+            x.y/radius,y.y/radius,-sun.y/range,0,
+            x.z/radius,y.z/radius,-sun.z/range,0,
+            -centerX/radius,-centerY/radius,centerZ/range,1};
+}
+struct FrameRenderer {
+    GL& gl;
+    Pipeline main,depth,dust;
+    GLuint framebuffer{};
+    std::array<GLuint,3> maps{};
+
+    explicit FrameRenderer(GL& api):gl(api),main(api),depth(api),dust(api) {
+        main.setup();
+        depth.setup(depthVertex,depthFragment);
+        dust.setup(particleVertex,particleFragment);
+        gl.genFbo(1,&framebuffer);
+        gl.genTextures(3,maps.data());
+        for(const auto id:maps) {
+            gl.texture(GL_TEXTURE_2D,id);
+            gl.textureImage(GL_TEXTURE_2D,0,GL_DEPTH_COMPONENT24,1024,1024,0,GL_DEPTH_COMPONENT,GL_FLOAT,nullptr);
+            gl.textureParameter(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+            gl.textureParameter(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+            gl.textureParameter(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);
+            gl.textureParameter(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
+        }
+    }
+    ~FrameRenderer() { gl.dropTextures(3,maps.data()); gl.dropFbo(1,&framebuffer); }
+
+    void attach(int cascade) {
+        gl.bindFbo(GL_FRAMEBUFFER,framebuffer);
+        gl.framebufferTexture(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_TEXTURE_2D,maps[cascade],0);
+        gl.drawBuffer(GL_NONE);
+        gl.readBuffer(GL_NONE);
+        if(gl.framebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE)
+            throw std::runtime_error("incomplete CSM framebuffer");
+    }
+
+    Json coverage() {
+        std::vector<float> pixels(1024*1024);
+        Json result=Json::array();
+        for(int i=0;i<3;++i) {
+            attach(i);
+            gl.read(0,0,1024,1024,GL_DEPTH_COMPONENT,GL_FLOAT,pixels.data());
+            result.push_back(std::ranges::count_if(pixels,[](float depth){return depth<.999f;}));
+        }
+        gl.bindFbo(GL_FRAMEBUFFER,0);
+        return result;
+    }
+
+    DrawStats draw(const World& world,const Camera& camera) {
+        const auto& air=world.atmosphere();
+        const auto sun=unit(air.light);
+        const auto caster=gather(world,camera,false);
+        const auto visible=gather(world,camera);
+        gl.enable(GL_DEPTH_TEST);
+        submit(gl,depth,caster.vertices);
+        gl.viewport(0,0,1024,1024);
+        std::array<Matrix,3> projections{};
+        for(int i=0;i<3;++i) {
+            attach(i);
+            gl.clear(GL_DEPTH_BUFFER_BIT);
+            projections[i]=shadowMatrix(camera,sun,i==0?nearPlane:splits[i-1],splits[i]);
+            gl.uniformMatrix(gl.uniform(depth.program,"lightProjection"),1,GL_FALSE,projections[i].data());
+            gl.draw(GL_TRIANGLES,0,GLsizei(caster.vertices.size()));
+        }
+        gl.bindFbo(GL_FRAMEBUFFER,0);
+
+        submit(gl,main,visible.vertices);
+        cameraUniforms(gl,main.program,camera);
+        for(int i=0;i<3;++i) {
+            gl.activeTexture(GL_TEXTURE0+i);
+            gl.texture(GL_TEXTURE_2D,maps[i]);
+            const auto sampler="shadow"+std::to_string(i);
+            const auto matrix="shadowVP["+std::to_string(i)+"]";
+            gl.uniformInt(gl.uniform(main.program,sampler.c_str()),i);
+            gl.uniformMatrix(gl.uniform(main.program,matrix.c_str()),1,GL_FALSE,projections[i].data());
+        }
+        set(gl,main.program,"cascadeEnds",{splits[0],splits[1],splits[2]});
+        set(gl,main.program,"sun",sun);
+        set(gl,main.program,"sunlight",air.color);
+        set(gl,main.program,"sky",air.sky);
+        set(gl,main.program,"ambientLevel",{air.ambient,0,0});
+        gl.viewport(0,0,width,height);
+        gl.clearColor(air.sky.x,air.sky.y,air.sky.z,1);
+        gl.clear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        gl.draw(GL_TRIANGLES,0,GLsizei(visible.vertices.size()));
+
+        std::vector<Vertex> particles;
+        for(const auto& p:world.particles().live())
+            if(camera.visible(p.position,p.size))
+                particles.push_back({p.position,{},{},p.size,p.remaining/p.lifetime});
+        std::ranges::sort(particles,[&](const Vertex& a,const Vertex& b){
+            return dot(a.position-camera.eye,camera.forward)>dot(b.position-camera.eye,camera.forward);
+        });
+        if(!particles.empty()) {
+            submit(gl,dust,particles);
+            cameraUniforms(gl,dust.program,camera);
+            set(gl,dust.program,"sky",air.sky);
+            gl.enable(GL_PROGRAM_POINT_SIZE);
+            gl.enable(GL_BLEND);
+            gl.blendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+            gl.depthMask(GL_FALSE);
+            gl.draw(GL_POINTS,0,GLsizei(particles.size()));
+            gl.depthMask(GL_TRUE);
+            gl.disable(GL_BLEND);
+        }
+        return {visible.drawn,visible.culled,visible.vertices.size()/3,caster.vertices.size()/3,particles.size()};
+    }
+};
 }
 
 void playGpu(World& world) {
     Video video(true);
     GL gl;
-    Pipeline pipeline(gl);
-    pipeline.setup();
+    FrameRenderer renderer(gl);
     SDL_GL_SetSwapInterval(1);
     using Clock=std::chrono::steady_clock;
     auto before=Clock::now();
@@ -353,7 +570,7 @@ void playGpu(World& world) {
         }
         const auto& player=world.registry().transforms.at(world.player()).position;
         const auto focus=player+Vec{0,1.05f,0};
-        drawWorld(gl,pipeline,world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus});
+        renderer.draw(world,Camera{focus+back*5.6f+Vec{0,2.2f,0},focus});
         if(!SDL_GL_SwapWindow(video.window)) throw std::runtime_error(SDL_GetError());
         SDL_Delay(1);
     }
@@ -362,9 +579,10 @@ void playGpu(World& world) {
 Json renderGpuFrame(const World& world,const fs::path& output) {
     Video window;
     GL gl;
-    Pipeline pipeline(gl);
-    pipeline.setup();
-    const auto batch=drawWorld(gl,pipeline,world,Camera{});
+    FrameRenderer renderer(gl);
+    const auto focus=world.registry().transforms.at(world.player()).position+Vec{0,.9f,0};
+    const auto camera=world.stream()?Camera{focus+Vec{3.75f,2.25f,5.75f},focus}:Camera{};
+    const auto batch=renderer.draw(world,camera);
     std::vector<unsigned char> pixels(width*height*4);
     gl.read(0,0,width,height,GL_RGBA,GL_UNSIGNED_BYTE,pixels.data());
     if(gl.getError()!=GL_NO_ERROR) throw std::runtime_error("OpenGL render/readback failed");
@@ -379,6 +597,8 @@ Json renderGpuFrame(const World& world,const fs::path& output) {
     const auto* device=reinterpret_cast<const char*>(gl.getString(GL_RENDERER));
     return {{"ok",true},{"backend","gpu"},{"api","OpenGL 3.3"},
             {"device",device?device:"unknown"},{"drawn",batch.drawn},{"culled",batch.culled},
-            {"triangles",batch.triangles},{"file",output.string()}};
+            {"triangles",batch.triangles},{"shadowTriangles",batch.shadowTriangles},
+            {"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
+            {"hour",world.atmosphere().hour},{"file",output.string()}};
 }
 } // namespace ri

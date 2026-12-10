@@ -61,3 +61,6 @@ A bancada 3D edita `samples/valley/scene.json`. Abra `studio editor samples/vall
 A [Fase 0.6](PHASE_06.md) documenta o alvo `world`, a reprodução da colisão com a cabana,
 os comandos JSON e os renderizadores do runtime. O [histórico de versões](CHANGELOG.md)
 registra a evolução do projeto.
+
+A [Fase 0.7](PHASE_07.md) acrescenta streaming de células, animação e IK, sombras
+em cascatas e uma expedição com replay de aceitação.

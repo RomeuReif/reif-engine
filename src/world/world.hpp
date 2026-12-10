@@ -1,6 +1,8 @@
 #pragma once
 
 #include "../studio/studio.hpp"
+#include "animation.hpp"
+#include "environment.hpp"
 
 #include <cstdint>
 #include <filesystem>
@@ -67,6 +69,9 @@ struct AuthoredBody {
 struct Project {
     studio::Document source;
     std::vector<AuthoredBody> additions;
+    std::optional<StreamConfig> stream;
+    Atmosphere atmosphere;
+    MotionGraph motion;
 };
 
 AuthoredBody parseBody(const Json& data);
@@ -95,18 +100,31 @@ public:
     const Registry& registry() const { return registry_; }
     const studio::Scene& scene() const { return project_.source.scene; }
     const studio::Document& source() const { return project_.source; }
+    const CellStream* stream() const { return cells_.get(); }
+    const Animator& animation() const { return animation_; }
+    const Atmosphere& atmosphere() const { return atmosphere_; }
+    const Dust& particles() const { return particles_; }
+    void handLayer(bool active) { animation_.reach(active); }
+    void emitDust(int count);
     Entity player() const { return player_; }
 
     static constexpr float timestep = 1.f / 60.f;
 
 private:
+    void streamNear(Vec position);
+    std::optional<float> floor(float x,float z) const;
     class Physics;
     Project project_;
     Registry registry_;
     Entity player_{};
     std::uint64_t tick_{};
     std::unique_ptr<Physics> physics_;
+    std::unique_ptr<CellStream> cells_;
+    std::map<CellCoord,Entity> cellBodies_;
+    Animator animation_;
+    Atmosphere atmosphere_;
+    Dust particles_;
 };
 
-Json replay(World& world, const Json& document);
+Json replay(World& world, const Json& document, const std::optional<std::string>& stopAt={});
 }

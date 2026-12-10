@@ -96,8 +96,7 @@ public:
         system_.Init(4096,0,8192,4096,layers_,broad_,pairs_);
     }
 
-    void terrain(Entity entity,const studio::Terrain& terrain) {
-        const auto mesh=terrain.mesh();
+    void terrain(Entity entity,const studio::Mesh& mesh,bool owned=false) {
         JPH::VertexList vertices;
         JPH::IndexedTriangleList indices;
         for(const auto p:mesh.vertices) vertices.emplace_back(p.x,p.y,p.z);
@@ -108,7 +107,7 @@ public:
         JPH::MeshShapeSettings settings(std::move(vertices),std::move(indices));
         const auto shape=settings.Create();
         if(shape.HasError()) throw std::runtime_error("Jolt terrain: "+std::string(shape.GetError().c_str()));
-        add(entity,shape.Get(),{},false,0,false);
+        add(entity,shape.Get(),{},false,0,owned);
     }
 
     void box(Entity entity,const Transform& transform,const Body& body,bool own=false) {
@@ -225,20 +224,28 @@ private:
     std::unordered_map<Entity,JPH::BodyID> handles_;
 };
 
-World::World(Project project):project_(std::move(project)) {
+World::World(Project project):project_(std::move(project)),animation_(project_.motion),atmosphere_(project_.atmosphere) {
     JoltInstance::init();
     physics_=std::make_unique<Physics>();
-    const auto terrain=registry_.create("@terrain","Terrain");
-    registry_.transforms.emplace(terrain,Transform{});
-    registry_.bodies.emplace(terrain,Body{BodyKind::terrain,{}});
-    registry_.renderables.emplace(terrain,Renderable{-2,{}});
-    physics_->terrain(terrain,scene().terrain);
+    if(project_.stream) {
+        cells_=std::make_unique<CellStream>(*project_.stream);
+        streamNear(scene().entities[scene().actor].position);
+    } else {
+        const auto terrain=registry_.create("@terrain","Terrain");
+        registry_.transforms.emplace(terrain,Transform{});
+        registry_.bodies.emplace(terrain,Body{BodyKind::terrain,{}});
+        registry_.renderables.emplace(terrain,Renderable{-2,{}});
+        physics_->terrain(terrain,scene().terrain.mesh());
+    }
     std::vector<Entity> mappings;
     for(int i=0;i<int(scene().entities.size());++i) {
         const auto& item=scene().entities[i];
         const Entity key=registry_.create(item.id,item.label);
         mappings.push_back(key);
-        registry_.transforms.emplace(key,Transform{scene().worldPoint(i,{}),studio::euler(item.rotation)});
+        Vec position=scene().worldPoint(i,{});
+        if(cells_ && i==scene().actor)
+            position.y=item.position.y+floor(position.x,position.z).value();
+        registry_.transforms.emplace(key,Transform{position,studio::euler(item.rotation)});
         registry_.renderables.emplace(key,Renderable{i,{}});
         if(i==scene().actor) {
             player_=key;
@@ -252,6 +259,7 @@ World::World(Project project):project_(std::move(project)) {
     }
     for(const auto& added:project_.additions) spawn(added);
     physics_->player(registry_.transforms.at(player_).position);
+    animation_.step(scene(),registry_.transforms.at(player_),0,0,[this](float x,float z){return floor(x,z);});
 }
 
 World::~World()=default;
@@ -260,7 +268,8 @@ Entity World::spawn(const AuthoredBody& body) {
     const auto& t=scene().terrain;
     const float end=t.origin+(t.n-1)*t.step;
     const auto p=body.transform.position;
-    if(p.x<t.origin || p.x>end || p.z<t.origin || p.z>end)
+    if(body.id.starts_with("@cell/") || (cells_ ? !cells_->contains(p.x,p.z) :
+       (p.x<t.origin || p.x>end || p.z<t.origin || p.z>end)))
         throw std::runtime_error("body outside terrain");
     const auto entity=registry_.create(body.id,body.label);
     try {
@@ -286,12 +295,74 @@ void World::destroy(Entity entity) {
 
 Json World::contacts() const { return physics_->contacts(registry_); }
 
+std::optional<float> World::floor(float x,float z) const {
+    if(cells_) return cells_->height(x,z);
+    return scene().terrain.height(x,z);
+}
+
+void World::streamNear(Vec position) {
+    if(!cells_) return;
+    const auto coordinates=cells_->desired(position);
+    const auto retained=[&](CellCoord id) {
+        return std::ranges::find(coordinates,id)!=coordinates.end();
+    };
+
+    // Carrega e publica cada corpo após desalocar regiões que saíram da janela.
+    for(auto it=cells_->active.begin();it!=cells_->active.end();) {
+        const auto id=it->first;
+        if(retained(id)) { ++it; continue; }
+        const auto entity=cellBodies_.at(id);
+        physics_->destroy(entity);
+        registry_.remove(entity);
+        cellBodies_.erase(id);
+        it=cells_->active.erase(it);
+        ++cells_->unloads;
+    }
+    for(const auto id:coordinates) {
+        if(cells_->active.contains(id)) continue;
+        auto cell=cells_->load(id);
+        const auto key="@cell/"+std::to_string(id.x)+"/"+std::to_string(id.z);
+        const auto entity=registry_.create(key,key);
+        try {
+            registry_.transforms.emplace(entity,Transform{});
+            registry_.bodies.emplace(entity,Body{BodyKind::terrain,{}});
+            registry_.renderables.emplace(entity,Renderable{-3,{}});
+            physics_->terrain(entity,cell.ground,true);
+        } catch(...) {
+            registry_.remove(entity);
+            throw;
+        }
+        cellBodies_.emplace(id,entity);
+        cells_->active.emplace(id,std::move(cell));
+        cells_->visited.insert(id);
+    }
+    cells_->peak=std::max(cells_->peak,cells_->active.size());
+}
+
+void World::emitDust(int count) {
+    if(count<1 || count>96) throw std::runtime_error("dust emission outside budget");
+    particles_.emit(registry_.transforms.at(player_).position,count);
+}
+
 void World::step(Vec desired) {
+    auto before=registry_.transforms.at(player_).position;
+    if(cells_) {
+        const auto future=before+desired*timestep;
+        if(!cells_->contains(future.x,future.z)) desired={};
+    }
     auto& transform=registry_.transforms.at(player_);
     if(std::hypot(desired.x,desired.z)>.001f)
         transform.rotation=studio::euler({0,std::atan2(desired.x,desired.z)*57.2957795f,0});
     physics_->step(desired,registry_,player_);
     ++tick_;
+    const auto position=transform.position;
+    streamNear(position);
+    const float speed=std::hypot(position.x-before.x,position.z-before.z)/timestep;
+    animation_.step(scene(),registry_.transforms.at(player_),speed,timestep,
+        [this](float x,float z){return floor(x,z);});
+    atmosphere_.advance(timestep);
+    particles_.tick(timestep);
+    if(speed>1.7f && tick_%9==0) particles_.emit(position,speed>4?3:1);
 }
 
 void World::force(Entity entity,Vec direction) {
@@ -335,6 +406,10 @@ Json World::snapshot() const {
            (it->second.kind==BodyKind::character || it->second.kind==BodyKind::dynamic))
             entities[registry_.id(entity)]=inspect(entity).at("components");
     }
-    return {{"tick",tick_},{"entities",entities}};
+    Json state={{"tick",tick_},{"entities",entities},{"animation",animation_.inspect()},
+        {"environment",{{"hour",atmosphere_.hour},{"sun",vectorJson(atmosphere_.light)},
+        {"ambient",atmosphere_.ambient},{"particles",particles_.live().size()},{"emitted",particles_.emitted()}}}};
+    if(cells_) state["streaming"]=cells_->inspect();
+    return state;
 }
 } // namespace ri

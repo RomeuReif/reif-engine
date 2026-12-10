@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "expedition-rig",
+  "rig": "batedor.rig.json",
+  "terrain": {
+    "size": 3,
+    "spacing": 20,
+    "origin": -20,
+    "heights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "entities": [
+    {
+      "id": "survivor",
+      "label": "Batedor",
+      "asset": "@character",
+      "position": [
+        0.6,
+        0.04,
+        -14
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "solid": false
+    }
+  ],
+  "pose": {},
+  "weightOverrides": []
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    {
+      "ticks": 60
+    },
+    {
+      "sample": {
+        "name": "Descanso inicial",
+        "path": "/animation/state",
+        "equals": "idle"
+      }
+    },
+    {
+      "marker": "amanhecer"
+    },
+    {
+      "ticks": 390,
+      "velocity": [
+        0,
+        0,
+        2.8
+      ]
+    },
+    {
+      "sample": {
+        "name": "Blend chega à caminhada",
+        "path": "/animation/state",
+        "equals": "walk"
+      }
+    },
+    {
+      "ticks": 920,
+      "velocity": [
+        0,
+        0,
+        5.25
+      ]
+    },
+    {
+      "sample": {
+        "name": "Blend chega à corrida",
+        "path": "/animation/state",
+        "equals": "run"
+      }
+    },
+    {
+      "marker": "dia"
+    },
+    {
+      "handLayer": true
+    },
+    {
+      "ticks": 980,
+      "velocity": [
+        0,
+        0,
+        5.25
+      ]
+    },
+    {
+      "sample": {
+        "name": "Camada das mãos ativa durante a corrida",
+        "path": "/animation/handLayer",
+        "min": 0.98
+      }
+    },
+    {
+      "sample": {
+        "name": "IK das mãos avaliou alvos",
+        "path": "/animation/handSamples",
+        "min": 900
+      }
+    },
+    {
+      "sample": {
+        "name": "Erro máximo dos punhos em metros",
+        "path": "/animation/maxHandError",
+        "max": 0.06
+      }
+    },
+    {
+      "sample": {
+        "name": "Mais células vistas que o cache inteiro",
+        "path": "/streaming/visited",
+        "min": 16
+      }
+    },
+    {
+      "sample": {
+        "name": "Teto de células residentes",
+        "path": "/streaming/peak",
+        "max": 9
+      }
+    },
+    {
+      "sample": {
+        "name": "Células removidas",
+        "path": "/streaming/unloaded",
+        "min": 5
+      }
+    },
+    {
+      "sample": {
+        "name": "Apoios dos pés avaliados",
+        "path": "/animation/footSamples",
+        "min": 900
+      }
+    },
+    {
+      "sample": {
+        "name": "Erro máximo do apoio no piso em metros",
+        "path": "/animation/maxFootError",
+        "max": 0.14
+      }
+    },
+    {
+      "sample": {
+        "name": "Poeira gerada pelo movimento",
+        "path": "/environment/emitted",
+        "min": 40
+      }
+    },
+    {
+      "check": {
+        "name": "Travessia acima de 160 metros",
+        "entity": "survivor",
+        "axis": 2,
+        "mode": "delta",
+        "min": 160,
+        "max": 250
+      }
+    },
+    {
+      "raycast": {
+        "name": "A célula inicial descarregada não fica no Jolt",
+        "from": [
+          0.6,
+          10,
+          -14
+        ],
+        "to": [
+          0.6,
+          -10,
+          -14
+        ],
+        "expect": ""
+      }
+    },
+    {
+      "raycast": {
+        "name": "O terreno residente tem colisor",
+        "from": [
+          0.6,
+          10,
+          170
+        ],
+        "to": [
+          0.6,
+          -10,
+          170
+        ],
+        "expect": "@cell/0/7"
+      }
+    },
+    {
+      "sample": {
+        "name": "A máquina mudou pelo menos duas vezes",
+        "path": "/animation/transitions",
+        "min": 2
+      }
+    },
+    {
+      "marker": "travessia"
+    },
+    {
+      "handLayer": false
+    },
+    {
+      "ticks": 65
+    },
+    {
+      "sample": {
+        "name": "Retorno ao descanso",
+        "path": "/animation/state",
+        "equals": "idle"
+      }
+    },
+    {
+      "emitDust": 18
+    },
+    {
+      "ticks": 8
+    },
+    {
+      "sample": {
+        "name": "Partículas ainda visíveis",
+        "path": "/environment/particles",
+        "min": 8
+      }
+    },
+    {
+      "sample": {
+        "name": "Ciclo chegou à noite",
+        "path": "/environment/ambient",
+        "max": 0.47
+      }
+    },
+    {
+      "marker": "noite"
+    }
+  ]
+}

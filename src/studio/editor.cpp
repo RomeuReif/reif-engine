@@ -407,7 +407,11 @@ void capture(const Document& doc,const fs::path& image,const std::string& mode,f
         view.focusZ=-2.4f;
         view.distance=9.f;
     }
-    if(mode=="colliders") view.showColliders=true;
+    if(mode=="runtime") {
+        view.focusX=doc.scene.entities[doc.scene.actor].position.x;
+        view.focusZ=doc.scene.entities[doc.scene.actor].position.z;
+        view.distance=7;
+    } else if(mode=="colliders") view.showColliders=true;
     else if(mode=="terrain") { view.mode=1; view.distance=26; view.lift=.78f; }
     else if(mode=="rig" || mode=="weights" || mode=="sprint" || mode=="crouch") {
         view.mode=mode=="weights"?3:2;

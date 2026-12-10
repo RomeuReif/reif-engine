@@ -4,7 +4,7 @@
 #include <stdexcept>
 
 namespace ri {
-Json replay(World& world,const Json& document) {
+Json replay(World& world,const Json& document,const std::optional<std::string>& stopAt) {
     if(document.at("schemaVersion")!=1) throw std::runtime_error("unsupported replay schema");
     const auto& steps=document.at("steps");
     if(!steps.is_array() || steps.empty() || steps.size()>512)
@@ -14,9 +14,26 @@ Json replay(World& world,const Json& document) {
     auto markers=Json::array();
     auto timeline=Json::object();
     int spent=0;
-    bool passed=true;
+    bool passed=true,stopped=false;
     for(const auto& input:steps) {
-        if(input.contains("create")) {
+        if(input.contains("sample")) {
+            const auto& condition=input.at("sample");
+            const auto pointer=Json::json_pointer(condition.at("path").get<std::string>());
+            const auto actual=world.snapshot().at(pointer);
+            bool ok;
+            if(condition.contains("equals")) ok=actual==condition.at("equals");
+            else {
+                const auto value=actual.get<double>();
+                const auto min=condition.value("min",-1.0e30),max=condition.value("max",1.0e30);
+                ok=value>=min && value<=max;
+            }
+            passed&=ok;
+            checks.push_back({{"name",condition.at("name")},{"ok",ok},{"value",actual},{"tick",spent}});
+        } else if(input.contains("handLayer")) {
+            world.handLayer(input.at("handLayer").get<bool>());
+        } else if(input.contains("emitDust")) {
+            world.emitDust(input.at("emitDust").get<int>());
+        } else if(input.contains("create")) {
             world.spawn(parseBody(input.at("create")));
         } else if(input.contains("remove")) {
             world.destroy(world.registry().find(input.at("remove").get<std::string>()));
@@ -58,6 +75,7 @@ Json replay(World& world,const Json& document) {
             timeline[name]=result;
             result["name"]=name;
             markers.push_back(std::move(result));
+            if(stopAt && name==*stopAt) { stopped=true; break; }
         } else {
             const int ticks=input.at("ticks").get<int>();
             if(ticks<1 || ticks>7200-spent) throw std::runtime_error("replay exceeds tick budget");
@@ -74,6 +92,7 @@ Json replay(World& world,const Json& document) {
             spent+=ticks;
         }
     }
+    if(stopAt && !stopped) throw std::runtime_error("unknown replay marker "+*stopAt);
     return {{"ok",passed},{"hertz",60},{"checks",checks},{"markers",markers},
             {"initial",initial},{"final",world.snapshot()}};
 }

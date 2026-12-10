@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "idleThreshold": 0.22,
+  "walkBlendEnd": 2.45,
+  "runBlendStart": 3.0,
+  "runThreshold": 4.05,
+  "runBlendEnd": 5.25,
+  "upperBody": {
+    "handTargets": {"left": [0.31, 1.37, 0.37], "right": [-0.31, 1.37, 0.37]}
+  }
+}

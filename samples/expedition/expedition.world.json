@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "scene": "../outpost/expedition.scene.json",
+  "streaming": {"directory": "cells", "min": [-1,-1], "max": [1,11], "size": 24, "radius": 1, "samples": 13},
+  "clock": {"hour": 5.6, "hoursPerSecond": 0.33},
+  "animationGraph": "expedition.anim.json",
+  "entities": []
+}

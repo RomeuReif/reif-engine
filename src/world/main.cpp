@@ -27,12 +27,12 @@ int main(int argc,char** argv) {
     try {
         const std::string command=argc>1?argv[1]:"";
         if(command=="capabilities" && argc==2) {
-            auto commands=Json::array({"list <world>","inspect <world> <id>",
+            auto commands=Json::array({"list <world>","state <world>","inspect <world> <id>",
                 "create <world> <entity.json>","remove <world> <id>",
                 "force <world> <id> <fx> <fy> <fz> <ticks>",
                 "raycast <world> <x0> <y0> <z0> <x1> <y1> <z1>","replay <world> <replay.json>"});
 #ifdef ENGINE_WITH_VIDEO
-            commands.push_back("render <world> <bmp> <gpu|cpu|auto> [replay.json]");
+            commands.push_back("render <world> <bmp> <gpu|cpu|auto> [replay.json [marker]]");
 #endif
 #ifdef ENGINE_GPU
             commands.push_back("play <world>");
@@ -43,8 +43,9 @@ int main(int argc,char** argv) {
         } else if(argc>=3) {
             World world(loadProject(argv[2]));
 #ifdef ENGINE_WITH_VIDEO
-            if(command=="render" && (argc==5 || argc==6)) {
-                if(argc==6 && !replay(world,readJson(argv[5])).at("ok").get<bool>())
+            if(command=="render" && (argc>=5 && argc<=7)) {
+                const auto marker=argc==7?std::optional<std::string>(argv[6]):std::nullopt;
+                if(argc>=6 && !replay(world,readJson(argv[5]),marker).at("ok").get<bool>())
                     throw std::runtime_error("render replay assertions failed");
                 emit(renderFrame(world,argv[3],argv[4]));
                 return 0;
@@ -58,6 +59,8 @@ int main(int argc,char** argv) {
             }
 #endif
             if(command=="list" && argc==3) emit({{"ok",true},{"entities",world.list()}});
+            else if(command=="state" && argc==3)
+                emit({{"ok",true},{"state",world.snapshot()}});
             else if(command=="inspect" && argc==4)
                 emit({{"ok",true},{"entity",world.inspect(world.registry().find(argv[3]))}});
             else if(command=="raycast" && argc==9) {

@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.7.0 · Expedição
+
+- Células residentes com terreno e colisores carregados e removidos juntos.
+- Grafo configurável com máquina idle/walk/run, blends e camada superior, IK de pés e mãos.
+- CSM, dia e noite e partículas determinísticas no runtime OpenGL.
+- Replay de travessia, capturas por marcador e testes headless e gráficos.
+
 ## 0.6.2 · Renderer OpenGL
 
 - Viewport de runtime OpenGL 3.3, PBR básico e culling por esfera no frustum.

@@ -52,17 +52,78 @@ Project parseProject(const fs::path& path, const Json& data) {
     if (relative.empty() || relative.is_absolute() || relative.has_root_name())
         throw std::runtime_error("scene needs a relative path");
     Project project{studio::load(path.parent_path()/relative),{}};
+    if(data.contains("streaming")) {
+        const auto& settings=data.at("streaming");
+        const auto folder=fs::path(settings.at("directory").get<std::string>());
+        if(folder.empty() || folder.is_absolute() || folder.has_root_name())
+            throw std::runtime_error("cell directory must be relative");
+        const auto limits=[&](const char* key) {
+            const auto& cell=settings.at(key);
+            if(!cell.is_array() || cell.size()!=2 || !cell[0].is_number_integer() || !cell[1].is_number_integer())
+                throw std::runtime_error("invalid cell bounds");
+            const auto x=cell[0].get<double>(),z=cell[1].get<double>();
+            if(std::abs(x)>48 || std::abs(z)>48) throw std::runtime_error("cell bounds exceed coordinate budget");
+            return CellCoord{int(x),int(z)};
+        };
+        const auto lo=limits("min"),hi=limits("max");
+        const int radius=settings.at("radius").get<int>(),samples=settings.at("samples").get<int>();
+        const auto size=settings.at("size").get<float>();
+        if(lo.x>hi.x || lo.z>hi.z || radius<1 || radius>2 || samples<3 || samples>33 ||
+           !std::isfinite(size) || size<4 || size>64)
+            throw std::runtime_error("invalid streaming config");
+        project.stream=StreamConfig{path.parent_path()/folder,lo,hi,size,radius,samples};
+        const auto& origin=project.source.scene.entities[project.source.scene.actor].position;
+        if(!CellStream(*project.stream).contains(origin.x,origin.z))
+            throw std::runtime_error("character starts outside streamed catalog");
+    }
+    if(data.contains("clock")) {
+        const auto& clock=data.at("clock");
+        project.atmosphere.hour=clock.at("hour").get<float>();
+        project.atmosphere.hoursPerSecond=clock.at("hoursPerSecond").get<float>();
+        if(!std::isfinite(project.atmosphere.hour) || project.atmosphere.hour<0 || project.atmosphere.hour>=24 ||
+           !std::isfinite(project.atmosphere.hoursPerSecond) || project.atmosphere.hoursPerSecond<0 ||
+           project.atmosphere.hoursPerSecond>24) throw std::runtime_error("invalid world clock");
+        project.atmosphere.advance(0);
+    }
+    if(data.contains("animationGraph")) {
+        const auto pathValue=fs::path(data.at("animationGraph").get<std::string>());
+        if(pathValue.empty() || pathValue.is_absolute() || pathValue.has_root_name())
+            throw std::runtime_error("animation graph path must be relative");
+        const auto graph=readJson(path.parent_path()/pathValue);
+        if(graph.at("schemaVersion")!=1) throw std::runtime_error("unsupported animation graph schema");
+        auto value=[&](const char* key) {
+            const auto n=graph.at(key).get<float>();
+            if(!std::isfinite(n) || n<=0 || n>12) throw std::runtime_error("invalid animation speed");
+            return n;
+        };
+        auto& motion=project.motion;
+        motion.idleThreshold=value("idleThreshold");
+        motion.runThreshold=value("runThreshold");
+        motion.walkBlendEnd=value("walkBlendEnd");
+        motion.runBlendStart=value("runBlendStart");
+        motion.runBlendEnd=value("runBlendEnd");
+        if(motion.idleThreshold>=motion.walkBlendEnd || motion.walkBlendEnd>motion.runBlendStart ||
+           motion.runBlendStart>motion.runThreshold || motion.runThreshold>motion.runBlendEnd ||
+           motion.runBlendStart==motion.runBlendEnd)
+            throw std::runtime_error("animation speed thresholds are out of order");
+        const auto& hands=graph.at("upperBody").at("handTargets");
+        motion.handTargets={readVec(hands.at("left"),3),readVec(hands.at("right"),3)};
+    }
     const auto& rows = data.at("entities");
     if (!rows.is_array() || rows.size() > 128) throw std::runtime_error("invalid entities array");
     std::unordered_set<std::string> ids{"@terrain"};
-    for (const auto& entity: project.source.scene.entities) ids.insert(entity.id);
+    for (const auto& entity: project.source.scene.entities) {
+        if(entity.id.starts_with("@cell/") || !ids.insert(entity.id).second)
+            throw std::runtime_error("reserved ECS ID in scene: "+entity.id);
+    }
     for (const auto& row: rows) {
         auto body = readBody(row);
-        if (!ids.insert(body.id).second) throw std::runtime_error("duplicate entity " + body.id);
+        if (body.id.starts_with("@cell/") || !ids.insert(body.id).second) throw std::runtime_error("duplicate entity " + body.id);
         const auto& t = project.source.scene.terrain;
         const auto end = t.origin + (t.n-1)*t.step;
         const auto p = body.transform.position;
-        if (p.x < t.origin || p.x > end || p.z < t.origin || p.z > end)
+        if (project.stream ? !CellStream(*project.stream).contains(p.x,p.z) :
+            (p.x < t.origin || p.x > end || p.z < t.origin || p.z > end))
             throw std::runtime_error("body outside terrain " + body.id);
         project.additions.push_back(std::move(body));
     }

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 0.6.2 LANGUAGES C CXX)
+project(engine_survival VERSION 0.7.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -147,7 +147,7 @@ if(ENGINE_PHYSICS)
 endif()
 if(ENGINE_PHYSICS)
     add_executable(world src/world/main.cpp src/world/project.cpp src/world/physics.cpp
-        src/world/replay.cpp src/studio/project.cpp src/studio/geometry.cpp)
+        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/studio/project.cpp src/studio/geometry.cpp)
     target_compile_features(world PRIVATE cxx_std_20)
     target_link_libraries(world PRIVATE Jolt nlohmann_json::nlohmann_json)
     install(TARGETS world RUNTIME DESTINATION .)
@@ -179,4 +179,19 @@ if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_PHYSICS AND ENGINE_VIDEO AND 
             "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/physics"
             "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/world-gpu-test"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/world_render.cmake")
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING)
+    add_test(NAME world_expedition_streaming_animation_and_ik
+        COMMAND "${CMAKE_COMMAND}" "-DWORLD=$<TARGET_FILE:world>"
+            "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition"
+            "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/expedition-test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/expedition.cmake")
+    if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_VIDEO)
+        add_test(NAME world_expedition_csm_clock_and_vfx
+            COMMAND "${CMAKE_COMMAND}" "-DWORLD=$<TARGET_FILE:world>"
+                "-DSAMPLE=${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition"
+                "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/expedition-gpu-test" -DGPU=ON
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/expedition.cmake")
+    endif()
 endif()

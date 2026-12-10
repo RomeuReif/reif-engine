@@ -1,5 +1,6 @@
 #include "graphics.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 
 namespace ri {
@@ -38,14 +39,51 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
     auto frame=world.source();
     auto& scene=frame.scene;
     const auto& ecs=world.registry();
-    // O mesmo snapshot de física alimenta a captura CPU do Studio e o renderer GPU.
+    // Rebasa a janela de células para o mesmo sistema de coordenadas do viewport CPU.
+    Vec offset{};
+    if(const auto* stream=world.stream()) {
+        const auto& config=stream->config();
+        const auto root=ecs.transforms.at(world.player()).position;
+        const float x=(std::floor(root.x/config.size)-config.radius)*config.size;
+        const float z=(std::floor(root.z/config.size)-config.radius)*config.size;
+        offset={x,0,z};
+        auto& terrain=scene.terrain;
+        terrain.n=(config.radius*2+1)*(config.samples-1)+1;
+        terrain.origin=0;
+        terrain.step=config.size/(config.samples-1);
+        terrain.heights.clear();
+        CellCoord min=stream->active.begin()->first,max=min;
+        for(const auto& [coord,cell]:stream->active) {
+            min={std::min(min.x,coord.x),std::min(min.z,coord.z)};
+            max={std::max(max.x,coord.x),std::max(max.z,coord.z)};
+        }
+        const auto boundary=[&](float value,int lo,int hi) {
+            return std::clamp(value,lo*config.size+.0001f,(hi+1)*config.size-.0001f);
+        };
+        for(int row=0;row<terrain.n;++row) for(int col=0;col<terrain.n;++col) {
+            const float sampleX=boundary(x+col*terrain.step,min.x,max.x);
+            const float sampleZ=boundary(z+row*terrain.step,min.z,max.z);
+            terrain.heights.push_back(stream->height(sampleX,sampleZ).value_or(root.y));
+        }
+        for(const auto& [cell,content]:stream->active) {
+            auto model=content.scenery;
+            const auto ground=terrain.height(0,0);
+            for(auto& vertex:model.vertices) vertex=vertex-offset;
+            if(model.faces.empty()) continue;
+            scene.meshes.push_back(std::move(model));
+            scene.entities.push_back({"@scenery","Cell scenery","@chunk",{0,-ground,0},{},1.f});
+        }
+    }
+
     for(const auto entity:ecs.entities()) {
         const auto& visual=ecs.renderables.at(entity);
-        if(visual.sceneIndex==-2) continue;
+        if(visual.sceneIndex<=-2) continue;
         const auto& transform=ecs.transforms.at(entity);
-        const auto position=transform.position;
+        const auto position=transform.position-offset;
         const auto ground=scene.terrain.height(position.x,position.z);
         if(entity==world.player()) {
+            scene.rig.mesh.vertices=world.animation().skin().vertices;
+            std::fill(scene.pose.begin(),scene.pose.end(),Vec{});
             scene.entities[scene.actor].position={position.x,position.y-ground,position.z};
             auto& rotation=scene.entities[scene.actor].rotation;
             rotation={0,std::atan2(transform.rotation.z.x,transform.rotation.z.z)*57.2957795f,0};
@@ -55,9 +93,11 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
             scene.meshes.push_back(std::move(mesh));
             scene.entities.push_back({ecs.id(entity),ecs.label(entity),"@rigid_box",
                                       {position.x,position.y-ground,position.z},{},1.f});
+        } else if(world.stream()) {
+            scene.entities[visual.sceneIndex].position={position.x,position.y-ground,position.z};
         }
     }
-    studio::capture(frame,output,"scene");
+    studio::capture(frame,output,world.stream()?"runtime":"scene");
     auto result=Json{{"ok",true},{"backend","cpu"},{"file",output.string()}};
     if(!fallback.empty()) result["fallbackReason"]=fallback;
     return result;
