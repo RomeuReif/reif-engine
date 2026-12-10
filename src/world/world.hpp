@@ -91,7 +91,8 @@ public:
     World& operator=(const World&) = delete;
 
     void step(Vec desiredVelocity);
-    void replicateActor(const Transform& transform,float speed,float elapsed);
+    void replicateActor(const Transform& transform,float speed,float elapsed,bool visible);
+    bool actorVisible() const { return actorVisible_; }
     Entity spawn(const AuthoredBody& body);
     void destroy(Entity entity);
     Json contacts() const;
@@ -135,6 +136,7 @@ private:
     Dust particles_;
     SceneEffects effects_;
     CpuProfile profile_;
+    bool actorVisible_=true;
 };
 
 Json replay(World& world, const Json& document, const std::optional<std::string>& stopAt={});

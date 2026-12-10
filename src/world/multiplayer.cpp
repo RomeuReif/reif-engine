@@ -85,7 +85,7 @@ void MultiplayerClient::present(const Json& state) {
         const auto transform=avatarTransform(level_,player);
         const float speed=status.at("moving").get<bool>()?3.f:0.f;
         if(name==player_) {
-            world_.replicateActor(transform,speed,elapsed);
+            world_.replicateActor(transform,speed,elapsed,player.at("health")!=0);
         } else if(player.at("health")!=0) {
             auto& animation=animators_[name];
             animation.step(world_.scene(),transform,speed,elapsed,feet);
@@ -122,7 +122,7 @@ void MultiplayerClient::present(const Json& state) {
         for(const auto& [id,body]:state.at("bodies").items()) {
             const auto point=level_.point(body.at("position"));
             auto fallen=world_.scene().rig.mesh;
-            objects_.push_back({"corpse/"+id,{point+Vec{0,.26f,0},studio::euler({85,0,0})},
+            objects_.push_back({"corpse/"+id,{point+Vec{0,.16f,0},studio::euler({85,0,0})},
                                 std::move(fallen),{},{}});
         }
     }

@@ -106,7 +106,7 @@ def mission(server_binary, client_binary, mcp, world, script, evidence, backend)
         image = evidence / f"{tag}.bmp"
         reply = agent.call("capture", output=str(image), backend=backend)
         assert image.read_bytes()[:2] == b"BM"
-        return reply["render"].get("visibleNetwork", reply["render"].get("submittedNetwork", []))
+        return reply["render"]
 
     def survivor(agent):
         agent.move(name, config["lootWaypoint"])
@@ -117,7 +117,9 @@ def mission(server_binary, client_binary, mcp, world, script, evidence, backend)
         agent.wait(lambda state: state["players"][name]["health"] == 0)
         denied = agent.call("collect", item=config["playerLoot"], okay=False)
         assert not denied["ok"], denied
-        capture(agent, "02-corpo-e-infectado")
+        frame=capture(agent, "02-corpo-e-infectado")
+        if backend == "gpu":
+            assert "corpse/" + name + ".1" in frame["visibleNetwork"] and not frame["localAvatarDrawn"], frame
         agent.wait(lambda state: state["survival"]["tick"] >= state["players"][name]["respawnAtTick"])
         agent.call("respawn")
         assert agent.state()["players"][name]["life"] == 2

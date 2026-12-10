@@ -378,6 +378,7 @@ DrawList gather(const World& world,const Camera& camera,const std::vector<Replic
     result.add(world.effects().cloth(),{},1.f,.82f,0.f,camera,culling);
     result.add(world.effects().water(),{},1.f,.23f,.12f,camera,culling);
     for(const auto id:ecs.entities()) {
+        if(id==world.player() && !world.actorVisible()) continue;
         const int index=ecs.renderables.at(id).sceneIndex;
         const auto& transform=ecs.transforms.at(id);
         if(index<=-2) continue;
@@ -791,7 +792,7 @@ Json renderGpuFrame(const World& world,const fs::path& output,const std::vector<
     return {{"ok",true},{"backend","gpu"},{"api","OpenGL 3.3"},
             {"device",device?device:"unknown"},{"drawn",batch.drawn},{"culled",batch.culled},
             {"triangles",batch.triangles},{"shadowTriangles",batch.shadowTriangles},
-            {"visibleNetwork",batch.visibleNetwork},{"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
+            {"visibleNetwork",batch.visibleNetwork},{"localAvatarDrawn",world.actorVisible()},{"cascades",3},{"shadowCoverage",renderer.coverage()},{"visibleParticles",batch.particles},
             {"hour",world.atmosphere().hour},{"file",output.string()},
             {"profile",{{"cpuSubmitMs",cpuMs},{"gpuElapsedMs",gpuMs},{"simulation",world.profile().inspect()}}}};
 }

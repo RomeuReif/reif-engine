@@ -84,6 +84,7 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         const auto ground=scene.terrain.height(position.x,position.z);
         if(entity==world.player()) {
             scene.rig.mesh.vertices=world.characterVertices();
+            if(!world.actorVisible()) scene.rig.mesh.faces.clear();
             std::fill(scene.pose.begin(),scene.pose.end(),Vec{});
             scene.entities[scene.actor].position={position.x,position.y-ground,position.z};
             auto& rotation=scene.entities[scene.actor].rotation;
