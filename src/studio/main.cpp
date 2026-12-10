@@ -37,7 +37,7 @@ int main(int argc,char* argv[]) {
             commands.push_back("capture <scene> <bmp> <scene|terrain|rig|weights|sprint|crouch|colliders> [seconds]");
 #endif
             emit({{"ok",true},{"schemaVersion",1},{"commands",commands},
-                {"operations",{"add","transform","duplicate","remove","sculpt","pose","weight","reparent","prefab-save","prefab-instance"}}});
+                {"operations",{"add","transform","duplicate","remove","sculpt","pose","weight","mesh","reparent","prefab-save","prefab-instance"}}});
             return 0;
         }
         if((command=="preview" || command=="apply") && argc==4) {

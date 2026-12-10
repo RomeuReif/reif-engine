@@ -52,7 +52,7 @@ def main(executable, sample, evidence, video):
             "clientInfo": {"name": "reif-acceptance", "version": "1"},
         })["protocolVersion"] == "2025-11-25"
         exchange("notifications/initialized", notification=True)
-        assert len(exchange("tools/list")["tools"]) == 10
+        assert len(exchange("tools/list")["tools"]) >= 10
         tool("read_scene", error="outside workspace", scene="../scene.json")
         baseline = tool("execute_replay", scene="scene.json", replay="replay-base.json")
         assert baseline["replay"]["ok"] and baseline["state"]["extracted"]

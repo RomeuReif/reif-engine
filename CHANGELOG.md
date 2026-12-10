@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.2.0 · MCP no Studio 3D
+
+- Autoria transacional de cenas, malhas, terreno, rig, prefabs e streaming.
+- Replay comprova o colisor da cabana instanciada via MCP.
+
 ## 1.1.0 · Multiplayer 3D
 
 - Dois clientes World exibem a mesma cena, com avatares, loot e base replicados por um servidor dedicado.

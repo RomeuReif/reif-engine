@@ -1,4 +1,10 @@
 #include "survival/survival.hpp"
+#ifdef ENGINE_WITH_STUDIO
+#include "world/world.hpp"
+#ifdef ENGINE_WITH_VIDEO
+#include "world/graphics.hpp"
+#endif
+#endif
 
 #include <chrono>
 #include <fstream>
@@ -34,8 +40,8 @@ void write(const fs::path& path, const std::string& bytes) {
 
 class SceneLock {
 public:
-    explicit SceneLock(const fs::path& scene) : directory_(scene) {
-        directory_ += ".edit-lock";
+    explicit SceneLock(const fs::path& scene,const std::string& suffix=".edit-lock") : directory_(scene) {
+        directory_ += suffix;
         if (!fs::create_directory(directory_)) throw std::runtime_error("scene is locked");
     }
 
@@ -48,7 +54,7 @@ public:
     SceneLock& operator=(const SceneLock&) = delete;
 
     void publish(const fs::path& scene, const std::string& bytes) const {
-        const auto staged = directory_ / "scene.tmp";
+        const auto staged = directory_ / "stage.json";
         write(staged, bytes);
 #ifdef _WIN32
         if (!MoveFileExW(staged.c_str(), scene.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
@@ -75,7 +81,7 @@ Json tools() {
     const Json none = Json::array();
     const Json run = {{"scene", file}, {"replay", file}};
     const Json both = {"scene", "replay"};
-    return Json::array({
+    auto result=Json::array({
         description("read_scene", "Read a survival scene", {{"scene", file}}, {"scene"}),
         description("edit_entity", "Preview an exit cost or entity rectangle edit",
             {{"scene", file}, {"entity", file}, {"field", {{"enum", {"extractionCost", "x", "y", "width", "height"}}}},
@@ -93,6 +99,21 @@ Json tools() {
         description("validate_report", "Validate an applied change and record replay, tests, capture and final state",
             {{"transaction", file}, {"replay", file}}, {"transaction", "replay"})
     });
+#ifdef ENGINE_WITH_STUDIO
+    const Json operations={{"type","array"},{"minItems",1},{"maxItems",128}};
+    const Json coord={{"type","array"},{"items",integer},{"minItems",2},{"maxItems",2}};
+    result.push_back(description("studio_inspect","Inspect a Studio scene, collider count, rig and pose",
+                                 {{"scene",file}},{"scene"}));
+    result.push_back(description("studio_preview","Stage Studio operations: add, mesh, transform, sculpt, pose, weight, prefab-save, prefab-instance, reparent",
+                                 {{"scene",file},{"operations",operations}},{"scene","operations"}));
+    result.push_back(description("streaming_preview","Stage a streaming radius, interior height sample or cell pines",
+        {{"world",file},{"radius",integer},{"cell",coord},{"samples",operations},{"pines",{{"type","array"}}}},{"world"}));
+    result.push_back(description("studio_capture","Capture the Studio scene, colliders, rig, weights or terrain",
+        {{"scene",file},{"mode",{{"enum",{"scene","colliders","rig","weights","terrain"}}}}},{"scene","mode"}));
+    result.push_back(description("studio_validate","Run a 3D world replay, optional capture and transaction verification",
+        {{"world",file},{"replay",file},{"transaction",file},{"backend",{{"enum",{"cpu","gpu","auto","none"}}}}},{"world","replay"}));
+#endif
+    return result;
 }
 
 class Service {
@@ -121,6 +142,26 @@ public:
             return replay(read(path), resolve(args.at("replay").get<std::string>()), name == "capture_screen");
         }
         if (name == "validate_report") return report(args);
+#ifdef ENGINE_WITH_STUDIO
+        if (name == "studio_inspect") {
+            const auto doc=studio::load(scenePath(args));
+            return {{"scene",studio::inspect(doc)},{"pose",studio::inspectPose(doc.scene)}};
+        }
+        if (name == "studio_preview") return studioPreview(args);
+        if (name == "streaming_preview") return streamingPreview(args);
+        if (name == "studio_validate") return studioValidate(args);
+        if (name == "studio_capture") {
+#ifdef ENGINE_WITH_VIDEO
+            const auto doc=studio::load(scenePath(args));
+            const auto output=resolve(fs::path(".reif-mcp/artifacts")/(newId()+".bmp"));
+            fs::create_directories(output.parent_path());
+            studio::capture(doc,output,args.at("mode").get<std::string>());
+            return {{"status","saved"},{"file",output.lexically_relative(root_).generic_string()}};
+#else
+            return {{"status","unavailable"}};
+#endif
+        }
+#endif
         throw std::runtime_error("unknown tool: " + name);
     }
 
@@ -192,14 +233,20 @@ private:
         const auto revised = original.patch(diff);
         scenario(revised);
         if (revised == original) throw std::runtime_error("diff has no effect");
+        return stage(path,before,revised,diff,"survival");
+    }
+
+    Json stage(const fs::path& path,const std::string& before,const Json& revised,
+               const Json& diff,const std::string& kind,Json extra=Json::object()) {
         const auto id = newId();
         const auto directory = transactionDirectory(id);
         fs::create_directories(directory.parent_path());
         if (!fs::create_directory(directory)) throw std::runtime_error("transaction already exists");
         write(directory / "backup.json", before);
         write(directory / "staged.json", revised.dump(2) + "\n");
-        const Json record = {{"transaction", id}, {"scene", path.lexically_relative(root_).generic_string()},
-                             {"diff", diff}};
+        Json record = {{"transaction", id}, {"scene", path.lexically_relative(root_).generic_string()},
+                       {"diff", diff},{"kind",kind}};
+        record.update(extra);
         write(directory / "record.json", record.dump(2) + "\n");
         return record;
     }
@@ -209,17 +256,160 @@ private:
         const auto directory = transactionDirectory(id);
         const auto record = Json::parse(read(directory / "record.json"));
         const auto path = scenePath(record);
-        const SceneLock lock(path);
+        const auto kind=record.value("kind",std::string("survival"));
+        const SceneLock lock(path,kind=="studio"?".studio-lock":kind=="world"?".world-lock":".edit-lock");
         const auto original = read(directory / "backup.json");
         const auto staged = read(directory / "staged.json");
         if (read(path) != (revert ? staged : original))
             throw std::runtime_error("revision conflict: scene changed since preview or apply");
         const auto& next = revert ? original : staged;
-        scenario(Json::parse(next));
+        validateDocument(path,Json::parse(next),record);
         lock.publish(path, next);
         return {{"transaction", id}, {"status", revert ? "reverted" : "applied"}, {"scene", record.at("scene")},
                 {"backup", (directory / "backup.json").lexically_relative(root_).generic_string()}};
     }
+
+    void validateDocument(const fs::path& path,const Json& data,const Json& record) {
+        const auto kind=record.value("kind",std::string("survival"));
+        if(kind=="survival") { scenario(data); return; }
+#ifdef ENGINE_WITH_STUDIO
+        if(kind=="studio") { studio::parse(data,path.parent_path()); return; }
+        if(kind=="world") { checkedWorld(path,data); return; }
+        if(kind=="cell") {
+            const auto manifest=resolve(record.at("world").get<std::string>());
+            const auto bytes=read(manifest);
+            if(Json::parse(bytes).at("streaming")!=record.at("streaming"))
+                throw std::runtime_error("streaming configuration changed");
+            const auto project=checkedWorld(manifest,Json::parse(bytes));
+            const auto coord=cellCoord(record.at("cell"),*project.stream);
+            if(cellPath(*project.stream,coord)!=path) throw std::runtime_error("cell path changed");
+            ri::CellStream(*project.stream).parse(coord,data);
+            return;
+        }
+#endif
+        throw std::runtime_error("unsupported transaction kind");
+    }
+
+#ifdef ENGINE_WITH_STUDIO
+    fs::path scoped(const fs::path& absolute) const {
+        return resolve(absolute.lexically_relative(root_));
+    }
+
+    fs::path cellPath(const ri::StreamConfig& config,ri::CellCoord coord) const {
+        return scoped(config.folder/(std::to_string(coord.x)+"_"+std::to_string(coord.z)+".json"));
+    }
+
+    ri::Project checkedWorld(const fs::path& path,const Json& value) const {
+        scoped(path.parent_path()/value.at("scene").get<std::string>());
+        if(value.contains("animationGraph")) scoped(path.parent_path()/value.at("animationGraph").get<std::string>());
+        auto project=ri::parseWorld(path,value);
+        if(project.stream) {
+            const auto& config=*project.stream;
+            const auto canonical=fs::weakly_canonical(config.folder);
+            if(canonical!=root_) scoped(config.folder);
+            for(int z=config.min.z;z<=config.max.z;++z)
+                for(int x=config.min.x;x<=config.max.x;++x) cellPath(config,{x,z});
+        }
+        return project;
+    }
+
+    static ri::CellCoord cellCoord(const Json& value,const ri::StreamConfig& config) {
+        if(!value.is_array() || value.size()!=2 || !value[0].is_number_integer() || !value[1].is_number_integer() ||
+           value[0]<config.min.x || value[0]>config.max.x || value[1]<config.min.z || value[1]>config.max.z)
+            throw std::runtime_error("invalid streaming cell coordinate");
+        return {value[0].get<int>(),value[1].get<int>()};
+    }
+
+    Json studioPreview(const Json& args) {
+        const auto path=scenePath(args);
+        const auto before=read(path);
+        const auto original=Json::parse(before);
+        auto revised=original;
+        auto scene=studio::parse(original,path.parent_path());
+        const auto& operations=args.at("operations");
+        if(!operations.is_array() || operations.empty() || operations.size()>128)
+            throw std::runtime_error("expected 1 to 128 Studio operations");
+        for(const auto& op:operations) studio::mutate(revised,scene,op);
+        studio::parse(revised,path.parent_path());
+        if(original==revised) throw std::runtime_error("no effective Studio edit");
+        return stage(path,before,revised,Json::diff(original,revised),"studio",{{"operations",operations}});
+    }
+
+    Json streamingPreview(const Json& args) {
+        const auto manifest=resolve(args.at("world").get<std::string>());
+        const auto before=read(manifest);
+        const auto original=Json::parse(before);
+        const auto project=checkedWorld(manifest,original);
+        if(!project.stream) throw std::runtime_error("world has no streaming configuration");
+        if(args.contains("radius") && !args.contains("cell") && !args.contains("samples") && !args.contains("pines")) {
+            if(!args.at("radius").is_number_integer()) throw std::runtime_error("radius must be an integer");
+            auto revised=original;
+            revised.at("streaming").at("radius")=args.at("radius");
+            checkedWorld(manifest,revised);
+            if(revised==original) throw std::runtime_error("no effective streaming edit");
+            return stage(manifest,before,revised,Json::diff(original,revised),"world");
+        }
+        if(args.contains("radius")) throw std::runtime_error("use separate previews for world and cell edits");
+        const auto coord=cellCoord(args.at("cell"),*project.stream);
+        const auto path=cellPath(*project.stream,coord);
+        const auto bytes=read(path);
+        const auto cell=Json::parse(bytes);
+        auto edited=cell;
+        const auto& samples=args.value("samples",Json::array());
+        if(!samples.is_array() || samples.size()>128) throw std::runtime_error("invalid sample edits");
+        const auto n=project.stream->samples;
+        for(const auto& sample:samples) {
+            const auto& x=sample.at("x");
+            const auto& z=sample.at("z");
+            if(!x.is_number_integer() || !z.is_number_integer() || x<=0 || z<=0 || x>=n-1 || z>=n-1)
+                throw std::runtime_error("only interior cell samples may be edited; edges are shared");
+            edited.at("heights").at(z.get<int>()*n+x.get<int>())=sample.at("height");
+        }
+        if(args.contains("pines")) edited.at("pines")=args.at("pines");
+        ri::CellStream(*project.stream).parse(coord,edited);
+        if(edited==cell) throw std::runtime_error("no effective cell edit");
+        return stage(path,bytes,edited,Json::diff(cell,edited),"cell",
+                     {{"world",args.at("world")},{"cell",args.at("cell")},{"streaming",original.at("streaming")}});
+    }
+
+    Json studioValidate(const Json& args) {
+        const auto manifest=resolve(args.at("world").get<std::string>());
+        auto project=checkedWorld(manifest,Json::parse(read(manifest)));
+        Json edit=nullptr;
+        if(args.contains("transaction")) {
+            const auto directory=transactionDirectory(args.at("transaction").get<std::string>());
+            edit=Json::parse(read(directory/"record.json"));
+            const auto target=scenePath(edit);
+            if(read(target)!=read(directory/"staged.json")) throw std::runtime_error("transaction is not applied");
+            const auto kind=edit.at("kind");
+            if((kind=="studio" && target!=fs::weakly_canonical(project.source.path)) ||
+               (kind=="world" && target!=manifest) ||
+               (kind=="cell" && resolve(edit.at("world").get<std::string>())!=manifest) || kind=="survival")
+                throw std::runtime_error("transaction is not part of this world");
+        }
+        ri::World world(std::move(project));
+        auto result=ri::replay(world,Json::parse(read(resolve(args.at("replay").get<std::string>()))));
+        state_=world.snapshot();
+        const auto backend=args.value("backend",std::string("cpu"));
+        Json capture={{"status",backend=="none"?"skipped":"unavailable"}};
+        const auto folder=resolve(".reif-mcp/artifacts");
+        fs::create_directories(folder);
+        const auto id=newId();
+#ifdef ENGINE_WITH_VIDEO
+        if(backend!="none") {
+            const auto image=resolve(fs::path(".reif-mcp/artifacts")/(id+".bmp"));
+            capture=ri::renderFrame(world,image,backend);
+            capture["status"]="saved";
+            capture["file"]=image.lexically_relative(root_).generic_string();
+        }
+#endif
+        const auto output=resolve(fs::path(".reif-mcp/artifacts")/(id+".json"));
+        Json response={{"ok",result.at("ok")},{"edit",edit},{"replay",result},{"state",state_},{"capture",capture},
+                       {"report",output.lexically_relative(root_).generic_string()}};
+        write(output,response.dump(2)+"\n");
+        return response;
+    }
+#endif
 
     Json replay(const std::string& bytes, const fs::path& replayPath, bool capture) {
         const auto data = Json::parse(bytes);

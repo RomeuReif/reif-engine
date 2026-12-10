@@ -217,7 +217,10 @@ Mesh loadObj(const fs::path& path) {
         const fs::path relative(name);
         if(relative.empty() || relative!=relative.filename())
             throw std::runtime_error("MTL needs a filename relative to the OBJ");
-        std::ifstream mtl(path.parent_path()/relative);
+        const auto folder=fs::weakly_canonical(fs::absolute(path).parent_path());
+        const auto material=fs::weakly_canonical(folder/relative);
+        if(material.parent_path()!=folder) throw std::runtime_error("MTL resolves outside mesh directory");
+        std::ifstream mtl(material);
         if(!mtl) throw std::runtime_error("cannot open MTL: "+name);
         std::string row, current;
         while(std::getline(mtl,row)) {

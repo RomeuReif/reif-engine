@@ -61,7 +61,10 @@ fs::path assetPath(const fs::path& base,const Json& j) {
     const fs::path name(s);
     if(name!=name.filename() || name=="." || name=="..")
         throw std::runtime_error("asset needs a filename next to scene: "+s);
-    return base/name;
+    const auto folder=fs::weakly_canonical(base.empty()?fs::current_path():base);
+    const auto path=fs::weakly_canonical(folder/name);
+    if(path.parent_path()!=folder) throw std::runtime_error("asset resolves outside scene directory");
+    return path;
 }
 int boneIndex(const Rig& rig,const std::string& name) {
     const auto it=std::ranges::find(rig.bones,name,&Bone::id);
@@ -351,6 +354,13 @@ void mutate(Json& data,const Scene& before,const Json& op) {
             entity["prefab"]=prefab;
             objects.push_back(std::move(entity));
         }
+    } else if(type=="mesh") {
+        auto& objects=data.at("entities");
+        auto& entity=objects.at(entityIndex(objects,label(op.at("entity"))));
+        const auto asset=label(op.at("asset"));
+        if(entity.at("asset")=="@character" || asset=="@character")
+            throw std::runtime_error("mesh requires a scenery entity and a mesh");
+        entity["asset"]=asset;
     } else if(type=="reparent") {
         auto& objects=data.at("entities");
         auto& entity=objects.at(entityIndex(objects,label(op.at("entity"))));

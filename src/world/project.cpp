@@ -187,7 +187,8 @@ Vec readVec(const Json& data, float limit) {
     return out;
 }
 Json vectorJson(Vec vector) { return Json::array({vector.x,vector.y,vector.z}); }
-Project loadProject(const fs::path& path) { return parseProject(path,readJson(path)); }
+Project parseWorld(const fs::path& path,const Json& data) { return parseProject(path,data); }
+Project loadProject(const fs::path& path) { return parseWorld(path,readJson(path)); }
 
 Json editProject(const fs::path& path, const std::string& operation, const std::string& argument) {
     if (fs::is_symlink(path)) throw std::runtime_error("manifest cannot be a symlink");

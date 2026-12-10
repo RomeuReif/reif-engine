@@ -29,6 +29,7 @@ public:
     explicit CellStream(StreamConfig config): config_(std::move(config)) {}
     std::vector<CellCoord> desired(Vec center) const;
     Cell load(CellCoord id) const;
+    Cell parse(CellCoord id,const Json& data) const;
     std::optional<float> height(float x,float z) const;
     bool contains(float x,float z) const;
     Json inspect() const;

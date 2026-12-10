@@ -43,15 +43,18 @@ bool CellStream::contains(float x,float z) const {
 
 Cell CellStream::load(CellCoord id) const {
     const auto file=config_.folder/(std::to_string(id.x)+"_"+std::to_string(id.z)+".json");
-    const auto data=readJson(file);
+    return parse(id,readJson(file));
+}
+
+Cell CellStream::parse(CellCoord id,const Json& data) const {
     const int n=config_.samples;
     const float spacing=config_.size/(n-1);
     Cell cell;
     const auto& heights=data.at("heights");
-    if(!heights.is_array() || heights.size()!=std::size_t(n*n)) throw std::runtime_error("invalid height count "+file.string());
+    if(!heights.is_array() || heights.size()!=std::size_t(n*n)) throw std::runtime_error("invalid cell height count");
     for(int z=0;z<n;++z) for(int x=0;x<n;++x) {
         const float y=heights[n*z+x].get<float>();
-        if(!std::isfinite(y) || std::abs(y)>100) throw std::runtime_error("invalid height "+file.string());
+        if(!std::isfinite(y) || std::abs(y)>100) throw std::runtime_error("invalid cell height");
         cell.heights.push_back(y);
         cell.ground.vertices.push_back({id.x*config_.size+x*spacing,y,id.z*config_.size+z*spacing});
     }

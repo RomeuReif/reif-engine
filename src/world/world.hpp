@@ -77,6 +77,7 @@ struct Project {
 
 AuthoredBody parseBody(const Json& data);
 Project loadProject(const fs::path& path);
+Project parseWorld(const fs::path& path,const Json& data);
 Json editProject(const fs::path& path, const std::string& operation, const std::string& argument);
 Json readJson(const fs::path& path);
 Vec readVec(const Json& data, float limit);

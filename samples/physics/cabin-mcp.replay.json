@@ -1,0 +1,10 @@
+{
+  "schemaVersion":1,
+  "steps":[
+    {"ticks":30},
+    {"raycast":{"name":"Nova parede participa da física","from":[-4.3,0.9,-0.4],"to":[-4.3,0.9,-3.2],"expect":"cabin.agent"}},
+    {"ticks":58,"velocity":[0,0,-3]},
+    {"contact":"cabin.agent"},
+    {"check":{"name":"A personagem para antes da parede nova","entity":"survivor","axis":2,"min":-2.4,"max":-1.0}}
+  ]
+}

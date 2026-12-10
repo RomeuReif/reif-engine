@@ -5,3 +5,5 @@
 *.world-lock/
 
 .reif-mcp/
+
+__pycache__/
