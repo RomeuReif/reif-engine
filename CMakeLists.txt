@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.5.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.8.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -147,7 +147,7 @@ if(ENGINE_PHYSICS)
 endif()
 if(ENGINE_PHYSICS)
     add_library(reif_world STATIC src/world/project.cpp src/world/physics.cpp src/world/features.cpp
-        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/world/multiplayer.cpp)
+        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/world/multiplayer.cpp src/studio/playtest.cpp)
     target_compile_features(reif_world PUBLIC cxx_std_20)
     target_link_libraries(reif_world PUBLIC Jolt nlohmann_json::nlohmann_json)
     add_executable(world src/world/main.cpp)
@@ -158,7 +158,7 @@ endif()
 option(ENGINE_GPU "Build the OpenGL renderer for the ECS world" ON)
 if(ENGINE_PHYSICS AND ENGINE_VIDEO)
     target_sources(reif_world PRIVATE src/world/graphics.cpp src/studio/render.cpp
-        src/studio/editor.cpp src/studio/playtest.cpp)
+        src/studio/editor.cpp)
     target_compile_definitions(reif_world PUBLIC ENGINE_WITH_VIDEO)
     target_link_libraries(reif_world PUBLIC SDL3::SDL3-static)
     if(ENGINE_GPU)
@@ -305,4 +305,12 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival.mission.json"
             "${CMAKE_CURRENT_BINARY_DIR}/survival-mission-evidence" "${multiplayer_backend}")
     set_tests_properties(world_survival_two_agents_and_mcp_restart PROPERTIES TIMEOUT 55)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME mcp_studio_inventory_conditions_and_collision
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/studio_rules.py"
+            "$<TARGET_FILE:reifmcp>" "$<TARGET_FILE:studio>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
+            "${CMAKE_CURRENT_BINARY_DIR}/studio-rules-evidence" "${ENGINE_VIDEO}")
+    set_tests_properties(mcp_studio_inventory_conditions_and_collision PROPERTIES TIMEOUT 40)
 endif()

@@ -252,10 +252,35 @@ Scene parse(const Json& j,const fs::path& base) {
                 throw std::runtime_error("door needs solid boxes and a hinge angle");
         } else if(use=="supply") e.interaction=Interaction::supply;
         else if(use=="radio") e.interaction=Interaction::radio;
+        else if(use=="item") e.interaction=Interaction::item;
+        else if(use=="container") e.interaction=Interaction::container;
+        else if(use=="hazard") e.interaction=Interaction::hazard;
         else if(!use.empty()) throw std::runtime_error("invalid interaction: "+use);
+        if(row.contains("rules")) {
+            const auto& rules=row.at("rules");
+            if(!rules.is_object()) throw std::runtime_error("rules must be an object");
+            for(const auto& [key,value]:rules.items()) {
+                if(key=="requiresItem") e.rules.requiresItem=label(value);
+                else if(key=="grantsItem") e.rules.grantsItem=label(value);
+                else if(key=="requiresEntity") e.rules.requiresEntity=label(value);
+                else if(key=="consumeRequiredItem") e.rules.consumeRequiredItem=value.get<bool>();
+                else throw std::runtime_error("unknown interaction rule: "+key);
+            }
+        }
+        const auto kind=e.interaction;
+        if((kind==Interaction::item || kind==Interaction::container) && e.rules.grantsItem.empty())
+            throw std::runtime_error("item or container requires grantsItem: "+e.id);
+        if(kind!=Interaction::item && kind!=Interaction::container && !e.rules.grantsItem.empty())
+            throw std::runtime_error("grantsItem requires an item or container: "+e.id);
+        if(kind==Interaction::hazard && (!e.solid || e.rules.requiresItem.empty() || !e.rules.consumeRequiredItem))
+            throw std::runtime_error("hazard requires collision and a consumable: "+e.id);
+        if(e.rules.consumeRequiredItem && (e.rules.requiresItem.empty() || kind==Interaction::door))
+            throw std::runtime_error("consumption requires a required item and a single-use interaction: "+e.id);
+        if((kind==Interaction::none || kind==Interaction::supply) && row.contains("rules"))
+            throw std::runtime_error("rules require a supported gameplay interaction: "+e.id);
         if(e.interaction!=Interaction::none && e.asset=="@character")
             throw std::runtime_error("character cannot have an object interaction");
-        if(e.interaction==Interaction::supply && e.solid)
+        if((e.interaction==Interaction::supply || e.interaction==Interaction::item) && e.solid)
             throw std::runtime_error("supplies must be non-solid");
         if(!ids.insert(e.id).second) throw std::runtime_error("duplicate entity "+e.id);
         const auto upper=terrain.origin+(terrain.n-1)*terrain.step;
@@ -290,6 +315,36 @@ Scene parse(const Json& j,const fs::path& base) {
             throw std::runtime_error("character cannot participate in the object hierarchy");
         scene.entities[i].parent=parent;
     }
+    std::unordered_set<std::string> itemSources;
+    for(const auto& e:scene.entities)
+        if(!e.rules.grantsItem.empty()) itemSources.insert(e.rules.grantsItem);
+    for(const auto& e:scene.entities) {
+        if(!e.rules.requiresItem.empty() && !itemSources.contains(e.rules.requiresItem))
+            throw std::runtime_error("required item has no source: "+e.rules.requiresItem);
+        if(e.rules.requiresEntity.empty()) continue;
+        const auto& target=scene.entities[entityIndex(objects,e.rules.requiresEntity)];
+        if(target.id==e.id || (target.interaction!=Interaction::door && target.interaction!=Interaction::container &&
+           target.interaction!=Interaction::hazard && target.interaction!=Interaction::radio))
+            throw std::runtime_error("invalid required entity: "+e.rules.requiresEntity);
+    }
+    // Check reachability of the authored rule graph independently of level geometry.
+    std::unordered_set<std::string> unlocked, granted;
+    bool progress;
+    do {
+        progress=false;
+        for(const auto& e:scene.entities) {
+            if(e.interaction==Interaction::none || unlocked.contains(e.id)) continue;
+            const auto& rule=e.rules;
+            if((!rule.requiresItem.empty() && !granted.contains(rule.requiresItem)) ||
+               (!rule.requiresEntity.empty() && !unlocked.contains(rule.requiresEntity))) continue;
+            unlocked.insert(e.id);
+            if(!rule.grantsItem.empty()) granted.insert(rule.grantsItem);
+            progress=true;
+        }
+    } while(progress);
+    for(const auto& e:scene.entities)
+        if(e.interaction!=Interaction::none && !unlocked.contains(e.id))
+            throw std::runtime_error("interaction dependency has no reachable source: "+e.id);
     if(scene.hierarchy().size()!=scene.entities.size()) throw std::runtime_error("hierarchy cycle");
     return scene;
 }
@@ -389,7 +444,7 @@ void mutate(Json& data,const Scene& before,const Json& op) {
         }
         const auto original=entity;
         bool changed=false;
-        for(const char* key:{"position","rotation","scale","solid","collisionBoxes","interaction","swing","light"}) {
+        for(const char* key:{"position","rotation","scale","solid","collisionBoxes","interaction","swing","light","rules"}) {
             if(op.contains(key)) { entity[key]=op.at(key); changed=true; }
         }
         if(!changed) throw std::runtime_error("transform needs at least one supported property");

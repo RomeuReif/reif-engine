@@ -1,0 +1,6 @@
+[
+  {"op":"move","dx":0,"dz":-2.4,"expectBlocked":true},
+  {"op":"use","target":"fire","expectEvent":"requires_item"},
+  {"op":"assert","path":"/objects/fire/state","equals":"active"},
+  {"op":"assert","path":"/objects/fire/solid","equals":true}
+]

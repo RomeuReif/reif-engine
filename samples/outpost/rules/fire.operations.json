@@ -1,0 +1,7 @@
+[
+  {"op":"add","id":"extinguisher","label":"Extintor","asset":"luz.obj","position":[-3.85,0,-0.8],"scale":0.75},
+  {"op":"transform","entity":"extinguisher","interaction":"item","rules":{"grantsItem":"extinguisher"}},
+  {"op":"add","id":"fire","label":"Passagem em chamas","asset":"suprimentos.obj","position":[-4.3,0,-2.5],"solid":true},
+  {"op":"transform","entity":"fire","interaction":"hazard","collisionBoxes":[{"min":[-0.92,0,-0.33],"max":[0.92,1.1,0.46]}],"light":{"radius":4,"power":1,"color":[255,110,30]},"rules":{"requiresItem":"extinguisher","consumeRequiredItem":true}},
+  {"op":"transform","entity":"radio","position":[-4.3,0,-3.2],"rules":{"requiresEntity":"fire"}}
+]

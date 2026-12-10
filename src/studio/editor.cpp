@@ -285,6 +285,12 @@ public:
                 else if(event=="supply_collected") view.status="SUPRIMENTO COLETADO";
                 else if(event=="radio_needs_supply") view.status="RECUPERE A CAIXA DO POSTO";
                 else if(event=="mission_completed") view.status="RESGATE CONFIRMADO";
+                else if(event=="requires_item") view.status="ITEM NECESSARIO NO INVENTARIO";
+                else if(event=="requires_entity") view.status="OBJETIVO ANTERIOR PENDENTE";
+                else if(event=="item_collected") view.status="ITEM COLETADO";
+                else if(event=="container_opened") view.status="CONTEUDO COLETADO";
+                else if(event=="container_already_open") view.status="RECIPIENTE JA ABERTO";
+                else if(event=="hazard_extinguished") view.status="FOGO APAGADO";
                 else if(event=="mission_already_completed") view.status="RESGATE JA CONFIRMADO";
                 else view.status="SEM INTERACAO PROXIMA";
             }
@@ -488,9 +494,7 @@ void capture(const Document& doc,const fs::path& image,const std::string& mode,f
     saveFrame(doc,view,image);
 }
 
-void capturePlay(Document doc,const fs::path& script,const fs::path& image,bool firstPerson) {
-    PlaySession session(doc.scene);
-    playMoves(doc.scene,session,script);
+void captureSession(const Document& doc,const PlaySession& session,const fs::path& image,bool firstPerson) {
     const auto& actor=doc.scene.entities[doc.scene.actor];
     ViewState view;
     view.entity=doc.scene.actor;
@@ -503,6 +507,12 @@ void capturePlay(Document doc,const fs::path& script,const fs::path& image,bool 
     view.orbit=(actor.rotation.y-180.f)*(std::numbers::pi_v<float>/180.f);
     view.lift=firstPerson?.11f:.28f;
     saveFrame(doc,view,image);
+}
+
+void capturePlay(Document doc,const fs::path& script,const fs::path& image,bool firstPerson) {
+    PlaySession session(doc.scene);
+    playMoves(doc.scene,session,script);
+    captureSession(doc,session,image,firstPerson);
 }
 
 void editor(Document doc) {

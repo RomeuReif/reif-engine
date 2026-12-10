@@ -1,0 +1,9 @@
+[
+  {"op":"use","target":"safe","expectEvent":"target_unavailable"},
+  {"op":"move","dx":0,"dz":-5},
+  {"op":"use","target":"door","expectEvent":"door_opened"},
+  {"op":"move","dx":0,"dz":-2.55},
+  {"op":"use","target":"safe","expectEvent":"requires_item"},
+  {"op":"assert","path":"/objects/safe/state","equals":"closed"},
+  {"op":"assert","path":"/player/inventory","equals":{}}
+]

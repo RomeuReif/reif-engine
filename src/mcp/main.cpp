@@ -110,6 +110,8 @@ Json tools() {
         {{"world",file},{"radius",integer},{"cell",coord},{"samples",operations},{"pines",{{"type","array"}}}},{"world"}));
     result.push_back(description("studio_capture","Capture the Studio scene, colliders, rig, weights or terrain",
         {{"scene",file},{"mode",{{"enum",{"scene","colliders","rig","weights","terrain"}}}}},{"scene","mode"}));
+    result.push_back(description("studio_play","Replay Studio gameplay and return assertion results, inventory and entity states",
+        {{"scene",file},{"replay",file},{"capture",{{"enum",{"first","third","none"}}}}},{"scene","replay"}));
     result.push_back(description("studio_validate","Run a 3D world replay, optional capture and transaction verification",
         {{"world",file},{"replay",file},{"transaction",file},{"backend",{{"enum",{"cpu","gpu","auto","none"}}}}},{"world","replay"}));
 #endif
@@ -153,6 +155,26 @@ public:
         if (name == "studio_preview") return studioPreview(args);
         if (name == "streaming_preview") return streamingPreview(args);
         if (name == "studio_validate") return studioValidate(args);
+        if (name == "studio_play") {
+            auto doc=studio::load(scenePath(args));
+            studio::PlaySession session(doc.scene);
+            const auto replayPath=resolve(args.at("replay").get<std::string>());
+            auto result=studio::playMoves(doc.scene,session,replayPath);
+            state_=result.at("state");
+            const auto camera=args.value("capture",std::string("none"));
+            if(camera!="none" && camera!="first" && camera!="third")
+                throw std::runtime_error("capture must be first, third or none");
+            result["capture"]={{"status",camera=="none"?"skipped":"unavailable"}};
+#ifdef ENGINE_WITH_VIDEO
+            if(camera!="none") {
+                const auto output=resolve(fs::path(".reif-mcp/artifacts")/(newId()+".bmp"));
+                fs::create_directories(output.parent_path());
+                studio::captureSession(doc,session,output,camera=="first");
+                result["capture"]={{"status","saved"},{"file",output.lexically_relative(root_).generic_string()}};
+            }
+#endif
+            return result;
+        }
         if (name == "studio_capture") {
 #ifdef ENGINE_WITH_VIDEO
             const auto doc=studio::load(scenePath(args));

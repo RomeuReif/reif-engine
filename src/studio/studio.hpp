@@ -45,7 +45,11 @@ struct Rig { Mesh mesh; std::vector<Bone> bones; std::vector<Weights> weights; }
 struct Skinned { std::vector<Vec> vertices, joints; };
 Skinned skin(const Rig& rig, const std::vector<Vec>& pose);
 struct CollisionBox { Vec lo, hi; };
-enum class Interaction { none, door, supply, radio };
+enum class Interaction { none, door, supply, radio, item, container, hazard };
+struct InteractionRules {
+    std::string requiresItem, grantsItem, requiresEntity;
+    bool consumeRequiredItem=false;
+};
 struct Entity {
     std::string id, label, asset;
     Vec position, rotation;
@@ -57,6 +61,7 @@ struct Entity {
     float lightRadius{},lightPower{};
     Color lightColor{};
     int parent=-1;
+    InteractionRules rules;
 };
 struct Scene {
     std::string id;
@@ -80,7 +85,8 @@ public:
     explicit PlaySession(Scene& scene);
     void restore(Scene& scene) const;
     int nearby(const Scene& scene) const;
-    std::string interact(Scene& scene);
+    std::string interact(Scene& scene,const std::string& target={});
+    Json state(const Scene& scene) const;
     bool motion(Scene& scene,Vec displacement,bool crouching=false) const;
     const std::vector<Collider>& colliders() const { return colliders_; }
     const std::vector<bool>& collected() const { return collected_; }
@@ -88,9 +94,11 @@ public:
     bool finished() const { return complete_; }
     bool doorOpen(int value) const { return opened_[value]; }
 private:
+    bool inReach(const Scene& scene,int index) const;
     std::vector<Entity> authored_;
     std::vector<Collider> colliders_;
     std::vector<bool> opened_,collected_;
+    Json inventory_=Json::object();
     int supplies_=0;
     bool complete_=false;
 };
@@ -125,6 +133,7 @@ struct ViewState {
 };
 void capture(const Document& doc, const fs::path& image, const std::string& mode,
              float seconds = 0);
+void captureSession(const Document& doc,const PlaySession& session,const fs::path& image,bool firstPerson);
 void capturePlay(Document doc,const fs::path& script,const fs::path& image,bool firstPerson);
 void editor(Document doc);
 #endif

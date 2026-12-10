@@ -1,0 +1,7 @@
+[
+  {"op":"move","dx":1.75,"dz":-0.2},
+  {"op":"use","target":"gate","expectEvent":"requires_item"},
+  {"op":"use","target":"radio","expectEvent":"requires_entity"},
+  {"op":"assert","path":"/objects/gate/state","equals":"closed"},
+  {"op":"assert","path":"/objects/radio/state","equals":"waiting"}
+]

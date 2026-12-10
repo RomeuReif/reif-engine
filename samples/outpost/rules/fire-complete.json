@@ -1,0 +1,10 @@
+[
+  {"op":"use","target":"extinguisher","expectEvent":"item_collected"},
+  {"op":"move","dx":0,"dz":-0.98,"expectBlocked":false},
+  {"op":"use","target":"fire","expectEvent":"hazard_extinguished"},
+  {"op":"move","dx":0,"dz":-1.25,"expectBlocked":false},
+  {"op":"use","target":"radio","expectEvent":"mission_completed"},
+  {"op":"assert","path":"/player/inventory/extinguisher","equals":0},
+  {"op":"assert","path":"/objects/fire/state","equals":"extinguished"},
+  {"op":"assert","path":"/objects/fire/solid","equals":false}
+]

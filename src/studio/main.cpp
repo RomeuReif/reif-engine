@@ -59,8 +59,9 @@ int main(int argc,char* argv[]) {
             if(command=="simulate" && argc==4) {
                 auto doc=load(argv[2]);
                 PlaySession session(doc.scene);
-                emit(playMoves(doc.scene,session,argv[3]));
-                return 0;
+                const auto result=playMoves(doc.scene,session,argv[3]);
+                emit(result);
+                return result.at("ok")==true?0:1;
             }
             if(command=="probe" && argc==7) {
                 const auto doc=load(argv[2]);

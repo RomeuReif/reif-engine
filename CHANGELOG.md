@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.8.0 · Regras de interação no Studio
+
+- Inventário tipado, dependências entre objetos e bloqueios desativados por itens consumíveis.
+- Replay com asserções e captura da sessão por MCP.
+
 ## 1.5.0 · Métricas de autonomia
 
 - Runner repetível mede intervenções, tempo até a regressão passar e reversões em duas missões.

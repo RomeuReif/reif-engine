@@ -1,0 +1,9 @@
+[
+  {"op":"add","id":"crowbar","label":"Pe de cabra","asset":"luz.obj","position":[-4.15,0,-1.4],"scale":0.55},
+  {"op":"transform","entity":"crowbar","interaction":"item","rules":{"grantsItem":"crowbar"}},
+  {"op":"add","id":"safe","label":"Caixa-forte","asset":"suprimentos.obj","position":[-4.32,0,-6.5]},
+  {"op":"transform","entity":"safe","interaction":"container","rules":{"requiresItem":"crowbar","grantsItem":"key"}},
+  {"op":"duplicate","entity":"door","id":"gate","label":"Portao do radio","position":[-2.5,0,-2.2]},
+  {"op":"transform","entity":"gate","rules":{"requiresItem":"key"}},
+  {"op":"transform","entity":"radio","rules":{"requiresEntity":"gate"}}
+]

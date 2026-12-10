@@ -1,0 +1,15 @@
+[
+  {"op":"use","target":"crowbar","expectEvent":"item_collected"},
+  {"op":"move","dx":0,"dz":-5},
+  {"op":"use","target":"door","expectEvent":"door_opened"},
+  {"op":"move","dx":0,"dz":-2.55},
+  {"op":"use","target":"safe","expectEvent":"container_opened"},
+  {"op":"use","target":"safe","expectEvent":"container_already_open"},
+  {"op":"move","dx":0,"dz":4.4},
+  {"op":"move","dx":2.7,"dz":0},
+  {"op":"use","target":"gate","expectEvent":"door_opened"},
+  {"op":"use","target":"radio","expectEvent":"mission_completed"},
+  {"op":"assert","path":"/player/inventory/key","equals":1},
+  {"op":"assert","path":"/objects/gate/state","equals":"open"},
+  {"op":"assert","path":"/objects/radio/state","equals":"complete"}
+]
