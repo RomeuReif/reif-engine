@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cctype>
+#include <numeric>
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -645,6 +647,96 @@ void playGpu(World& world,MultiplayerClient* client) {
         if(!SDL_GL_SwapWindow(video.window)) throw std::runtime_error(SDL_GetError());
         SDL_Delay(1);
     }
+}
+
+Json benchmarkGpu(World& world,int frames,int warmup) {
+    if(frames<8 || frames>1800 || warmup<2 || warmup>600)
+        throw std::runtime_error("benchmark requires 8..1800 measured frames and 2..600 warm-up frames");
+    Video video;
+    GL gl;
+    FrameRenderer renderer(gl);
+    const bool uncapped=SDL_GL_SetSwapInterval(0);
+    // SDL returns the actual interval through an output parameter.
+    int interval=-1;
+    const bool vsyncOff=uncapped && SDL_GL_GetSwapInterval(&interval) && interval==0;
+    auto deviceString=[&](GLenum key) {
+        const auto* value=reinterpret_cast<const char*>(gl.getString(key));
+        return std::string(value?value:"unknown");
+    };
+    const auto vendor=deviceString(GL_VENDOR), device=deviceString(GL_RENDERER), version=deviceString(GL_VERSION);
+    auto identity=vendor+" "+device;
+    std::ranges::transform(identity,identity.begin(),[](unsigned char c){return static_cast<char>(std::tolower(c));});
+    auto includes=[&](std::string_view term){return identity.find(term)!=std::string::npos;};
+    const bool software=includes("llvmpipe") || includes("softpipe") || includes("swiftshader") ||
+        includes("software") || includes("lavapipe") || includes("warp") || includes("gdi generic") ||
+        includes("swrast") || includes("basic render") || includes("virgl") || includes("virtual") ||
+        includes("vmware") || includes("parallels") || includes("angle");
+    const bool recognized=!software && (includes("nvidia") || includes("geforce") || includes("radeon") ||
+        includes("amd") || includes("intel"));
+    GLint bits=0;
+    gl.queryInfo(GL_TIMESTAMP,GL_QUERY_COUNTER_BITS,&bits);
+    std::vector<GLuint> queries(bits>0?2*frames:0);
+    if(!queries.empty()) gl.genQueries(GLsizei(queries.size()),queries.data());
+
+    using Clock=std::chrono::steady_clock;
+    auto ms=[](auto duration){return std::chrono::duration<double,std::milli>(duration).count();};
+    std::vector<double> simulation,submit,frameTime,gpu;
+    std::size_t totalTriangles=0;
+    auto frame=[&](int counter,bool measure) {
+        const auto start=Clock::now();
+        const float angle=counter*.0104719755f;
+        world.step({0,0,3.0f});
+        const auto afterSimulation=Clock::now();
+        const auto focus=world.registry().transforms.at(world.player()).position+Vec{0,1,0};
+        const Camera camera{focus+Vec{6*std::sin(angle),2.5f,6*std::cos(angle)},focus};
+        if(measure && !queries.empty()) gl.queryTimestamp(queries[2*counter],GL_TIMESTAMP);
+        const auto stats=renderer.draw(world,camera);
+        if(measure && !queries.empty()) gl.queryTimestamp(queries[2*counter+1],GL_TIMESTAMP);
+        const auto afterSubmit=Clock::now();
+        if(!SDL_GL_SwapWindow(video.window)) throw std::runtime_error(SDL_GetError());
+        if(measure) {
+            simulation.push_back(ms(afterSimulation-start));
+            submit.push_back(ms(afterSubmit-afterSimulation));
+            frameTime.push_back(ms(Clock::now()-start));
+            totalTriangles+=stats.triangles;
+        }
+    };
+    for(int i=0;i<warmup;++i) frame(i,false);
+    auto finish=bind<decltype(&glFinish)>("glFinish");
+    finish();
+    const auto start=Clock::now();
+    for(int i=0;i<frames;++i) frame(i,true);
+    finish();
+    const auto elapsed=ms(Clock::now()-start);
+    if(!queries.empty()) {
+        for(int i=0;i<frames;++i) {
+            GLuint64 begin=0,end=0;
+            gl.queryResult(queries[2*i],GL_QUERY_RESULT,&begin);
+            gl.queryResult(queries[2*i+1],GL_QUERY_RESULT,&end);
+            if(begin && end>begin) gpu.push_back((end-begin)/1.0e6);
+        }
+        gl.dropQueries(GLsizei(queries.size()),queries.data());
+    }
+    if(gl.getError()!=GL_NO_ERROR) throw std::runtime_error("OpenGL benchmark failed");
+    auto profile=[](std::vector<double>& samples)->Json {
+        if(samples.empty()) return nullptr;
+        std::ranges::sort(samples);
+        const auto p95=samples[std::size_t(std::ceil(samples.size()*.95))-1];
+        return {{"samples",samples.size()},{"meanMs",std::accumulate(samples.begin(),samples.end(),0.0)/samples.size()},
+                {"p95Ms",p95},{"maxMs",samples.back()}};
+    };
+    const auto fps=1000*frames/elapsed;
+    const auto gpuProfile=profile(gpu), frameProfile=profile(frameTime);
+    const bool accepted=recognized && vsyncOff && gpu.size()==std::size_t(frames) &&
+        frames>=600 && warmup>=60 && fps>=60 && frameProfile.at("p95Ms")<=1000.0/60.0 &&
+        gpuProfile.at("p95Ms")<=1000.0/60.0;
+    return {{"ok",true},{"schemaVersion",1},{"engineVersion",REIF_WORLD_VERSION},
+            {"api","OpenGL"},{"resolution",{width,height}},{"vendor",vendor},{"renderer",device},{"driver",version},
+            {"softwareRenderer",software},{"recognizedHardwareRenderer",recognized},{"vsyncDisabled",vsyncOff},
+            {"frames",frames},{"warmupFrames",warmup},{"elapsedMs",elapsed},{"averageFps",fps},
+            {"averageTriangles",totalTriangles/double(frames)},{"cpuSimulation",profile(simulation)},
+            {"cpuSubmit",profile(submit)},{"frameWall",frameProfile},{"gpuTimestamps",gpuProfile},
+            {"acceptance60Fps",accepted}};
 }
 
 Json renderGpuFrame(const World& world,const fs::path& output,const std::vector<ReplicaObject>* replicas) {

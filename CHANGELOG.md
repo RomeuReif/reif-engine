@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.3.0 · Infraestrutura de benchmark OpenGL
+
+- Benchmark da Expedição separa CPU, GPU e FPS e rejeita renderizadores por software para o aceite de 60 FPS.
+- Medição em GPU física pendente.
+
 ## 1.2.0 · MCP no Studio 3D
 
 - Autoria transacional de cenas, malhas, terreno, rig, prefabs e streaming.

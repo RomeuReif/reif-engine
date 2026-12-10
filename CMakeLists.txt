@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.2.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.3.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -163,7 +163,7 @@ if(ENGINE_PHYSICS AND ENGINE_VIDEO)
     target_link_libraries(reif_world PUBLIC SDL3::SDL3-static)
     if(ENGINE_GPU)
         target_sources(reif_world PRIVATE src/world/gpu.cpp)
-        target_compile_definitions(reif_world PUBLIC ENGINE_GPU)
+        target_compile_definitions(reif_world PUBLIC ENGINE_GPU PRIVATE REIF_WORLD_VERSION="${PROJECT_VERSION}")
     endif()
 endif()
 if(ENGINE_PHYSICS AND BUILD_TESTING)
@@ -286,4 +286,13 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "$<TARGET_FILE:reifmcp>" "${CMAKE_CURRENT_SOURCE_DIR}/samples"
             "${CMAKE_CURRENT_BINARY_DIR}/mcp-studio-evidence" "${ENGINE_VIDEO}")
     set_tests_properties(mcp_studio_cabin_collision_and_streaming PROPERTIES TIMEOUT 45)
+endif()
+
+
+if(ENGINE_GPU_SMOKE_TEST AND ENGINE_GPU AND ENGINE_VIDEO AND ENGINE_PHYSICS AND BUILD_TESTING)
+    add_test(NAME world_opengl_benchmark_smoke
+        COMMAND world benchmark "${CMAKE_CURRENT_SOURCE_DIR}/samples/expedition/expedition.world.json" 12 3)
+    set_tests_properties(world_opengl_benchmark_smoke PROPERTIES
+        ENVIRONMENT "SDL_VIDEODRIVER=offscreen"
+        PASS_REGULAR_EXPRESSION "acceptance60Fps.*false")
 endif()

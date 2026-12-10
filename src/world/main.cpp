@@ -39,6 +39,7 @@ int main(int argc,char** argv) {
 #endif
 #ifdef ENGINE_GPU
             commands.push_back("play <world>");
+            commands.push_back("benchmark <world> [frames warmup [--require-60]]");
             commands.push_back("net-play <world> <ipv4> <port> <player>");
 #endif
             emit({{"ok",true},{"physics","Jolt"},{"hertz",60},{"commands",commands}});
@@ -70,6 +71,15 @@ int main(int argc,char** argv) {
             }
 #endif
 #ifdef ENGINE_GPU
+            if(command=="benchmark" && (argc==3 || argc==5 || (argc==6 && std::string_view(argv[5])=="--require-60"))) {
+                const auto frames=argc>=5?number(argv[3]):600, warmup=argc>=5?number(argv[4]):120;
+                if(std::trunc(frames)!=frames || std::trunc(warmup)!=warmup)
+                    throw std::runtime_error("benchmark sample counts must be integers");
+                auto result=benchmarkGpu(world,int(frames),int(warmup));
+                result["world"]=argv[2];
+                emit(result);
+                return argc==6 && result.at("acceptance60Fps")!=true?3:0;
+            }
             if(command=="play" && argc==3) {
                 playGpu(world);
                 emit({{"ok",true},{"final",world.snapshot()}});
