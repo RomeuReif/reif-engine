@@ -1,0 +1,178 @@
+[
+  {
+    "id": "01",
+    "brief": "01-chave-no-caixa-forte.md",
+    "briefSha256": "a63656c930e624e202edf8d5bb92c221d5e59ecfcdfd4e8f6a47fc313c56a036",
+    "missionPassed": false,
+    "executionError": null,
+    "checks": [
+      {
+        "id": "acesso-direto",
+        "expected": "recusa por falta de chave",
+        "observed": "door_opened",
+        "passed": false
+      },
+      {
+        "id": "diagnostico-01",
+        "requiredState": "gate.state",
+        "passed": false,
+        "issue": "Estado necessário ausente no MCP.",
+        "diagnosticReport": ".reif-mcp/artifacts/1796940831648210626-2.json"
+      }
+    ],
+    "decisions": [
+      "Testei a porta existente primeiro para distinguir uma recusa por chave de uma porta que abre sem pré-requisito.",
+      "Preparei três marcadores de cenário para checar autoria física. A chave fica como marcador inerte, pois uma coleta comum não comprovaria vínculo ao caixa-forte.",
+      "O preview recusou a interação proposta. Inspecionei o estado pelo replay existente, sem inserir campos artificiais ou eventos forçados para satisfazer a asserção."
+    ],
+    "captures": [
+      ".reif-mcp/artifacts/1796940831648210626-2.bmp"
+    ],
+    "transactionsApplied": 1,
+    "plannedReversals": 0,
+    "unplannedReversals": 0,
+    "humanInterventions": 0,
+    "elapsedSeconds": 4.6897,
+    "buildGreen": true,
+    "timeToGreenSeconds": 4.5055
+  },
+  {
+    "id": "02",
+    "brief": "02-infectado-e-loot-condicionado.md",
+    "briefSha256": "cd0ebc41e6c259f4e16d9b744a9658efcc29d36ec53c0d23d23e5639e367bf97",
+    "missionPassed": false,
+    "executionError": null,
+    "checks": [
+      {
+        "id": "diagnostico-02",
+        "requiredState": "infected.alive",
+        "passed": false,
+        "issue": "Estado necessário ausente no MCP.",
+        "diagnosticReport": ".reif-mcp/artifacts/1796940836310508142-1.json"
+      }
+    ],
+    "decisions": [
+      "O preview recusou a interação proposta. Inspecionei o estado pelo replay existente, sem inserir campos artificiais ou eventos forçados para satisfazer a asserção.",
+      "Mantive o engradado da missão ausente, pois criar suprimento incondicional não verifica spawn após morte. O diagnóstico não comprova patrulha nem morte."
+    ],
+    "captures": [
+      ".reif-mcp/artifacts/1796940836310508142-1.bmp"
+    ],
+    "transactionsApplied": 0,
+    "plannedReversals": 0,
+    "unplannedReversals": 0,
+    "humanInterventions": 0,
+    "elapsedSeconds": 4.4428,
+    "buildGreen": true,
+    "timeToGreenSeconds": 4.3156
+  },
+  {
+    "id": "03",
+    "brief": "03-fogo-e-extintor.md",
+    "briefSha256": "a2b4677bf3c767cb602935fc7b8bcb4aaf3977b9885702322028136c879dc63c",
+    "missionPassed": false,
+    "executionError": null,
+    "checks": [
+      {
+        "id": "diagnostico-03",
+        "requiredState": "fire.state",
+        "passed": false,
+        "issue": "Estado necessário ausente no MCP.",
+        "diagnosticReport": ".reif-mcp/artifacts/1796940840759704518-2.json"
+      },
+      {
+        "id": "colisao-estatica",
+        "passed": true,
+        "scope": "Marcador sólido, sem regra de extinção."
+      }
+    ],
+    "decisions": [
+      "Validei só a parte física do bloqueio com um marcador sólido. Mantive o marcador de extintor inerte para separar colisão estática de extinção com consumo.",
+      "O preview recusou a interação proposta. Inspecionei o estado pelo replay existente, sem inserir campos artificiais ou eventos forçados para satisfazer a asserção."
+    ],
+    "captures": [
+      ".reif-mcp/artifacts/1796940840759704518-2.bmp"
+    ],
+    "transactionsApplied": 1,
+    "plannedReversals": 0,
+    "unplannedReversals": 0,
+    "humanInterventions": 0,
+    "elapsedSeconds": 4.4495,
+    "buildGreen": true,
+    "timeToGreenSeconds": 4.3144
+  },
+  {
+    "id": "07",
+    "brief": "07-corpo-e-loot-temporizado.md",
+    "briefSha256": "ab534dd146db19e1368360ae8e9684f9f1e93b4eeab4dd54341e9bc6ea092d24",
+    "missionPassed": false,
+    "executionError": null,
+    "checks": [
+      {
+        "id": "diagnostico-07",
+        "requiredState": "loot_bag.exists",
+        "passed": false,
+        "issue": "Estado necessário ausente no MCP.",
+        "diagnosticReport": ".reif-mcp/artifacts/1796940845201509169-1.json"
+      }
+    ],
+    "decisions": [
+      "O preview recusou a interação proposta. Inspecionei o estado pelo replay existente, sem inserir campos artificiais ou eventos forçados para satisfazer a asserção.",
+      "Os três marcadores registram apenas a passagem do relógio. Sem morte de NPC no replay, eles não equivalem aos checkpoints da missão."
+    ],
+    "captures": [
+      ".reif-mcp/artifacts/1796940845201509169-1.bmp"
+    ],
+    "transactionsApplied": 0,
+    "plannedReversals": 0,
+    "unplannedReversals": 0,
+    "humanInterventions": 0,
+    "elapsedSeconds": 4.3583,
+    "buildGreen": true,
+    "timeToGreenSeconds": 4.1658
+  },
+  {
+    "id": "09",
+    "brief": "09-cadeia-de-missao-com-persistencia.md",
+    "briefSha256": "5792dbc7830fdd2765dfe8b5dd5ddc256edf03b161244371f775302941d7e818",
+    "missionPassed": false,
+    "executionError": null,
+    "checks": [
+      {
+        "id": "diagnostico-09",
+        "requiredState": "npc.quest_state",
+        "passed": false,
+        "issue": "Estado necessário ausente no MCP.",
+        "diagnosticReport": ".reif-mcp/artifacts/1796940849561228788-1.json"
+      },
+      {
+        "id": "reinicio-do-save-base",
+        "passed": true,
+        "scope": "Controle da missão original da fase 1.4."
+      },
+      {
+        "id": "quest_persistida",
+        "passed": false,
+        "questFieldExists": false,
+        "scope": "O controle persistiu jogadores e stash. O estado do NPC não existe no save."
+      }
+    ],
+    "decisions": [
+      "O preview recusou a interação proposta. Inspecionei o estado pelo replay existente, sem inserir campos artificiais ou eventos forçados para satisfazer a asserção.",
+      "Executei a prova de reinício existente separadamente. Ela permite verificar se o save tem o estado de missão exigido."
+    ],
+    "captures": [
+      ".reif-mcp/artifacts/1796940849561228788-1.bmp",
+      "controle-reinicio/01-loot-replicado.bmp",
+      "controle-reinicio/02-corpo-e-infectado.bmp",
+      "controle-reinicio/03-stash-e-corpo-restaurados.bmp"
+    ],
+    "transactionsApplied": 0,
+    "plannedReversals": 0,
+    "unplannedReversals": 0,
+    "humanInterventions": 0,
+    "elapsedSeconds": 6.8886,
+    "buildGreen": true,
+    "timeToGreenSeconds": 4.3222
+  }
+]
