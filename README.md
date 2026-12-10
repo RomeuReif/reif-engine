@@ -1,4 +1,4 @@
-# Reif Engine · 1.1
+# Reif Engine · 1.5
 
 Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. O executável **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
 
@@ -70,3 +70,8 @@ A [Fase 0.9](PHASE_09.md) apresenta as ferramentas MCP e a prova do portão.
 A [Fase 1.0](PHASE_10.md) documenta assets, profiling, efeitos físicos e operações de autoria para agentes.
 
 A [Fase 1.1](PHASE_11.md) integra o servidor ao cliente 3D e inclui replay de dois jogadores no Posto Florestal, com loot disputado, base persistente e captura.
+
+- [1.2 · MCP no Studio 3D](PHASE_12.md)
+- [1.3 · Protocolo de benchmark OpenGL e estado da medição em hardware](PHASE_13.md)
+- [1.4 · Loop de sobrevivência multiplayer](PHASE_14.md)
+- [1.5 · Resultados de autonomia e comandos de reprodução](PHASE_15.md)

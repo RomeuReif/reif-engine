@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.5.0 · Métricas de autonomia
+
+- Runner repetível mede intervenções, tempo até a regressão passar e reversões em duas missões.
+- Primeira bateria publicada em PHASE_15.md.
+
 ## 1.4.0 · Loop de sobrevivência multiplayer
 
 - Necessidades, infectado, morte, corpo, respawn e stash no servidor dedicado.
