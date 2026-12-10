@@ -1,0 +1,57 @@
+# Engine própria para IA · 0.2
+
+Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. Há dois executáveis. **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
+
+## Jogar Linha do Vale
+
+Se estiver usando o pacote Windows, extraia a pasta e abra `Jogar_Linha_do_Vale.cmd`. Para compilar a partir deste código-fonte, use CMake 3.24+, um compilador C++20 e Internet na primeira configuração. No Windows, execute no Developer PowerShell do Visual Studio com suporte de C++ para desktop.
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\survival.exe play samples/survival/scene.json
+```
+
+No Linux, use `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`, `cmake --build build --parallel`, `ctest --test-dir build --output-on-failure` e `./build/survival play samples/survival/scene.json`. Instale os headers de X11 ou Wayland para uma build com janela no desktop. Em CI, configure `-DENGINE_VIDEO=OFF` para validar somente lógica e autoria, ou mantenha vídeo e use `-DSDL_UNIX_CONSOLE_BUILD=ON` caso queira gerar capturas por software sem bibliotecas de desktop.
+
+| Controles | Ação |
+| --- | --- |
+| WASD | Mover |
+| Mouse ou setas esquerda e direita | Girar |
+| E | Coletar um item próximo ou interagir com o rádio |
+| 1, 2, 3 | Usar curativo, beber água e comer |
+| Esc | Fechar |
+
+Siga para a caixa laranja perto do ponto inicial, pegue-a com E e leve-a ao rádio verde. Há outra caixa ao sul do caminho, além de água, comida e curativo perto do galpão. Os infectados causam dano por contato. A célula de movimento é aproximada em oito direções. O renderer usa raycasting com oclusão por coluna e objetos em billboards, e a simulação usa colisão 2D compartilhada pelo modo interativo e pelo replay.
+
+## Como um agente edita e comprova a mudança
+
+Os comandos abaixo usam o executável `survival` no PATH. Rode `survival capabilities` para descobrir o conjunto de comandos da build instalada.
+
+1. Copie `samples/survival/scene.json` para um arquivo de trabalho.
+2. Rode `survival inspect scene-trabalho.json` e leia `revision`.
+3. Salve o patch abaixo em `patch.json` com a revisão recebida.
+
+```json
+{
+  "schemaVersion": 1,
+  "baseRevision": "SUBSTITUIR_PELA_REVISAO",
+  "operations": [
+    {"op":"setRule","key":"extractionCost","value":2}
+  ]
+}
+```
+
+4. Rode `survival preview scene-trabalho.json patch.json` e revise as propriedades antes/depois.
+5. Rode `survival apply scene-trabalho.json patch.json`.
+6. Rode `survival replay scene-trabalho.json samples/survival/replay-cost-2.json --frame resultado.bmp`. O replay comprova que a primeira caixa é insuficiente, a segunda permite extrair e o custo é cobrado uma vez.
+7. Para revisar a partida inteira, rode `survival record scene-trabalho.json samples/survival/replay-cost-2.json frames`. Isso gera BMPs consecutivos a 20 FPS e uma resposta JSON com os eventos. A pasta precisa estar vazia. Decodifique as imagens com uma ferramenta de vídeo ou use quadros selecionados na revisão.
+
+A edição revisa o token do arquivo em disco e usa um lock durante a gravação por substituição. A prévia preserva o arquivo original. A CLI retorna código 1 para replay divergente, 2 para entradas ou operações inválidas e 3 para revisão desatualizada. Se uma interrupção abrupta deixar o diretório `.edit-lock`, confirme que nenhuma sessão ainda edita a cena e remova esse diretório antes de repetir a operação.
+
+Os testes cobrem extração, dano e morte, uso de água e comida, geração de quadro, edição inválida, prévia, conflito e replay da cena editada. Consulte [Roadmap de produção](ROADMAP.md) para os próximos sistemas.
+
+## Engine Studio
+
+A bancada 3D edita `samples/valley/scene.json`. Abra `studio editor samples/valley/scene.json` ou consulte [Studio 3D](STUDIO.md).
