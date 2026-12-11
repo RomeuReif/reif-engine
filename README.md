@@ -1,4 +1,4 @@
-# Reif Engine · 1.14
+# Reif Engine · 1.15
 
 Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. O executável **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
 
@@ -83,3 +83,4 @@ A [Fase 1.1](PHASE_11.md) integra o servidor ao cliente 3D e inclui replay de do
 - [1.12 · Cenas e regras do Studio no servidor dedicado](PHASE_112.md)
 - [1.13 · Diagnóstico de interações e relatórios de replay via MCP](PHASE_113.md)
 - [1.14 · Correção de missões por MCP com replays antes da aplicação](PHASE_114.md)
+- [1.15 · Streaming multiplayer, disputa por loot e base persistente](PHASE_115.md)

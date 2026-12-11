@@ -356,6 +356,7 @@ void World::replicateObject(const std::string& id,std::optional<Vec> position,Ve
 }
 
 void World::replicateActor(const Transform& transform,float speed,float elapsed,bool visible) {
+    streamNear(transform.position);
     actorVisible_=visible;
     registry_.transforms.at(player_)=transform;
     animation_.step(scene(),transform,speed,elapsed,[this](float x,float z){return floor(x,z);});

@@ -181,15 +181,25 @@ float cameraClearance(Vec focus,Vec desired,const std::vector<Collider>& collide
 Vec moveCharacter(const Terrain& t,const std::vector<Collider>& colliders,
                   Vec local,Vec displacement,float radius,float height) {
     const float maxPoint=t.origin+(t.n-1)*t.step;
+    return moveCharacter([&](float x,float z,float margin) -> std::optional<float> {
+        if(x<t.origin+margin || x>maxPoint-margin || z<t.origin+margin || z>maxPoint-margin)
+            return std::nullopt;
+        return t.height(x,z);
+    },colliders,local,displacement,radius,height);
+}
+
+Vec moveCharacter(const GroundSampler& ground,const std::vector<Collider>& colliders,
+                  Vec local,Vec displacement,float radius,float height) {
     const int steps=std::max(1,int(std::ceil(std::hypot(displacement.x,displacement.z)/.10f)));
     displacement=displacement*(1.f/steps);
     auto valid=[&](Vec from,Vec to) {
-        if(to.x<t.origin+radius || to.x>maxPoint-radius ||
-           to.z<t.origin+radius || to.z>maxPoint-radius) return false;
-        const float y=t.height(to.x,to.z)+to.y;
-        if(std::abs(y-t.height(from.x,from.z)-from.y)>.04f+
-           std::hypot(to.x-from.x,to.z-from.z)*.85f) return false;
-        const auto previousHeight=t.height(from.x,from.z)+from.y;
+        const auto destination=ground(to.x,to.z,radius);
+        if(!destination) return false;
+        const auto source=ground(from.x,from.z,0);
+        if(!source) return false;
+        const auto y=*destination+to.y;
+        const auto previousHeight=*source+from.y;
+        if(std::abs(y-*source-from.y)>.04f+std::hypot(to.x-from.x,to.z-from.z)*.85f) return false;
         for(const auto& c:colliders) {
             const auto depth=penetration(to,y,height,radius,c);
             if(depth>0 && depth>=penetration(from,previousHeight,height,radius,c)-.00001f)

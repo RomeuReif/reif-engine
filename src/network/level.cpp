@@ -29,9 +29,9 @@ studio::Json coordinates(studio::Vec value) { return {value.x, value.z}; }
 
 Level::Level(const studio::fs::path& file) {
     const auto world = read(file);
-    if (world.at("schemaVersion") != 1 || world.contains("streaming") ||
+    if (world.at("schemaVersion") != 1 ||
         !world.at("entities").is_array() || !world.at("entities").empty())
-        throw std::runtime_error("multiplayer requires a finite scene without World physics additions");
+        throw std::runtime_error("multiplayer does not support World physics additions");
     const fs::path sceneFile(world.at("scene").get<std::string>());
     if (sceneFile.empty() || sceneFile.is_absolute() || sceneFile.has_root_name())
         throw std::runtime_error("multiplayer scene path must be relative");
@@ -42,6 +42,26 @@ Level::Level(const studio::fs::path& file) {
     studioGameplay=world.value("studioGameplay",false);
     if(studioGameplay && (!quest.is_null() || !survival.is_null()))
         throw std::runtime_error("Studio gameplay mode requires a dedicated sector without legacy quest or survival rules");
+    std::string cellIdentity;
+    if(world.contains("streaming")) {
+        if(studioGameplay) throw std::runtime_error("Studio interaction sessions require a finite scene");
+        const auto& settings=world.at("streaming");
+        const auto config=ri::parseStreamConfig(file.parent_path(),settings);
+        cells_.emplace(config);
+        const auto diameter=2*config.radius+1;
+        cacheBudget_=std::size_t(diameter*diameter)*spawns.size();
+        cellIdentity=settings.dump();
+        // Keep only fingerprints at startup. Samples enter the cache on demand.
+        for(int z=config.min.z;z<=config.max.z;++z) for(int x=config.min.x;x<=config.max.x;++x) {
+            const ri::CellCoord id{x,z};
+            const auto data=cells_->read(id);
+            cells_->parseHeights(data);
+            auto digest=checksum(data.dump());
+            cellIdentity+=digest;
+            cellChecksums_.emplace(id,std::move(digest));
+        }
+        cellIdentity="|streaming|"+checksum(cellIdentity);
+    }
     if(!quest.is_null() && !quest.is_object()) throw std::runtime_error("quest must be an object");
     const auto& starts = rules.at("spawns");
     if (!starts.is_array() || starts.size() != spawns.size()) throw std::runtime_error("expected two spawn points");
@@ -71,18 +91,53 @@ Level::Level(const studio::fs::path& file) {
     for (const auto& collider : solids)
         geometry.push_back({vec(collider.center),vec(collider.half),vec(collider.axes.x),
                             vec(collider.axes.y),vec(collider.axes.z)});
-    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump() + (survival.is_null()?std::string{}:survival.dump()) + (quest.is_null()?std::string{}:quest.dump()) + (studioGameplay?"|studio-gameplay":""));
+    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump() + (survival.is_null()?std::string{}:survival.dump()) + (quest.is_null()?std::string{}:quest.dump()) + (studioGameplay?"|studio-gameplay":"") + cellIdentity);
 }
 
 studio::Vec Level::point(const studio::Json& data) const {
     if (!data.is_array() || data.size()!=2 || !data[0].is_number() || !data[1].is_number())
         throw std::runtime_error("expected [x,z] coordinates");
     const auto x=data[0].get<float>(), z=data[1].get<float>();
-    const auto& terrain=scene.scene.terrain;
-    const auto lo=terrain.origin+.26f, hi=terrain.origin+(terrain.n-1)*terrain.step-.26f;
-    if (!std::isfinite(x) || !std::isfinite(z) || x<lo || z<lo || x>hi || z>hi)
-        throw std::runtime_error("coordinates outside walkable sector");
-    return {x,terrain.height(x,z),z};
+    const auto y=height(x,z,.26f);
+    if(!y) throw std::runtime_error("coordinates outside walkable sector");
+    return {x,*y,z};
+}
+
+std::optional<float> Level::height(float x,float z,float margin) const {
+    if(!std::isfinite(x) || !std::isfinite(z)) return std::nullopt;
+    if(!cells_) {
+        const auto& terrain=scene.scene.terrain;
+        const auto lo=terrain.origin+margin,hi=terrain.origin+(terrain.n-1)*terrain.step-margin;
+        if(x<lo || z<lo || x>hi || z>hi) return std::nullopt;
+        return terrain.height(x,z);
+    }
+    if(!cells_->contains(x-margin,z-margin) || !cells_->contains(x+margin,z+margin))
+        return std::nullopt;
+    const auto id=cells_->coordinate(x,z);
+    auto found=heightCache_.find(id);
+    if(found==heightCache_.end()) {
+        const auto data=cells_->read(id);
+        if(checksum(data.dump())!=cellChecksums_.at(id))
+            throw std::runtime_error("stream cell changed while multiplayer world was running");
+        auto samples=cells_->parseHeights(data);
+        if(heightCache_.size()>=cacheBudget_) {
+            const auto oldest=std::ranges::min_element(heightCache_,{},[](const auto& entry) {
+                return entry.second.lastUse;
+            });
+            heightCache_.erase(oldest);
+            ++evictions_;
+        }
+        found=heightCache_.emplace(id,HeightTile{std::move(samples),0}).first;
+        ++reads_;
+    }
+    found->second.lastUse=++access_;
+    return cells_->sample(id,found->second.heights,x,z);
+}
+
+Json Level::streaming() const {
+    if(!cells_) return nullptr;
+    return {{"resident",heightCache_.size()},{"budget",cacheBudget_},{"catalog",cellChecksums_.size()},
+            {"loads",reads_},{"evicted",evictions_}};
 }
 
 const std::vector<studio::Collider>& Level::colliders(int baseLevel,bool gateClosed) const {
@@ -91,9 +146,10 @@ const std::vector<studio::Collider>& Level::colliders(int baseLevel,bool gateClo
 }
 
 studio::Vec Level::move(Vec from, Vec delta, int baseLevel,bool gateClosed) const {
-    const auto& terrain=scene.scene.terrain;
-    const auto local=studio::moveCharacter(terrain,colliders(baseLevel,gateClosed),{from.x,0,from.z},delta);
-    return {local.x,terrain.height(local.x,local.z),local.z};
+    const auto local=studio::moveCharacter([this](float x,float z,float margin) {
+        return height(x,z,margin);
+    },colliders(baseLevel,gateClosed),{from.x,0,from.z},delta);
+    return {local.x,height(local.x,local.z,0).value(),local.z};
 }
 
 bool Level::reachable(Vec from, Vec to, float distance, int baseLevel,bool gateClosed) const {

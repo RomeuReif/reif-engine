@@ -53,25 +53,7 @@ Project parseProject(const fs::path& path, const Json& data) {
         throw std::runtime_error("scene needs a relative path");
     Project project{studio::load(path.parent_path()/relative),{}};
     if(data.contains("streaming")) {
-        const auto& settings=data.at("streaming");
-        const auto folder=fs::path(settings.at("directory").get<std::string>());
-        if(folder.empty() || folder.is_absolute() || folder.has_root_name())
-            throw std::runtime_error("cell directory must be relative");
-        const auto limits=[&](const char* key) {
-            const auto& cell=settings.at(key);
-            if(!cell.is_array() || cell.size()!=2 || !cell[0].is_number_integer() || !cell[1].is_number_integer())
-                throw std::runtime_error("invalid cell bounds");
-            const auto x=cell[0].get<double>(),z=cell[1].get<double>();
-            if(std::abs(x)>48 || std::abs(z)>48) throw std::runtime_error("cell bounds exceed coordinate budget");
-            return CellCoord{int(x),int(z)};
-        };
-        const auto lo=limits("min"),hi=limits("max");
-        const int radius=settings.at("radius").get<int>(),samples=settings.at("samples").get<int>();
-        const auto size=settings.at("size").get<float>();
-        if(lo.x>hi.x || lo.z>hi.z || radius<1 || radius>2 || samples<3 || samples>33 ||
-           !std::isfinite(size) || size<4 || size>64)
-            throw std::runtime_error("invalid streaming config");
-        project.stream=StreamConfig{path.parent_path()/folder,lo,hi,size,radius,samples};
+        project.stream=parseStreamConfig(path.parent_path(),data.at("streaming"));
         const auto& origin=project.source.scene.entities[project.source.scene.actor].position;
         if(!CellStream(*project.stream).contains(origin.x,origin.z))
             throw std::runtime_error("character starts outside streamed catalog");

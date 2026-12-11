@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.14.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.15.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -198,7 +198,7 @@ if(ENGINE_PHYSICS AND BUILD_TESTING)
     endif()
 endif()
 
-add_library(reif_net STATIC src/network/transport.cpp src/network/level.cpp
+add_library(reif_net STATIC src/network/transport.cpp src/network/level.cpp src/world/cells.cpp
     src/studio/project.cpp src/studio/geometry.cpp src/studio/playtest.cpp)
 target_compile_features(reif_net PUBLIC cxx_std_20)
 target_link_libraries(reif_net PUBLIC nlohmann_json::nlohmann_json)
@@ -355,4 +355,10 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "${CMAKE_CURRENT_SOURCE_DIR}/samples"
             "${CMAKE_CURRENT_BINARY_DIR}/studio-network-evidence" "${multiplayer_backend}")
     set_tests_properties(world_studio_rules_multiplayer_and_restart PROPERTIES TIMEOUT 50)
+    add_test(NAME world_streamed_multiplayer_loot_and_base_restart
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/streaming_multiplayer.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples"
+            "${CMAKE_CURRENT_BINARY_DIR}/streaming-network-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_streamed_multiplayer_loot_and_base_restart PROPERTIES TIMEOUT 65)
 endif()

@@ -20,6 +20,8 @@ struct StreamConfig {
     float size{};
     int radius{}, samples{};
 };
+StreamConfig parseStreamConfig(const fs::path& base,const Json& settings);
+
 struct Cell {
     studio::Mesh ground, scenery;
     std::vector<float> heights;
@@ -28,6 +30,10 @@ class CellStream {
 public:
     explicit CellStream(StreamConfig config): config_(std::move(config)) {}
     std::vector<CellCoord> desired(Vec center) const;
+    CellCoord coordinate(float x,float z) const;
+    Json read(CellCoord id) const;
+    std::vector<float> parseHeights(const Json& data) const;
+    float sample(CellCoord id,const std::vector<float>& heights,float x,float z) const;
     Cell load(CellCoord id) const;
     Cell parse(CellCoord id,const Json& data) const;
     std::optional<float> height(float x,float z) const;
@@ -38,7 +44,6 @@ public:
     std::set<CellCoord> visited;
     std::size_t peak{}, unloads{};
 private:
-    CellCoord coordinate(float x,float z) const;
     StreamConfig config_;
 };
 

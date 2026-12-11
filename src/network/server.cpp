@@ -236,6 +236,8 @@ private:
                 online[session.name]={{"moving",moving_.contains(session.name)},{"sequence",session.sequence}};
             }
             state["multiplayer"]={{"tick",tick_},{"online",online}};
+            if(auto stream=level_->streaming(); !stream.is_null())
+                state["multiplayer"]["streaming"]=std::move(stream);
         }
         if(studio_) {
             state.erase("studioCheckpoint");

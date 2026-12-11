@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "players": [
+    "alice",
+    "bob"
+  ],
+  "surveyWaypoint": [
+    1.25,
+    48.9
+  ],
+  "returnWaypoint": [
+    0.67,
+    22.8
+  ],
+  "originCell": [
+    0,
+    0
+  ],
+  "remoteCell": [
+    0,
+    2
+  ],
+  "loot": "loot.0",
+  "base": "camp",
+  "exitWaypoint": [
+    0.67,
+    22.8
+  ]
+}

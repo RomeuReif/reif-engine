@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.15.0 · Streaming no multiplayer
+
+- O servidor dedicado resolve movimento no terreno por células com cache limitado e verifica a assinatura do catálogo.
+- Cada cliente atualiza sua região 3D a partir da posição autoritativa. O replay expõe células e réplicas locais.
+- Dois clientes validam loot, base, missão que atravessa células e persistência após reinício forçado.
+
 ## 1.14.0 · Correção de missões no MCP
 
 - `studio_verify` testa uma transação em preview com replays independentes e registra asserções, capturas e estado por caso.

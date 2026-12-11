@@ -4,6 +4,7 @@
 #include <optional>
 #include <cmath>
 #include <filesystem>
+#include <functional>
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>
@@ -96,6 +97,10 @@ std::vector<Collider> buildColliders(const Scene& scene);
 bool colliderOccupiesCharacter(const Collider& box,Vec foot);
 Vec moveCharacter(const Terrain& terrain, const std::vector<Collider>& colliders,
                   Vec local, Vec displacement, float radius=.26f, float height=1.72f);
+// Bounds are applied to the whole capsule. Missing ground blocks a step.
+using GroundSampler = std::function<std::optional<float>(float x,float z,float margin)>;
+Vec moveCharacter(const GroundSampler& ground,const std::vector<Collider>& colliders,
+                  Vec local,Vec displacement,float radius=.26f,float height=1.72f);
 class PlaySession {
 public:
     explicit PlaySession(Scene& scene);

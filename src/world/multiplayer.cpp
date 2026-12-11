@@ -126,15 +126,23 @@ void MultiplayerClient::present(const Json& state) {
     snapshot_=state;
     objects_.clear();
     std::erase_if(animators_,[&](const auto& entry){return entry.first!="@infected" && !online.contains(entry.first);});
-    const auto feet=[&](float x,float z)->std::optional<float>{return world_.scene().terrain.height(x,z);};
+    const auto feet=[&](float x,float z)->std::optional<float>{
+        if(const auto stream=world_.stream()) return stream->height(x,z);
+        return world_.scene().terrain.height(x,z);
+    };
     const auto& players=state.at("players");
+    const auto& own=players.at(player_);
+    const float ownSpeed=online.at(player_).at("moving").get<bool>()?3.f:0.f;
+    world_.replicateActor(avatarTransform(level_,own),ownSpeed,elapsed,own.at("health")!=0);
+    const auto resident=[&](const Json& row) {
+        const auto& position=row.at("position");
+        return feet(position.at(0).get<float>(),position.at(1).get<float>()).has_value();
+    };
     for(const auto& [name,status]:online.items()) {
         const auto& player=players.at(name);
-        const auto transform=avatarTransform(level_,player);
-        const float speed=status.at("moving").get<bool>()?3.f:0.f;
-        if(name==player_) {
-            world_.replicateActor(transform,speed,elapsed,player.at("health")!=0);
-        } else if(player.at("health")!=0) {
+        if(name!=player_ && player.at("health")!=0 && resident(player)) {
+            const auto transform=avatarTransform(level_,player);
+            const float speed=status.at("moving").get<bool>()?3.f:0.f;
             auto& animation=animators_[name];
             animation.step(world_.scene(),transform,speed,elapsed,feet);
             auto mesh=world_.scene().rig.mesh;
@@ -147,7 +155,7 @@ void MultiplayerClient::present(const Json& state) {
         }
     }
     for(const auto& [id,item]:state.at("items").items()) {
-        if(!item.at("available").get<bool>()) continue;
+        if(!item.at("available").get<bool>() || !resident(item)) continue;
         const auto point=level_.point(item.at("position"));
         const auto kind=item.at("kind");
         const auto color=kind=="food"?studio::Color{235,154,64}:
@@ -158,16 +166,22 @@ void MultiplayerClient::present(const Json& state) {
     if(state.contains("survival")) {
         const auto& survival=state.at("survival");
         const auto& infected=survival.at("infected");
-        auto transform=avatarTransform(level_,infected);
-        auto& zombie=animators_["@infected"];
-        zombie.step(world_.scene(),transform,2.f,elapsed,feet);
-        auto mesh=world_.scene().rig.mesh;
-        mesh.vertices=zombie.skin().vertices;
-        for(auto& face:mesh.faces) face.color={face.color.r*2/3,std::min(255,face.color.g+40),face.color.b*2/3};
-        objects_.push_back({"infected/0",transform,std::move(mesh),{},{}});
-        const auto storage=level_.point(survival.at("stash").at("position"));
-        objects_.push_back({"stash",{storage+Vec{0,.31f,0},{}},{},{.43f,.31f,.34f},{95,145,181}});
+        if(resident(infected)) {
+            auto transform=avatarTransform(level_,infected);
+            auto& zombie=animators_["@infected"];
+            zombie.step(world_.scene(),transform,2.f,elapsed,feet);
+            auto mesh=world_.scene().rig.mesh;
+            mesh.vertices=zombie.skin().vertices;
+            for(auto& face:mesh.faces) face.color={face.color.r*2/3,std::min(255,face.color.g+40),face.color.b*2/3};
+            objects_.push_back({"infected/0",transform,std::move(mesh),{},{}});
+        }
+        const auto& stash=survival.at("stash");
+        if(resident(stash)) {
+            const auto storage=level_.point(stash.at("position"));
+            objects_.push_back({"stash",{storage+Vec{0,.31f,0},{}},{},{.43f,.31f,.34f},{95,145,181}});
+        }
         for(const auto& [id,body]:state.at("bodies").items()) {
+            if(!resident(body)) continue;
             const auto point=level_.point(body.at("position"));
             auto fallen=world_.scene().rig.mesh;
             objects_.push_back({"corpse/"+id,{point+Vec{0,.16f,0},studio::euler({85,0,0})},
@@ -179,6 +193,7 @@ void MultiplayerClient::present(const Json& state) {
         const auto& progress=quest.at("players").at(player_);
         const auto& defeated=progress.at("defeated");
         const auto actor=[&](const std::string& label,const Json& data,bool hostile,bool down) {
+            if(!resident(data)) return;
             auto mesh=world_.scene().rig.mesh;
             for(auto& face:mesh.faces) {
                 if(hostile) face.color={face.color.r*2/3,std::min(255,face.color.g+55),face.color.b*2/3};
@@ -191,11 +206,11 @@ void MultiplayerClient::present(const Json& state) {
         actor("npc",quest.at("npc"),false,false);
         for(const auto& [id,data]:quest.at("targets").items())
             actor(id,data,true,std::ranges::any_of(defeated,[&](const Json& value){return value==Json(id);}));
-        if(quest.at("gate").at("open")==false) {
+        if(quest.at("gate").at("open")==false && resident(quest.at("gate"))) {
             const auto gate=level_.questGate();
             objects_.push_back({"quest/gate",{gate.center,gate.axes},{},gate.half,{132,110,74}});
         }
-        if(progress.at("rewardTaken")==false) {
+        if(progress.at("rewardTaken")==false && resident(quest.at("reward"))) {
             const auto reward=level_.point(quest.at("reward").at("position"));
             objects_.push_back({"quest/reward",{reward+Vec{0,.24f,0},{}},{},{.30f,.24f,.24f},{204,159,38}});
         }
@@ -209,6 +224,7 @@ void MultiplayerClient::present(const Json& state) {
         return;
     }
     const auto& camp=state.at("bases").at("camp");
+    if(!resident(camp)) return;
     const auto point=level_.point(camp.at("position"));
     const bool done=camp.at("level")!=0;
     objects_.push_back({"base/camp",{point+Vec{0,.10f,0},{}},{},{1.1f,.10f,.39f},{115,81,55}});
@@ -230,6 +246,13 @@ void multiplayerReplay(World& world,MultiplayerClient& client) {
             const auto op=step.at("op").get<std::string>();
             if(op=="quit") { line({{"ok",true}}); return; }
             if(op=="state") line(client.state());
+            else if(op=="view") {
+                auto objects=Json::object();
+                for(const auto& item:client.objects()) objects[item.id]=vectorJson(item.transform.position);
+                const auto& position=world.registry().transforms.at(world.player()).position;
+                line({{"ok",true},{"streaming",world.stream()?world.stream()->inspect():Json(nullptr)},
+                      {"replicas",std::move(objects)},{"position",vectorJson(position)}});
+            }
             else if(op=="collect") line(client.collect(step.value("item",std::string("loot.0"))));
             else if(op=="consume") line(client.consume(step.at("item").get<std::string>()));
             else if(op=="stash") line(client.stash(step.at("direction").get<std::string>(),step.at("item").get<std::string>()));

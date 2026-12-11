@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "scene": "../outpost/expedition.scene.json",
+  "streaming": {"directory": "../expedition/cells", "min": [-1,-1], "max": [1,11], "size": 24, "radius": 1, "samples": 13},
+  "clock": {"hour": 14, "hoursPerSecond": 0},
+  "animationGraph": "../expedition/expedition.anim.json",
+  "entities": [],
+  "multiplayer": {
+    "spawns": [[0.6,22.8],[1.8,22.8]],
+    "loot": [1.2,23.1],
+    "base": [2.5,23.85],
+    "respawnMs": 120000
+  },
+  "quest": {
+    "giver": [0.2,22.1],
+    "targets": [[0.6,47.9],[1.4,48.6]],
+    "gate": [-2.1,22.5],
+    "reward": [-2.1,21.3]
+  }
+}
