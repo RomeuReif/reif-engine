@@ -588,6 +588,10 @@ void playGpu(World& world,MultiplayerClient* client) {
                     if(event.key.scancode==SDL_SCANCODE_E) status(client->collectNearby(),"CAIXA COLETADA");
                     if(event.key.scancode==SDL_SCANCODE_F) status(client->fortify(),"BASE FORTIFICADA");
                     if(event.key.scancode==SDL_SCANCODE_F3) debug=!debug;
+                    if(event.key.scancode==SDL_SCANCODE_T && client->snapshot().contains("quest")) {
+                        const auto response=client->questNearby();
+                        feedback=response.value("event",response.value("error",std::string{}));
+                    }
                     if(client->snapshot().contains("survival")) {
                         if(event.key.scancode==SDL_SCANCODE_G) status(client->stash("deposit","supply"),"GUARDADO");
                         if(event.key.scancode==SDL_SCANCODE_H) status(client->stash("withdraw","supply"),"RETIRADO");
@@ -632,6 +636,12 @@ void playGpu(World& world,MultiplayerClient* client) {
                     "/2 | suprimentos "+std::to_string(supply)+" | base "+std::to_string(base)+
                     " | E coletar, F fortificar"+(feedback.empty()?"":" | "+feedback)+
                     (debug?" | tick "+state.at("multiplayer").at("tick").dump():"");
+                if(state.contains("quest")) {
+                    const auto& progress=state.at("quest").at("players").at(client->player());
+                    title += " | T interagir | "+progress.at("quest_state").get<std::string>()+
+                        " "+std::to_string(progress.at("defeated").size())+"/"+
+                        std::to_string(state.at("quest").at("targets").size());
+                }
                 if(state.contains("survival"))
                     title += " | HP "+own.at("health").dump()+" | comida "+own.at("hunger").dump()+
                         " | agua "+own.at("thirst").dump()+" | G/H stash, Q/C consumir, R respawn";

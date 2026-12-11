@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.10.0 · Missões persistentes no multiplayer
+
+- Progresso individual, recompensas únicas e portão compartilhado com colisão autoritativa.
+- MCP valida a cadeia de missão e a persistência após reinício forçado.
+
 ## 1.9.0 · Patrulha e loot por evento
 
 - NPCs locais com patrulha, derrota por interação e drops condicionados em ticks fixos.

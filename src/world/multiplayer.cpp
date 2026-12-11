@@ -69,6 +69,36 @@ Json MultiplayerClient::collectNearby() {
 }
 Json MultiplayerClient::fortify() { return send({{"op","build"},{"base","camp"}}); }
 
+Json MultiplayerClient::quest(const std::string& target) { return send({{"op","quest"},{"target",target}}); }
+
+Json MultiplayerClient::questNearby() {
+    const auto& mission=snapshot_.at("quest");
+    const auto& progress=mission.at("players").at(player_);
+    const auto from=level_.point(snapshot_.at("players").at(player_).at("position"));
+    const auto base=snapshot_.at("bases").at("camp").value("level",0);
+    const bool closed=mission.at("gate").at("open")==false;
+    float best=1.45f;
+    std::string target;
+    auto consider=[&](const std::string& id,const Json& row) {
+        const auto to=level_.point(row.at("position"));
+        const auto delta=to-from;
+        const auto distance=std::sqrt(dot(delta,delta));
+        if(distance>=best || !level_.reachable(from,to,1.45f,base,closed && id!="gate")) return;
+        best=distance;
+        target=id;
+    };
+    consider("npc",mission.at("npc"));
+    if(closed) consider("gate",mission.at("gate"));
+    else if(progress.at("rewardTaken")==false) consider("reward",mission.at("reward"));
+    if(progress.at("quest_state")=="in_progress") {
+        const auto& defeated=progress.at("defeated");
+        for(const auto& [id,row]:mission.at("targets").items())
+            if(!std::ranges::any_of(defeated,[&](const Json& item){return item==Json(id);})) consider(id,row);
+    }
+    if(target.empty()) return {{"ok",false},{"error","Nenhum alvo de missao ao alcance"}};
+    return quest(target);
+}
+
 void MultiplayerClient::present(const Json& state) {
     const auto& network=state.at("multiplayer");
     const auto& online=network.at("online");
@@ -126,6 +156,32 @@ void MultiplayerClient::present(const Json& state) {
                                 std::move(fallen),{},{}});
         }
     }
+    if(state.contains("quest")) {
+        const auto& quest=state.at("quest");
+        const auto& progress=quest.at("players").at(player_);
+        const auto& defeated=progress.at("defeated");
+        const auto actor=[&](const std::string& label,const Json& data,bool hostile,bool down) {
+            auto mesh=world_.scene().rig.mesh;
+            for(auto& face:mesh.faces) {
+                if(hostile) face.color={face.color.r*2/3,std::min(255,face.color.g+55),face.color.b*2/3};
+                else face.color={std::min(255,face.color.r+50),face.color.g,face.color.b*2/3};
+            }
+            auto p=level_.point(data.at("position"));
+            if(down) p.y+=.16f;
+            objects_.push_back({"quest/"+label,{p,studio::euler({down?85.f:0.f,0,0})},std::move(mesh),{},{}});
+        };
+        actor("npc",quest.at("npc"),false,false);
+        for(const auto& [id,data]:quest.at("targets").items())
+            actor(id,data,true,std::ranges::any_of(defeated,[&](const Json& value){return value==Json(id);}));
+        if(quest.at("gate").at("open")==false) {
+            const auto gate=level_.questGate();
+            objects_.push_back({"quest/gate",{gate.center,gate.axes},{},gate.half,{132,110,74}});
+        }
+        if(progress.at("rewardTaken")==false) {
+            const auto reward=level_.point(quest.at("reward").at("position"));
+            objects_.push_back({"quest/reward",{reward+Vec{0,.24f,0},{}},{},{.30f,.24f,.24f},{204,159,38}});
+        }
+    }
     const auto& camp=state.at("bases").at("camp");
     const auto point=level_.point(camp.at("position"));
     const bool done=camp.at("level")!=0;
@@ -153,6 +209,7 @@ void multiplayerReplay(World& world,MultiplayerClient& client) {
             else if(op=="stash") line(client.stash(step.at("direction").get<std::string>(),step.at("item").get<std::string>()));
             else if(op=="respawn") line(client.respawn());
             else if(op=="build") line(client.fortify());
+            else if(op=="quest") line(client.quest(step.at("target").get<std::string>()));
             else if(op=="input") {
                 const auto& axes=step.at("axes");
                 if(!axes.is_array() || axes.size()!=2) throw std::runtime_error("expected input axes [x,z]");

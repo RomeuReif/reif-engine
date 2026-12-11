@@ -1,6 +1,7 @@
 #include "transport.hpp"
 #include "level.hpp"
 #include "survival_loop.hpp"
+#include "quest.hpp"
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -119,6 +120,7 @@ public:
         : path_(std::move(path)),lock_(path_),admin_(std::move(admin)) {
         if(world) {
             level_=std::make_unique<Level>(*world);
+            if(!level_->quest.is_null()) quest_=std::make_unique<reif::net::Quest>(*level_);
             if(!level_->survival.is_null()) survival_=std::make_unique<SurvivalLoop>(*level_,level_->survival);
         }
         const bool existing=fs::exists(path_);
@@ -138,6 +140,8 @@ public:
         if((level_ && state_.value("map",std::string{})!=level_->fingerprint) || (!level_ && state_.contains("map")))
             throw std::runtime_error("save belongs to a different world; choose a separate save");
         if(!existing && survival_) survival_->seed(state_);
+        if(quest_ && !existing) quest_->seed(state_);
+        if(quest_) quest_->validate(state_);
         if(!existing) save(path_,state_);
     }
 
@@ -195,11 +199,21 @@ public:
             commit(std::move(next));
             return reply();
         }
+        if(quest_ && op=="quest") {
+            auto next=state_;
+            const auto result=quest_->interact(next,session.name,identifier(request.at("target")));
+            if(!result.accepted) return reply(false,result.feedback);
+            if(result.changed) commit(std::move(next));
+            auto response=reply();
+            response["event"]=result.feedback;
+            return response;
+        }
         if(op!="collect") throw std::runtime_error("unknown operation");
         return collect(session.name,identifier(request.at("item")));
     }
 
 private:
+    bool gateClosed() const { return quest_ && state_.at("quest").at("gate").at("open")==false; }
     int baseLevel() const { return state_.at("bases").at("camp").value("level",0); }
 
     Json reply(bool ok=true,const std::string& error={}) const {
@@ -240,6 +254,7 @@ private:
             }
             if(survival_) survival_->spawn(next,name,level_->point(actor.at("position")),false);
             else next.at("players")[name]=std::move(actor);
+            if(quest_) quest_->addPlayer(next,name);
             commit(std::move(next));
         }
         const auto token=std::to_string(random_())+"-"+std::to_string(random_())+"-"+std::to_string(random_());
@@ -279,7 +294,7 @@ private:
             if(actor.at("health")==0 || instant>=session.inputUntil ||
                studio::dot(session.axes,session.axes)<1e-6f) continue;
             const auto old=level_->point(actor.at("position"));
-            const auto next=level_->move(old,session.axes*(session.sprint?.25f:.15f),baseLevel());
+            const auto next=level_->move(old,session.axes*(session.sprint?.25f:.15f),baseLevel(),gateClosed());
             const auto yaw=std::atan2(session.axes.x,session.axes.z)*57.2957795f;
             if(next.x!=old.x || next.z!=old.z) {
                 actor["position"]=coordinates(next);
@@ -299,7 +314,7 @@ private:
         if(!item.at("available").get<bool>()) return reply(false,"loot unavailable");
         auto& actor=next.at("players").at(name);
         const auto& a=actor.at("position"); const auto& b=item.at("position");
-        const bool near=level_?level_->reachable(level_->point(a),level_->point(b),2.f,baseLevel()):
+        const bool near=level_?level_->reachable(level_->point(a),level_->point(b),2.f,baseLevel(),gateClosed()):
             std::hypot(a.at(0).get<float>()-b.at(0).get<float>(),a.at(1).get<float>()-b.at(1).get<float>())<=2.f;
         if(actor.at("health")==0 || !near) return reply(false,"cannot collect from that position");
         auto& inventory=actor.at("inventory");
@@ -318,7 +333,7 @@ private:
         auto next=state_;
         auto& actor=next.at("players").at(name);
         auto& inventory=actor.at("inventory");
-        if(actor.at("health")==0 || !level_->reachable(level_->point(actor.at("position")),level_->base,3.5f,0))
+        if(actor.at("health")==0 || !level_->reachable(level_->point(actor.at("position")),level_->base,3.5f,0,gateClosed()))
             return reply(false,"base is out of reach");
         if(inventory.value("supply",0)<1) return reply(false,"requires one supply");
         const auto wall=level_->baseWall();
@@ -371,6 +386,7 @@ private:
             if(was>0 && target.at("health")==0) {
                 next.at("bodies")[id]={{"position",target.at("position")},{"inventory",target.at("inventory")}};
                 target["inventory"]=Json::object();
+                if(quest_) quest_->bindInventory(target,next.at("bodies").at(id).at("inventory"));
             }
         } else if(type=="vehicle" || type=="base") {
             const auto condition=event.at("value").get<int>();
@@ -389,6 +405,7 @@ private:
     std::unordered_set<std::string> moving_;
     std::unique_ptr<Level> level_;
     std::unique_ptr<SurvivalLoop> survival_;
+    std::unique_ptr<reif::net::Quest> quest_;
     Clock::time_point nextTick_=Clock::now(), nextCheckpoint_=Clock::now();
     std::uint64_t tick_=0;
     bool dirty_=false;
@@ -425,13 +442,14 @@ int main(int argc,char** argv) {
             if(op=="connect" && argc==5) request["player"]=argv[4];
             else if((op=="state" || op=="disconnect") && argc==5) request["session"]=argv[4];
             else if(op=="collect" && argc==6) { request["session"]=argv[4]; request["item"]=argv[5]; }
+            else if(op=="quest" && argc==6) { request["session"]=argv[4]; request["target"]=argv[5]; }
             else if(op=="event" && argc==6) { request["admin"]=argv[4]; request["event"]=read(argv[5]); }
             else throw std::runtime_error("invalid client arguments");
             auto response=reif::net::request(parsePort(argv[2]),"127.0.0.1",request);
             std::cout<<response.dump(2)<<'\n';
             return response.at("ok").get<bool>()?0:1;
         }
-        throw std::runtime_error("use reifnet server PORT SAVE ADMIN [--world MAP [BIND_IPV4]] or reifnet client PORT connect|state|collect|event ...");
+        throw std::runtime_error("use reifnet server PORT SAVE ADMIN [--world MAP [BIND_IPV4]] or reifnet client PORT connect|state|collect|quest|event ...");
     } catch(const std::exception& error) {
         std::cout<<Json({{"ok",false},{"error",error.what()}}).dump()<<'\n';
         return 2;

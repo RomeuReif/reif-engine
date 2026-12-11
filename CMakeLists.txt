@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.9.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.10.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -205,7 +205,7 @@ target_link_libraries(reif_net PUBLIC nlohmann_json::nlohmann_json)
 if(WIN32)
     target_link_libraries(reif_net PRIVATE ws2_32)
 endif()
-add_executable(reifnet src/network/server.cpp src/network/survival_loop.cpp)
+add_executable(reifnet src/network/server.cpp src/network/survival_loop.cpp src/network/quest.cpp)
 target_link_libraries(reifnet PRIVATE reif_net)
 if(ENGINE_PHYSICS)
     target_link_libraries(reif_world PUBLIC reif_net)
@@ -321,4 +321,14 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "$<TARGET_FILE:reifmcp>" "$<TARGET_FILE:studio>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
             "${CMAKE_CURRENT_BINARY_DIR}/studio-events-evidence" "${ENGINE_VIDEO}")
     set_tests_properties(mcp_studio_npc_patrol_and_timed_drops PROPERTIES TIMEOUT 40)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME world_network_quest_key_gate_and_restart
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/network_quest.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/quest.world.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/quest.replay.json"
+            "${CMAKE_CURRENT_BINARY_DIR}/network-quest-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_network_quest_key_gate_and_restart PROPERTIES TIMEOUT 55)
 endif()

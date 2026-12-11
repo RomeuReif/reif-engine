@@ -12,6 +12,7 @@
 #include <iterator>
 #include <memory>
 #include <stdexcept>
+#include <set>
 
 #ifdef _WIN32
 #define NOMINMAX
@@ -117,6 +118,9 @@ Json tools() {
 #endif
     result.push_back(description("survival_validate_save","Validate the multiplayer survival loop and compare persisted snapshots",
         {{"save",file},{"before",file},{"player",file},{"observer",file}},{"save","player","observer"}));
+    result.push_back(description("quest_validate_save","Inspect persisted quest progression, inventory and optional restart equivalence",
+        {{"save",file},{"before",file},{"player",file},{"expectedState",{{"enum",{"not_started","in_progress","ready","completed"}}}}},
+        {"save","player"}));
     return result;
 }
 
@@ -147,6 +151,7 @@ public:
         }
         if (name == "validate_report") return report(args);
         if (name == "survival_validate_save") return validateSurvival(args);
+        if (name == "quest_validate_save") return validateQuest(args);
 #ifdef ENGINE_WITH_STUDIO
         if (name == "studio_inspect") {
             const auto doc=studio::load(scenePath(args));
@@ -454,6 +459,43 @@ private:
         }
 #endif
         return {{"replay", result}, {"assertions", input.assertions}, {"capture", frame}, {"state", state_}};
+    }
+
+    Json validateQuest(const Json& args) {
+        const auto save=Json::parse(read(resolve(args.at("save").get<std::string>())));
+        const auto player=args.at("player").get<std::string>();
+        const auto& quest=save.at("quest");
+        const auto& progress=quest.at("players").at(player);
+        const auto& inventory=save.at("players").at(player).at("inventory");
+        const auto& defeated=progress.at("defeated");
+        const auto& targets=quest.at("targets");
+        std::set<std::string> seen;
+        bool unique=defeated.is_array();
+        for(const auto& value:defeated) {
+            const auto id=value.get<std::string>();
+            unique=unique && targets.contains(id) && seen.insert(id).second;
+        }
+        const auto status=progress.at("quest_state").get<std::string>();
+        const bool rewarded=progress.at("rewardTaken").get<bool>();
+        const bool issued=progress.at("keyDelivered").get<bool>();
+        const bool all=!targets.empty() && seen.size()==targets.size();
+        Json checks={{"expectedState",status==args.value("expectedState",std::string("completed"))},
+                      {"uniqueTargets",unique},
+                      {"keyMatchesProgress",inventory.value("quest_key",0)==(issued?1:0)},
+                      {"rewardMatchesProgress",inventory.value("quest_reward",0)==(rewarded?1:0)},
+                      {"stateMatchesTargets",
+                       (status=="not_started" && seen.empty() && !issued && !rewarded) ||
+                       (status=="in_progress" && !all && !issued && !rewarded) ||
+                       (status=="ready" && all && !rewarded) ||
+                       (status=="completed" && all && issued && rewarded && quest.at("gate").at("open")==true)}};
+        if(args.contains("before")) {
+            const auto before=Json::parse(read(resolve(args.at("before").get<std::string>())));
+            checks["restartPreserved"]=before==save;
+        }
+        bool ok=true;
+        for(const auto& check:checks) ok=ok && check==true;
+        return {{"ok",ok},{"checks",checks},{"npc",{{"quest_state",status},{"position",quest.at("npc").at("position")}}},
+                {"progress",progress},{"inventory",inventory},{"gate",quest.at("gate")},{"revision",save.at("revision")}};
     }
 
     Json validateSurvival(const Json& args) {
