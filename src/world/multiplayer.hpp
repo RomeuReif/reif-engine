@@ -29,6 +29,8 @@ public:
     Json fortify();
     Json quest(const std::string& target);
     Json questNearby();
+    Json studioUse(const std::string& target);
+    Json studioUseNearby();
     const Json& snapshot() const { return snapshot_; }
     const std::vector<ReplicaObject>& objects() const { return objects_; }
     const std::string& player() const { return player_; }

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "player": "alice",
+  "observer": "bob",
+  "gateApproach": [-1.92,-1.22],
+  "guardApproach": [-1.88,-2.72],
+  "dropDelayTicks": 60,
+  "expectedEvents": ["item_collected","door_opened","npc_defeated","item_collected","mission_completed"]
+}

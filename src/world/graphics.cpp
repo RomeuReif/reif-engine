@@ -76,6 +76,7 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         }
     }
 
+    auto replicated=Json::array();
     for(const auto entity:ecs.entities()) {
         const auto& visual=ecs.renderables.at(entity);
         if(visual.sceneIndex<=-2) continue;
@@ -95,6 +96,15 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
             scene.meshes.push_back(std::move(mesh));
             scene.entities.push_back({ecs.id(entity),ecs.label(entity),"@rigid_box",
                                       {position.x,position.y-ground,position.z},{},1.f});
+        } else if(visual.replicatedAngles) {
+            auto& item=scene.entities.at(visual.sceneIndex);
+            item.position={position.x,position.y-ground,position.z};
+            item.rotation=*visual.replicatedAngles;
+            if(visual.visible) replicated.push_back("studio/"+ecs.id(entity));
+            else {
+                scene.meshes.at(visual.sceneIndex).faces.clear();
+                item.lightPower=0;
+            }
         } else if(world.stream()) {
             scene.entities[visual.sceneIndex].position={position.x,position.y-ground,position.z};
         }
@@ -106,7 +116,6 @@ Json renderFrame(const World& world,const fs::path& output,const std::string& ba
         scene.meshes.push_back(std::move(mesh));
         scene.entities.push_back({"@effect","Scene effect","@effect",{0,-scene.terrain.height(0,0),0},{},1.f});
     }
-    auto replicated=Json::array();
     if(replicas) {
         for(const auto& object:*replicas) {
             auto mesh=object.avatar?*object.avatar:boxMesh(object.halfExtents,object.color);

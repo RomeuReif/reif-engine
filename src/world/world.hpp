@@ -37,6 +37,8 @@ struct Body {
 struct Renderable {
     int sceneIndex = -1;
     studio::Color color{161,140,100};
+    bool visible=true;
+    std::optional<Vec> replicatedAngles;
 };
 
 // Identidade e componentes têm vida útil separada. A lista de IDs mantém a ordem do replay.
@@ -92,6 +94,7 @@ public:
 
     void step(Vec desiredVelocity);
     void replicateActor(const Transform& transform,float speed,float elapsed,bool visible);
+    void replicateObject(const std::string& id,std::optional<Vec> position,Vec angles,bool visible);
     bool actorVisible() const { return actorVisible_; }
     Entity spawn(const AuthoredBody& body);
     void destroy(Entity entity);

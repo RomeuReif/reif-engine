@@ -379,7 +379,9 @@ DrawList gather(const World& world,const Camera& camera,const std::vector<Replic
     result.add(world.effects().water(),{},1.f,.23f,.12f,camera,culling);
     for(const auto id:ecs.entities()) {
         if(id==world.player() && !world.actorVisible()) continue;
-        const int index=ecs.renderables.at(id).sceneIndex;
+        const auto& visual=ecs.renderables.at(id);
+        if(!visual.visible) continue;
+        const int index=visual.sceneIndex;
         const auto& transform=ecs.transforms.at(id);
         if(index<=-2) continue;
         if(index==-1) {
@@ -388,7 +390,10 @@ DrawList gather(const World& world,const Camera& camera,const std::vector<Replic
         } else {
             auto mesh=id==world.player()?scene.rig.mesh:scene.meshes[index];
             if(id==world.player()) mesh.vertices=world.characterVertices();
+            const auto prior=result.vertices.size();
             result.add(mesh,transform,scene.entities[index].scale,.76f,.02f,camera,culling);
+            if(culling && visual.replicatedAngles && prior!=result.vertices.size())
+                result.visibleNetwork.push_back("studio/"+ecs.id(id));
         }
     }
     if(replicas) {
@@ -585,7 +590,12 @@ void playGpu(World& world,MultiplayerClient* client) {
                 return;
             if(event.type==SDL_EVENT_KEY_DOWN && !event.key.repeat) {
                 if(client) {
-                    if(event.key.scancode==SDL_SCANCODE_E) status(client->collectNearby(),"CAIXA COLETADA");
+                    if(event.key.scancode==SDL_SCANCODE_E) {
+                        if(client->snapshot().contains("studio")) {
+                            const auto response=client->studioUseNearby();
+                            feedback=response.value("event",response.value("error",std::string{}));
+                        } else status(client->collectNearby(),"CAIXA COLETADA");
+                    }
                     if(event.key.scancode==SDL_SCANCODE_F) status(client->fortify(),"BASE FORTIFICADA");
                     if(event.key.scancode==SDL_SCANCODE_F3) debug=!debug;
                     if(event.key.scancode==SDL_SCANCODE_T && client->snapshot().contains("quest")) {
@@ -634,7 +644,7 @@ void playGpu(World& world,MultiplayerClient* client) {
                 const auto players=state.at("multiplayer").at("online").size();
                 auto title="Reif Multiplayer | "+client->player()+" | "+std::to_string(players)+
                     "/2 | suprimentos "+std::to_string(supply)+" | base "+std::to_string(base)+
-                    " | E coletar, F fortificar"+(feedback.empty()?"":" | "+feedback)+
+                    (state.contains("studio")?" | E interagir":" | E coletar, F fortificar")+(feedback.empty()?"":" | "+feedback)+
                     (debug?" | tick "+state.at("multiplayer").at("tick").dump():"");
                 if(state.contains("quest")) {
                     const auto& progress=state.at("quest").at("players").at(client->player());

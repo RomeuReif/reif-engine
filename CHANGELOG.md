@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.12.0 · Regras do Studio no servidor
+
+- Cena editada por MCP usa a mesma simulação de interações no playtest local e no servidor dedicado.
+- Dois clientes validam colisão, loot agendado, inventários e dois reinícios forçados.
+
 ## 1.11.0 · Sobrevivência e missão integradas
 
 - Quest persistente convive com necessidades, infectado, corpo, stash e respawn.

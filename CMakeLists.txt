@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.11.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.12.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -147,7 +147,7 @@ if(ENGINE_PHYSICS)
 endif()
 if(ENGINE_PHYSICS)
     add_library(reif_world STATIC src/world/project.cpp src/world/physics.cpp src/world/features.cpp
-        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/world/multiplayer.cpp src/studio/playtest.cpp)
+        src/world/replay.cpp src/world/animation.cpp src/world/environment.cpp src/world/multiplayer.cpp)
     target_compile_features(reif_world PUBLIC cxx_std_20)
     target_link_libraries(reif_world PUBLIC Jolt nlohmann_json::nlohmann_json)
     add_executable(world src/world/main.cpp)
@@ -199,13 +199,13 @@ if(ENGINE_PHYSICS AND BUILD_TESTING)
 endif()
 
 add_library(reif_net STATIC src/network/transport.cpp src/network/level.cpp
-    src/studio/project.cpp src/studio/geometry.cpp)
+    src/studio/project.cpp src/studio/geometry.cpp src/studio/playtest.cpp)
 target_compile_features(reif_net PUBLIC cxx_std_20)
 target_link_libraries(reif_net PUBLIC nlohmann_json::nlohmann_json)
 if(WIN32)
     target_link_libraries(reif_net PRIVATE ws2_32)
 endif()
-add_executable(reifnet src/network/server.cpp src/network/survival_loop.cpp src/network/quest.cpp)
+add_executable(reifnet src/network/server.cpp src/network/survival_loop.cpp src/network/quest.cpp src/network/studio_gameplay.cpp)
 target_link_libraries(reifnet PRIVATE reif_net)
 if(ENGINE_PHYSICS)
     target_link_libraries(reif_world PUBLIC reif_net)
@@ -341,4 +341,13 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival-quest.replay.json"
             "${CMAKE_CURRENT_BINARY_DIR}/survival-quest-evidence" "${multiplayer_backend}")
     set_tests_properties(world_survival_quest_death_respawn_and_restart PROPERTIES TIMEOUT 55)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME world_studio_rules_multiplayer_and_restart
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/network_studio_gameplay.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples"
+            "${CMAKE_CURRENT_BINARY_DIR}/studio-network-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_studio_rules_multiplayer_and_restart PROPERTIES TIMEOUT 50)
 endif()

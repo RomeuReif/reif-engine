@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "scene": "../outpost/scene.json",
+  "clock": {"hour": 14, "hoursPerSecond": 0},
+  "entities": [],
+  "multiplayer": {
+    "spawns": [[-5.65,-0.45],[-2.95,-0.45]],
+    "loot": [-4.3,-1.9],
+    "base": [-1.85,-2.25],
+    "respawnMs": 120000
+  },
+  "studioGameplay": true
+}

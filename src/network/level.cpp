@@ -39,6 +39,9 @@ Level::Level(const studio::fs::path& file) {
     const auto& rules = world.at("multiplayer");
     survival=world.value("survival",Json(nullptr));
     quest=world.value("quest",Json(nullptr));
+    studioGameplay=world.value("studioGameplay",false);
+    if(studioGameplay && (!quest.is_null() || !survival.is_null()))
+        throw std::runtime_error("Studio gameplay mode requires a dedicated sector without legacy quest or survival rules");
     if(!quest.is_null() && !quest.is_object()) throw std::runtime_error("quest must be an object");
     const auto& starts = rules.at("spawns");
     if (!starts.is_array() || starts.size() != spawns.size()) throw std::runtime_error("expected two spawn points");
@@ -68,7 +71,7 @@ Level::Level(const studio::fs::path& file) {
     for (const auto& collider : solids)
         geometry.push_back({vec(collider.center),vec(collider.half),vec(collider.axes.x),
                             vec(collider.axes.y),vec(collider.axes.z)});
-    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump() + (survival.is_null()?std::string{}:survival.dump()) + (quest.is_null()?std::string{}:quest.dump()));
+    fingerprint = checksum(scene.data.dump() + rules.dump() + geometry.dump() + (survival.is_null()?std::string{}:survival.dump()) + (quest.is_null()?std::string{}:quest.dump()) + (studioGameplay?"|studio-gameplay":""));
 }
 
 studio::Vec Level::point(const studio::Json& data) const {

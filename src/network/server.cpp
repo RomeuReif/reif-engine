@@ -2,6 +2,7 @@
 #include "level.hpp"
 #include "survival_loop.hpp"
 #include "quest.hpp"
+#include "studio_gameplay.hpp"
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -120,6 +121,7 @@ public:
         : path_(std::move(path)),lock_(path_),admin_(std::move(admin)) {
         if(world) {
             level_=std::make_unique<Level>(*world);
+            if(level_->studioGameplay) studio_=std::make_unique<reif::net::StudioGameplay>(*level_);
             if(!level_->quest.is_null()) quest_=std::make_unique<reif::net::Quest>(*level_);
             if(!level_->survival.is_null()) survival_=std::make_unique<SurvivalLoop>(*level_,level_->survival);
         }
@@ -142,6 +144,13 @@ public:
         if(!existing && survival_) survival_->seed(state_);
         if(quest_ && !existing) quest_->seed(state_);
         if(quest_) quest_->validate(state_);
+        if(studio_) {
+            if(existing) studio_->restore(state_.at("studioCheckpoint"));
+            else {
+                state_["studioCheckpoint"]=studio_->checkpoint();
+                state_["items"]=Json::object();
+            }
+        }
         if(!existing) save(path_,state_);
     }
 
@@ -152,6 +161,7 @@ public:
             nextTick_+=std::chrono::milliseconds(50);
             ++tick_;
             simulate(instant);
+            if(studio_ && !sessions_.empty()) { studio_->advance(); dirty_=true; }
             if(survival_) {
                 std::vector<std::string> active;
                 for(const auto& [token,session]:sessions_) active.push_back(session.name);
@@ -191,6 +201,8 @@ public:
             return {{"ok",true}};
         }
         if(level_ && op=="input") return input(session,request);
+        if(studio_ && op=="studio_use") return studioUse(session.name,identifier(request.at("target")));
+        if(studio_ && op=="build") return reply(false,"construction is unavailable in Studio mode");
         if(level_ && op=="build") return build(session.name,identifier(request.at("base")));
         if(survival_ && (op=="consume" || op=="stash" || op=="respawn")) {
             auto next=state_;
@@ -225,8 +237,29 @@ private:
             }
             state["multiplayer"]={{"tick",tick_},{"online",online}};
         }
+        if(studio_) {
+            state.erase("studioCheckpoint");
+            state["studio"]=studio_->snapshot();
+        }
         Json result={{"ok",ok},{"state",std::move(state)}};
         if(!ok) result["error"]=error;
+        return result;
+    }
+
+    Json studioUse(const std::string& player,const std::string& target) {
+        if(state_.at("players").at(player).at("health")==0) return reply(false,"player is dead");
+        const auto checkpoint=studio_->checkpoint();
+        auto next=state_;
+        const auto event=studio_->interact(next.at("players"),player,target);
+        const bool changed=event=="door_opened" || event=="door_closed" || event=="supply_collected" ||
+            event=="item_collected" || event=="container_opened" || event=="mission_completed" ||
+            event=="npc_hit" || event=="npc_defeated" || event=="hazard_extinguished";
+        if(changed) {
+            try { commit(std::move(next)); }
+            catch(...) { studio_->restore(checkpoint); throw; }
+        }
+        auto result=changed?reply():reply(false,event);
+        result["event"]=event;
         return result;
     }
 
@@ -294,7 +327,8 @@ private:
             if(actor.at("health")==0 || instant>=session.inputUntil ||
                studio::dot(session.axes,session.axes)<1e-6f) continue;
             const auto old=level_->point(actor.at("position"));
-            const auto next=level_->move(old,session.axes*(session.sprint?.25f:.15f),baseLevel(),gateClosed());
+            const auto delta=session.axes*(session.sprint?.25f:.15f);
+            const auto next=studio_?studio_->move(old,delta):level_->move(old,delta,baseLevel(),gateClosed());
             const auto yaw=std::atan2(session.axes.x,session.axes.z)*57.2957795f;
             if(next.x!=old.x || next.z!=old.z) {
                 actor["position"]=coordinates(next);
@@ -351,6 +385,7 @@ private:
     }
 
     void commit(Json next) {
+        if(studio_) next["studioCheckpoint"]=studio_->checkpoint();
         next["revision"]=state_.at("revision").get<std::uint64_t>()+1;
         save(path_,next);
         state_=std::move(next);
@@ -406,6 +441,7 @@ private:
     std::unique_ptr<Level> level_;
     std::unique_ptr<SurvivalLoop> survival_;
     std::unique_ptr<reif::net::Quest> quest_;
+    std::unique_ptr<reif::net::StudioGameplay> studio_;
     Clock::time_point nextTick_=Clock::now(), nextCheckpoint_=Clock::now();
     std::uint64_t tick_=0;
     bool dirty_=false;

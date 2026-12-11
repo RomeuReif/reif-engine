@@ -93,6 +93,7 @@ struct Collider { Vec center, half; Rotation axes; int entity; };
 Vec colliderCorner(const Collider& box,int corner);
 float cameraClearance(Vec focus, Vec desired, const std::vector<Collider>& colliders,int ignore=-1);
 std::vector<Collider> buildColliders(const Scene& scene);
+bool colliderOccupiesCharacter(const Collider& box,Vec foot);
 Vec moveCharacter(const Terrain& terrain, const std::vector<Collider>& colliders,
                   Vec local, Vec displacement, float radius=.26f, float height=1.72f);
 class PlaySession {
@@ -101,7 +102,10 @@ public:
     void restore(Scene& scene) const;
     int nearby(const Scene& scene) const;
     std::string interact(Scene& scene,const std::string& target={});
+    std::string interact(Scene& scene,const std::string& target,Json& inventory);
     Json state(const Scene& scene) const;
+    Json checkpoint(const Scene& scene) const;
+    void restoreCheckpoint(Scene& scene,const Json& checkpoint);
     bool advance(Scene& scene,int ticks);
     static constexpr int tickRate=60;
     bool visible(int index) const;

@@ -99,6 +99,24 @@ Json MultiplayerClient::questNearby() {
     return quest(target);
 }
 
+Json MultiplayerClient::studioUse(const std::string& target) {
+    return send({{"op","studio_use"},{"target",target}});
+}
+
+Json MultiplayerClient::studioUseNearby() {
+    const auto own=level_.point(snapshot_.at("players").at(player_).at("position"));
+    std::string target;
+    float closest=1.85f;
+    for(const auto& [id,row]:snapshot_.at("studio").at("objects").items()) {
+        if(!row.at("visible").get<bool>() || row.value("alive",true)==false || row.at("position").is_null()) continue;
+        const auto point=readVec(row.at("position"),1700);
+        const auto distance=std::hypot(point.x-own.x,point.z-own.z);
+        if(distance<closest) { closest=distance; target=id; }
+    }
+    if(target.empty()) return {{"ok",false},{"error","Sem objeto de interacao por perto"}};
+    return studioUse(target);
+}
+
 void MultiplayerClient::present(const Json& state) {
     const auto& network=state.at("multiplayer");
     const auto& online=network.at("online");
@@ -182,6 +200,14 @@ void MultiplayerClient::present(const Json& state) {
             objects_.push_back({"quest/reward",{reward+Vec{0,.24f,0},{}},{},{.30f,.24f,.24f},{204,159,38}});
         }
     }
+    if(state.contains("studio")) {
+        for(const auto& [id,row]:state.at("studio").at("objects").items()) {
+            const auto& point=row.at("position");
+            const auto position=point.is_null()?std::nullopt:std::optional<Vec>(readVec(point,1700));
+            world_.replicateObject(id,position,readVec(row.at("rotation"),360),row.at("visible").get<bool>());
+        }
+        return;
+    }
     const auto& camp=state.at("bases").at("camp");
     const auto point=level_.point(camp.at("position"));
     const bool done=camp.at("level")!=0;
@@ -210,6 +236,7 @@ void multiplayerReplay(World& world,MultiplayerClient& client) {
             else if(op=="respawn") line(client.respawn());
             else if(op=="build") line(client.fortify());
             else if(op=="quest") line(client.quest(step.at("target").get<std::string>()));
+            else if(op=="studio_use") line(client.studioUse(step.at("target").get<std::string>()));
             else if(op=="input") {
                 const auto& axes=step.at("axes");
                 if(!axes.is_array() || axes.size()!=2) throw std::runtime_error("expected input axes [x,z]");

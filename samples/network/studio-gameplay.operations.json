@@ -1,0 +1,11 @@
+[
+  {"op":"add","id":"service_key","label":"Chave de servico","asset":"luz.obj","position":[-5.45,0,-0.85],"scale":0.6},
+  {"op":"transform","entity":"service_key","interaction":"item","rules":{"grantsItem":"service_key"}},
+  {"op":"duplicate","entity":"door","id":"service_gate","label":"Portao de servico","position":[-2.5,0,-2.2]},
+  {"op":"transform","entity":"service_gate","rules":{"requiresItem":"service_key"}},
+  {"op":"add","id":"guard","label":"Infectado","asset":"infectado.obj","position":[-1.45,0,-3.15]},
+  {"op":"transform","entity":"guard","interaction":"npc","npc":{"hitPoints":1}},
+  {"op":"add","id":"field_drop","label":"Suprimentos de campo","asset":"suprimentos.obj","position":[-1.45,0,-3.15],"scale":0.75},
+  {"op":"transform","entity":"field_drop","interaction":"item","rules":{"grantsItem":"field_supply"},"spawn":{"afterDeath":"guard","delayTicks":60}},
+  {"op":"transform","entity":"radio","rules":{"requiresEntity":"service_gate","requiresItem":"field_supply"}}
+]

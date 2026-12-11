@@ -100,7 +100,19 @@ int PlaySession::nearby(const Scene& scene) const {
     return result;
 }
 
+bool colliderOccupiesCharacter(const Collider& box,Vec foot) {
+    const auto p=foot-box.center;
+    const float dx=std::max(0.f,std::abs(dot(p,box.axes.x))-box.half.x);
+    const float dz=std::max(0.f,std::abs(dot(p,box.axes.z))-box.half.z);
+    return foot.y+1.72f>box.center.y-box.half.y && foot.y+.14f<box.center.y+box.half.y &&
+        std::hypot(dx,dz)<.26f;
+}
+
 std::string PlaySession::interact(Scene& scene,const std::string& target) {
+    return interact(scene,target,inventory_);
+}
+
+std::string PlaySession::interact(Scene& scene,const std::string& target,Json& inventory) {
     int id=-1;
     if(target.empty()) id=nearby(scene);
     else {
@@ -116,7 +128,7 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
     if((kind==Interaction::radio && opened_[id]) || (kind==Interaction::container && opened_[id]))
         return kind==Interaction::radio?"mission_already_completed":"container_already_open";
     if(!(kind==Interaction::door && opened_[id])) {
-        if(!rules.requiresItem.empty() && inventory_.value(rules.requiresItem,0)==0)
+        if(!rules.requiresItem.empty() && inventory.value(rules.requiresItem,0)==0)
             return "requires_item";
         if(!rules.requiresEntity.empty()) {
             const auto dependency=std::ranges::find(scene.entities,rules.requiresEntity,&Entity::id);
@@ -125,7 +137,7 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
         }
     }
     const auto consume=[&] {
-        if(rules.consumeRequiredItem) inventory_[rules.requiresItem]=inventory_.at(rules.requiresItem).get<int>()-1;
+        if(rules.consumeRequiredItem) inventory[rules.requiresItem]=inventory.at(rules.requiresItem).get<int>()-1;
     };
     switch(e.interaction) {
         case Interaction::door: {
@@ -135,15 +147,9 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
             auto updated=buildColliders(scene);
             // Se a pose final ocupar o personagem, mantém a porta na posição anterior.
             const auto foot=scene.worldPoint(scene.actor,{});
-            bool obstructed=false;
-            for(const auto& box:updated) if(box.entity==id) {
-                const auto p=foot-box.center;
-                const float dx=std::max(0.f,std::abs(dot(p,box.axes.x))-box.half.x);
-                const float dz=std::max(0.f,std::abs(dot(p,box.axes.z))-box.half.z);
-                if(foot.y+1.72f>box.center.y-box.half.y && foot.y+.14f<box.center.y+box.half.y &&
-                   std::hypot(dx,dz)<.26f) obstructed=true;
-            }
-            if(obstructed) {
+            if(std::ranges::any_of(updated,[&](const Collider& box) {
+                return box.entity==id && colliderOccupiesCharacter(box,foot);
+            })) {
                 e.rotation.y=std::remainder(authored_[id].rotation.y+(open?0.f:e.swing),360.f);
                 return "door_obstructed";
             }
@@ -167,7 +173,7 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
         case Interaction::item:
         case Interaction::container:
             consume();
-            inventory_[rules.grantsItem]=inventory_.value(rules.grantsItem,0)+1;
+            inventory[rules.grantsItem]=inventory.value(rules.grantsItem,0)+1;
             if(kind==Interaction::item) collected_[id]=true;
             else opened_[id]=true;
             return kind==Interaction::item?"item_collected":"container_opened";
@@ -221,6 +227,71 @@ Json PlaySession::state(const Scene& scene) const {
     const auto position=scene.worldPoint(scene.actor,{});
     return {{"tick",tick_},{"player",{{"inventory",inventory_},{"position",{position.x,position.y,position.z}}}},
             {"objects",objects},{"complete",complete_}};
+}
+
+Json PlaySession::checkpoint(const Scene& scene) const {
+    auto objects=Json::object();
+    const auto vec=[](Vec v){return Json::array({v.x,v.y,v.z});};
+    for(std::size_t i=0;i<scene.entities.size();++i) {
+        const auto& e=scene.entities[i];
+        if(e.interaction==Interaction::none) continue;
+        auto& item=objects[e.id];
+        item={{"opened",opened_[i]},{"collected",collected_[i]},
+              {"position",vec(e.position)},{"rotation",vec(e.rotation)}};
+        if(e.npc) item["npc"]={{"health",npcs_[i].health},{"waypoint",npcs_[i].waypoint},{"deathTick",npcs_[i].deathTick}};
+        if(e.drop) item["spawnTick"]=drops_[i].spawnTick;
+    }
+    return {{"schemaVersion",1},{"tick",tick_},{"complete",complete_},{"supplies",supplies_},{"objects",objects}};
+}
+
+void PlaySession::restoreCheckpoint(Scene& scene,const Json& save) {
+    if(save.at("schemaVersion")!=1) throw std::runtime_error("unsupported Studio checkpoint schema");
+    const auto tick=save.at("tick").get<std::int64_t>();
+    const auto supplies=save.at("supplies").get<int>();
+    if(tick<0 || tick>1'000'000'000'000LL || supplies<0 || supplies>int(authored_.size()))
+        throw std::runtime_error("invalid Studio checkpoint counters");
+    const auto vec=[](const Json& row,float limit) {
+        if(!row.is_array() || row.size()!=3) throw std::runtime_error("invalid Studio checkpoint vector");
+        const auto v=row.get<std::array<float,3>>();
+        for(float value:v) if(!std::isfinite(value) || std::abs(value)>limit)
+            throw std::runtime_error("Studio checkpoint vector out of range");
+        return Vec{v[0],v[1],v[2]};
+    };
+    restore(scene);
+    tick_=tick;
+    supplies_=supplies;
+    complete_=save.at("complete").get<bool>();
+    const auto& objects=save.at("objects");
+    for(std::size_t i=0;i<authored_.size();++i) {
+        auto& e=scene.entities[i];
+        if(e.interaction==Interaction::none) continue;
+        const auto& item=objects.at(e.id);
+        opened_[i]=item.at("opened").get<bool>();
+        collected_[i]=item.at("collected").get<bool>();
+        e.position=vec(item.at("position"),1600);
+        e.rotation=vec(item.at("rotation"),360);
+        if(e.interaction==Interaction::hazard && opened_[i]) {
+            e.solid=false;
+            e.lightRadius=0;
+        }
+        if(e.npc) {
+            const auto& npc=item.at("npc");
+            auto state=NpcState{npc.at("health").get<int>(),npc.at("waypoint").get<std::size_t>(),
+                                npc.at("deathTick").get<std::int64_t>()};
+            if(state.health<0 || state.health>e.npc->hitPoints ||
+               state.waypoint>=std::max<std::size_t>(1,e.npc->patrol.size()) ||
+               state.deathTick < -1 || state.deathTick>tick_ ||
+               (state.health==0)!=(state.deathTick>=0))
+                throw std::runtime_error("invalid Studio NPC checkpoint");
+            npcs_[i]=state;
+        }
+        if(e.drop) {
+            const auto spawn=item.at("spawnTick").get<std::int64_t>();
+            if(spawn < -1 || spawn>tick_) throw std::runtime_error("invalid Studio drop checkpoint");
+            drops_[i].spawnTick=spawn;
+        }
+    }
+    colliders_=buildColliders(scene);
 }
 
 bool PlaySession::motion(Scene& scene,Vec displacement,bool crouching) const {

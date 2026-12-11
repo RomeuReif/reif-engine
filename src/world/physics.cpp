@@ -345,6 +345,16 @@ void World::emitDust(int count) {
     particles_.emit(registry_.transforms.at(player_).position,count);
 }
 
+void World::replicateObject(const std::string& id,std::optional<Vec> position,Vec angles,bool visible) {
+    const auto key=registry_.find(id);
+    auto& renderable=registry_.renderables.at(key);
+    auto& transform=registry_.transforms.at(key);
+    renderable.visible=visible;
+    renderable.replicatedAngles=angles;
+    if(position) transform.position=*position;
+    transform.rotation=studio::euler(angles);
+}
+
 void World::replicateActor(const Transform& transform,float speed,float elapsed,bool visible) {
     actorVisible_=visible;
     registry_.transforms.at(player_)=transform;

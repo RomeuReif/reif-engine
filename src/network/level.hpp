@@ -15,6 +15,7 @@ struct Level {
     studio::Document scene;
     std::string fingerprint;
     studio::Json survival, quest;
+    bool studioGameplay=false;
     std::array<studio::Vec, 2> spawns;
     studio::Vec loot, base;
     int respawnMs;

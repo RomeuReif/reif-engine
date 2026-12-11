@@ -122,6 +122,8 @@ Json tools() {
         {{"save",file},{"before",file},{"player",file},{"expectedLife",{{"type","integer"},{"minimum",2}}},
          {"expectedState",{{"enum",{"not_started","in_progress","ready","completed"}}}}},
         {"save","player"}));
+    result.push_back(description("studio_validate_save","Check persisted Studio multiplayer state by JSON Pointer, with optional restart comparison",
+        {{"save",file},{"before",file},{"checks",{{"type","array"},{"minItems",1},{"maxItems",32}}}},{"save","checks"}));
     return result;
 }
 
@@ -153,6 +155,7 @@ public:
         if (name == "validate_report") return report(args);
         if (name == "survival_validate_save") return validateSurvival(args);
         if (name == "quest_validate_save") return validateQuest(args);
+        if (name == "studio_validate_save") return validateStudioSave(args);
 #ifdef ENGINE_WITH_STUDIO
         if (name == "studio_inspect") {
             const auto doc=studio::load(scenePath(args));
@@ -460,6 +463,33 @@ private:
         }
 #endif
         return {{"replay", result}, {"assertions", input.assertions}, {"capture", frame}, {"state", state_}};
+    }
+
+    Json validateStudioSave(const Json& args) {
+        const auto save=Json::parse(read(resolve(args.at("save").get<std::string>())));
+        if(!save.contains("studioCheckpoint")) throw std::runtime_error("save does not contain Studio gameplay");
+        const auto& checks=args.at("checks");
+        if(!checks.is_array() || checks.empty() || checks.size()>32)
+            throw std::runtime_error("save validation needs 1 to 32 checks");
+        auto results=Json::array();
+        bool passed=true;
+        for(const auto& check:checks) {
+            const auto path=check.at("path").get<std::string>();
+            if(path.empty() || path.size()>400) throw std::runtime_error("invalid validation path");
+            const auto pointer=Json::json_pointer(path);
+            const auto exists=save.contains(pointer);
+            const auto actual=exists?save.at(pointer):Json(nullptr);
+            const bool ok=exists && actual==check.at("equals");
+            passed=passed && ok;
+            results.push_back({{"path",path},{"expected",check.at("equals")},{"actual",actual},{"ok",ok}});
+        }
+        Json restart=nullptr;
+        if(args.contains("before")) {
+            const auto before=Json::parse(read(resolve(args.at("before").get<std::string>())));
+            restart=before==save;
+            passed=passed && restart==true;
+        }
+        return {{"ok",passed},{"checks",results},{"restartPreserved",restart},{"revision",save.at("revision")}};
     }
 
     Json validateQuest(const Json& args) {
