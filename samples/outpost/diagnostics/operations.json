@@ -1,0 +1,6 @@
+[
+  {"op":"add","id":"diagnostic_wall","label":"Parede de teste","asset":"porta.obj","position":[-3.7,0,-0.45]},
+  {"op":"transform","entity":"diagnostic_wall","solid":true,"collisionBoxes":[{"min":[-0.1,0,-0.28],"max":[0.1,2,0.28]}]},
+  {"op":"add","id":"blocked_item","label":"Item atrás da parede","asset":"suprimentos.obj","position":[-3.0,0,-0.45]},
+  {"op":"transform","entity":"blocked_item","interaction":"item","rules":{"grantsItem":"blocked_supply"}}
+]

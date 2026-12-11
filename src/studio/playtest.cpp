@@ -77,26 +77,92 @@ bool PlaySession::advance(Scene& scene,int ticks) {
     return changed;
 }
 
-bool PlaySession::inReach(const Scene& scene,int index) const {
+PlaySession::Access PlaySession::inspectAccess(const Scene& scene,int index) const {
     const auto& e=scene.entities[index];
-    if(e.interaction==Interaction::none || !visible(index) || (e.npc && npcs_[index].health==0)) return false;
+    if(e.interaction==Interaction::none) return {"no_interaction"};
+    if(e.npc && npcs_[index].health==0) return {"npc_defeated"};
+    if(collected_[index]) return {"already_collected"};
+    if(!visible(index)) return {npcs_[e.drop->source].deathTick<0?"drop_pending":"drop_scheduled"};
     const auto eye=scene.worldPoint(scene.actor,{0,1.15f,0});
     const auto object=scene.worldPoint(index,{e.interaction==Interaction::door?.57f:0.f,.92f,0});
-    return std::hypot(object.x-eye.x,object.z-eye.z)<1.85f &&
-        std::abs(object.y-eye.y)<=1.5f && cameraClearance(eye,object,colliders_,index)>=.89f;
+    const auto distance=std::hypot(object.x-eye.x,object.z-eye.z);
+    if(distance>=1.85f || std::abs(object.y-eye.y)>1.5f) return {"out_of_reach",distance};
+    const auto clearance=cameraClearance(eye,object,colliders_,index);
+    if(clearance<.89f) return {"occluded",distance,clearance};
+    return {nullptr,distance,clearance};
 }
 
 int PlaySession::nearby(const Scene& scene) const {
     int result=-1;
     float best=1.85f;
-    const auto eye=scene.worldPoint(scene.actor,{0,1.15f,0});
     for(int i=0;i<int(scene.entities.size());++i) {
-        if(!inReach(scene,i)) continue;
-        const auto& e=scene.entities[i];
-        const auto object=scene.worldPoint(i,{e.interaction==Interaction::door?.57f:0.f,.92f,0});
-        const auto distance=std::hypot(object.x-eye.x,object.z-eye.z);
-        if(distance<best) { best=distance; result=i; }
+        const auto access=inspectAccess(scene,i);
+        if(!access.denial && *access.distance<best) {
+            best=*access.distance;
+            result=i;
+        }
     }
+    return result;
+}
+
+int PlaySession::select(const Scene& scene,const std::string& target) const {
+    if(target.empty()) return nearby(scene);
+    const auto entity=std::ranges::find(scene.entities,target,&Entity::id);
+    return entity==scene.entities.end()?-1:int(entity-scene.entities.begin());
+}
+
+const char* PlaySession::ruleDenial(const Scene& scene,int id,const Json& inventory) const {
+    const auto& e=scene.entities[id];
+    const auto role=e.interaction;
+    const auto& rules=e.rules;
+    if(role==Interaction::radio && opened_[id]) return "mission_already_completed";
+    if(role==Interaction::container && opened_[id]) return "container_already_open";
+    if(role==Interaction::door && opened_[id]) return nullptr;
+    if(!rules.requiresItem.empty() && inventory.value(rules.requiresItem,0)==0) return "requires_item";
+    if(!rules.requiresEntity.empty()) {
+        const auto dependency=std::ranges::find(scene.entities,rules.requiresEntity,&Entity::id);
+        if(dependency==scene.entities.end() || !opened_[dependency-scene.entities.begin()])
+            return "requires_entity";
+    }
+    if(role==Interaction::radio && rules.requiresItem.empty() && rules.requiresEntity.empty()) {
+        if(complete_) return "mission_already_completed";
+        if(!supplies_) return "radio_needs_supply";
+    }
+    return nullptr;
+}
+
+Json PlaySession::explain(const Scene& scene,const std::string& target) const {
+    return explain(scene,target,inventory_);
+}
+
+Json PlaySession::explain(const Scene& scene,const std::string& target,const Json& inventory) const {
+    const auto id=select(scene,target);
+    Json result={{"tick",tick_},{"target",target},{"available",false}};
+    if(id<0) {
+        result["reason"]=target.empty()?"nothing_nearby":"unknown_target";
+        return result;
+    }
+    const auto& e=scene.entities[id];
+    const auto access=inspectAccess(scene,id);
+    const auto denial=access.denial?access.denial:ruleDenial(scene,id,inventory);
+    result.update({{"target",e.id},{"available",denial==nullptr},{"reason",denial?denial:"ready"},
+                   {"distance",access.distance?Json(*access.distance):Json(nullptr)},
+                   {"clearance",access.clearance?Json(*access.clearance):Json(nullptr)}});
+    Json requirements=Json::object();
+    if(!e.rules.requiresItem.empty())
+        requirements["item"]={{"id",e.rules.requiresItem},{"owned",inventory.value(e.rules.requiresItem,0)}};
+    if(!e.rules.requiresEntity.empty()) {
+        const auto dependency=std::ranges::find(scene.entities,e.rules.requiresEntity,&Entity::id);
+        requirements["entity"]={{"id",e.rules.requiresEntity},
+            {"satisfied",dependency!=scene.entities.end() && opened_[dependency-scene.entities.begin()]}};
+    }
+    if(e.drop) {
+        const auto death=npcs_[e.drop->source].deathTick;
+        requirements["spawn"]={{"afterDeath",e.drop->afterDeath},
+            {"dueTick",death<0?Json(nullptr):Json(death+e.drop->delayTicks)}};
+    }
+    result["requirements"]=std::move(requirements);
+    if(auto object=objectState(scene,id); !object.is_null()) result["object"]=std::move(object);
     return result;
 }
 
@@ -113,29 +179,12 @@ std::string PlaySession::interact(Scene& scene,const std::string& target) {
 }
 
 std::string PlaySession::interact(Scene& scene,const std::string& target,Json& inventory) {
-    int id=-1;
-    if(target.empty()) id=nearby(scene);
-    else {
-        const auto it=std::ranges::find(scene.entities,target,&Entity::id);
-        if(it==scene.entities.end() || !inReach(scene,int(it-scene.entities.begin())))
-            return "target_unavailable";
-        id=int(it-scene.entities.begin());
-    }
-    if(id<0) return "nothing_nearby";
+    const int id=select(scene,target);
+    if(id<0 || inspectAccess(scene,id).denial) return target.empty()?"nothing_nearby":"target_unavailable";
     auto& e=scene.entities[id];
     const auto kind=e.interaction;
     const auto& rules=e.rules;
-    if((kind==Interaction::radio && opened_[id]) || (kind==Interaction::container && opened_[id]))
-        return kind==Interaction::radio?"mission_already_completed":"container_already_open";
-    if(!(kind==Interaction::door && opened_[id])) {
-        if(!rules.requiresItem.empty() && inventory.value(rules.requiresItem,0)==0)
-            return "requires_item";
-        if(!rules.requiresEntity.empty()) {
-            const auto dependency=std::ranges::find(scene.entities,rules.requiresEntity,&Entity::id);
-            if(dependency==scene.entities.end() || !opened_[dependency-scene.entities.begin()])
-                return "requires_entity";
-        }
-    }
+    if(const auto denial=ruleDenial(scene,id,inventory)) return denial;
     const auto consume=[&] {
         if(rules.consumeRequiredItem) inventory[rules.requiresItem]=inventory.at(rules.requiresItem).get<int>()-1;
     };
@@ -162,9 +211,6 @@ std::string PlaySession::interact(Scene& scene,const std::string& target,Json& i
             ++supplies_;
             return "supply_collected";
         case Interaction::radio: {
-            const bool authored=!rules.requiresItem.empty() || !rules.requiresEntity.empty();
-            if(!authored && complete_) return "mission_already_completed";
-            if(!authored && !supplies_) return "radio_needs_supply";
             consume();
             opened_[id]=true;
             complete_=true;
@@ -189,40 +235,46 @@ std::string PlaySession::interact(Scene& scene,const std::string& target,Json& i
     }
 }
 
+Json PlaySession::objectState(const Scene& scene,std::size_t i) const {
+    Json object;
+    const auto& e=scene.entities[i];
+    const char* status=nullptr;
+    switch(e.interaction) {
+        case Interaction::door:
+        case Interaction::container: status=opened_[i]?"open":"closed"; break;
+        case Interaction::radio: status=opened_[i]?"complete":"waiting"; break;
+        case Interaction::hazard: status=opened_[i]?"extinguished":"active"; break;
+        case Interaction::item:
+        case Interaction::supply: status=collected_[i]?"collected":"available"; break;
+        default: break;
+    }
+    if(status) object={{"state",status},{"solid",e.solid}};
+    if(e.npc || e.drop) {
+        const auto p=scene.worldPoint(int(i),{});
+        const Json pos={p.x,p.y,p.z};
+        if(e.npc) {
+            const auto& npc=npcs_[i];
+            object={{"state",npc.health>0?"alive":"defeated"},{"alive",npc.health>0},
+                    {"health",npc.health},{"position",pos},{"waypoint",npc.waypoint},
+                    {"deathTick",npc.deathTick>=0?Json(npc.deathTick):Json(nullptr)}};
+        } else {
+            const auto spawn=drops_[i].spawnTick;
+            const auto death=npcs_[e.drop->source].deathTick;
+            object["exists"]=spawn>=0;
+            object["visible"]=visible(int(i));
+            object["position"]=spawn>=0?pos:Json(nullptr);
+            object["spawnTick"]=spawn>=0?Json(spawn):Json(nullptr);
+            if(spawn<0) object["state"]=death>=0?"scheduled":"pending";
+        }
+    }
+    return object;
+}
+
 Json PlaySession::state(const Scene& scene) const {
     auto objects=Json::object();
     for(std::size_t i=0;i<scene.entities.size();++i) {
-        const auto& e=scene.entities[i];
-        const char* status=nullptr;
-        switch(e.interaction) {
-            case Interaction::door:
-            case Interaction::container: status=opened_[i]?"open":"closed"; break;
-            case Interaction::radio: status=opened_[i]?"complete":"waiting"; break;
-            case Interaction::hazard: status=opened_[i]?"extinguished":"active"; break;
-            case Interaction::item:
-            case Interaction::supply: status=collected_[i]?"collected":"available"; break;
-            default: break;
-        }
-        if(status) objects[e.id]={{"state",status},{"solid",e.solid}};
-        if(e.npc || e.drop) {
-            const auto p=scene.worldPoint(int(i),{});
-            const Json pos={p.x,p.y,p.z};
-            auto& object=objects[e.id];
-            if(e.npc) {
-                const auto& npc=npcs_[i];
-                object={{"state",npc.health>0?"alive":"defeated"},{"alive",npc.health>0},
-                        {"health",npc.health},{"position",pos},{"waypoint",npc.waypoint},
-                        {"deathTick",npc.deathTick>=0?Json(npc.deathTick):Json(nullptr)}};
-            } else {
-                const auto spawn=drops_[i].spawnTick;
-                const auto death=npcs_[e.drop->source].deathTick;
-                object["exists"]=spawn>=0;
-                object["visible"]=visible(int(i));
-                object["position"]=spawn>=0?pos:Json(nullptr);
-                object["spawnTick"]=spawn>=0?Json(spawn):Json(nullptr);
-                if(spawn<0) object["state"]=death>=0?"scheduled":"pending";
-            }
-        }
+        if(auto object=objectState(scene,i); !object.is_null())
+            objects[scene.entities[i].id]=std::move(object);
     }
     const auto position=scene.worldPoint(scene.actor,{});
     return {{"tick",tick_},{"player",{{"inventory",inventory_},{"position",{position.x,position.y,position.z}}}},
@@ -305,7 +357,10 @@ bool PlaySession::motion(Scene& scene,Vec displacement,bool crouching) const {
 Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
     std::ifstream input(path);
     if(!input) throw std::runtime_error("cannot open playtest script");
-    const auto commands=Json::parse(input);
+    return playMoves(scene,play,Json::parse(input));
+}
+
+Json playMoves(Scene& scene,PlaySession& play,const Json& commands) {
     if(!commands.is_array() || commands.empty() || commands.size()>256)
         throw std::runtime_error("playtest script needs between 1 and 256 steps");
     auto steps=Json::array();
@@ -325,7 +380,17 @@ Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
             const auto yaw=step.at("yaw").get<float>();
             if(!std::isfinite(yaw) || std::abs(yaw)>180) throw std::runtime_error("invalid playtest yaw");
             scene.entities[scene.actor].rotation.y=yaw;
-        } else if(op=="use") result["event"]=play.interact(scene,step.value("target",std::string{}));
+        } else if(op=="use") {
+            const auto target=step.value("target",std::string{});
+            result["diagnostic"]=play.explain(scene,target);
+            result["event"]=play.interact(scene,target);
+            if(result["event"]=="door_obstructed") {
+                result["diagnostic"]["reason"]="door_obstructed";
+                result["diagnostic"]["available"]=false;
+            }
+        } else if(op=="inspect") {
+            result["diagnostic"]=play.explain(scene,step.at("target").get<std::string>());
+        }
         else if(op=="wait") {
             const auto& count=step.at("ticks");
             if(!count.is_number_integer() || count<1 || count>7200-play.tick())
@@ -356,6 +421,13 @@ Json playMoves(Scene& scene,PlaySession& play,const fs::path& path) {
         };
         check("expectEvent","event");
         check("expectBlocked","blocked");
+        if(step.contains("expectReason")) {
+            const auto observed=result.value("diagnostic",Json::object()).value("reason",Json(nullptr));
+            const auto& expected=step.at("expectReason");
+            const bool ok=observed==expected;
+            passed=passed && ok;
+            checks.push_back({{"ok",ok},{"expected",expected},{"actual",observed},{"field","diagnostic.reason"}});
+        }
         const auto pos=scene.entities[scene.actor].position;
         result["position"]={pos.x,scene.terrain.height(pos.x,pos.z)+pos.y,pos.z};
         result["tick"]=play.tick();

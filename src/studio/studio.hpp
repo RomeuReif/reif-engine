@@ -104,6 +104,8 @@ public:
     std::string interact(Scene& scene,const std::string& target={});
     std::string interact(Scene& scene,const std::string& target,Json& inventory);
     Json state(const Scene& scene) const;
+    Json explain(const Scene& scene,const std::string& target) const;
+    Json explain(const Scene& scene,const std::string& target,const Json& inventory) const;
     Json checkpoint(const Scene& scene) const;
     void restoreCheckpoint(Scene& scene,const Json& checkpoint);
     bool advance(Scene& scene,int ticks);
@@ -124,7 +126,14 @@ private:
     struct DropState {
         std::int64_t spawnTick=-1;
     };
-    bool inReach(const Scene& scene,int index) const;
+    struct Access {
+        const char* denial=nullptr;
+        std::optional<float> distance, clearance;
+    };
+    Json objectState(const Scene& scene,std::size_t index) const;
+    Access inspectAccess(const Scene& scene,int index) const;
+    const char* ruleDenial(const Scene& scene,int index,const Json& inventory) const;
+    int select(const Scene& scene,const std::string& target) const;
     bool spawnDue(Scene& scene);
     std::string hitNpc(Scene& scene,int id);
     std::vector<Entity> authored_;
@@ -139,6 +148,7 @@ private:
     bool complete_=false;
 };
 Json playMoves(Scene& scene,PlaySession& session,const fs::path& script);
+Json playMoves(Scene& scene,PlaySession& session,const Json& commands);
 struct Document { fs::path path; Json data; Scene scene; std::string revision; };
 Document load(const fs::path& path);
 Scene parse(const Json& data, const fs::path& base);

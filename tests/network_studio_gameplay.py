@@ -61,13 +61,17 @@ def exercise(server_binary, client_binary, mcp, source, output, backend):
 
     def act(agent, target, expected):
         response = agent.call("studio_use",target=target)
-        assert response["event"] == expected, response
+        assert response["event"] == expected and response["diagnostic"]["reason"] == "ready", response
         events.append(expected)
         return response["state"]
 
-    def deny(agent, target, expected):
+    def deny(agent, target, expected, reason):
         response = agent.call("studio_use",target=target,okay=False)
         assert not response["ok"] and response["event"] == expected, response
+        diagnostic = response["diagnostic"]
+        assert diagnostic["reason"] == reason and not diagnostic["available"], response
+        assert diagnostic["tick"] == response["state"]["studio"]["tick"]
+        return diagnostic
 
     def capture(agent,label):
         if backend=="none":
@@ -85,8 +89,9 @@ def exercise(server_binary, client_binary, mcp, source, output, backend):
             start()
             alice,bob=connect(player),connect(watcher)
             bob.move(watcher,config["gateApproach"])
-            deny(bob,"service_gate","requires_item")
-            deny(bob,"radio","requires_item")
+            gate = deny(bob,"service_gate","requires_item","requires_item")
+            assert gate["requirements"]["item"] == {"id":"service_key","owned":0}
+            deny(bob,"radio","requires_item","requires_item")
             for _ in range(10):
                 bob.call("input",axes=[0,-1])
                 time.sleep(.053)
@@ -102,7 +107,7 @@ def exercise(server_binary, client_binary, mcp, source, output, backend):
             act(alice,"service_gate","door_opened")
             assert bob.state()["studio"]["objects"]["service_gate"]["state"]=="open"
             alice.move(player,config["guardApproach"])
-            deny(alice,"field_drop","target_unavailable")
+            deny(alice,"field_drop","target_unavailable","drop_pending")
             death=act(alice,"guard","npc_defeated")["studio"]["objects"]
             assert death["field_drop"]["state"]=="scheduled"
             assert not death["field_drop"]["visible"]
@@ -120,7 +125,7 @@ def exercise(server_binary, client_binary, mcp, source, output, backend):
             capture(alice,"02-drop-spawned")
             act(alice,"field_drop","item_collected")
             assert not bob.state()["studio"]["objects"]["field_drop"]["visible"]
-            deny(alice,"field_drop","target_unavailable")
+            deny(alice,"field_drop","target_unavailable","already_collected")
             act(alice,"radio","mission_completed")
 
             assert events==config["expectedEvents"]

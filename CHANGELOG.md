@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.13.0 · Diagnóstico de interações
+
+- Playtests, replays e respostas do servidor dedicado expõem o motivo de cada recusa de interação suportada.
+- O MCP consegue associar patch aplicado, diagnóstico por tick, asserções, estado final e captura em um relatório JSON.
+
 ## 1.12.0 · Regras do Studio no servidor
 
 - Cena editada por MCP usa a mesma simulação de interações no playtest local e no servidor dedicado.

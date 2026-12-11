@@ -59,7 +59,7 @@ int main(int argc,char* argv[]) {
             if(command=="simulate" && argc==4) {
                 auto doc=load(argv[2]);
                 PlaySession session(doc.scene);
-                const auto result=playMoves(doc.scene,session,argv[3]);
+                const auto result=playMoves(doc.scene,session,std::filesystem::path(argv[3]));
                 emit(result);
                 return result.at("ok")==true?0:1;
             }

@@ -250,7 +250,7 @@ private:
         if(state_.at("players").at(player).at("health")==0) return reply(false,"player is dead");
         const auto checkpoint=studio_->checkpoint();
         auto next=state_;
-        const auto event=studio_->interact(next.at("players"),player,target);
+        auto [event,diagnostic]=studio_->interact(next.at("players"),player,target);
         const bool changed=event=="door_opened" || event=="door_closed" || event=="supply_collected" ||
             event=="item_collected" || event=="container_opened" || event=="mission_completed" ||
             event=="npc_hit" || event=="npc_defeated" || event=="hazard_extinguished";
@@ -260,6 +260,7 @@ private:
         }
         auto result=changed?reply():reply(false,event);
         result["event"]=event;
+        result["diagnostic"]=std::move(diagnostic);
         return result;
     }
 

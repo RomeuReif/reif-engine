@@ -1,0 +1,16 @@
+[
+  {"op":"inspect","target":"not_in_scene","expectReason":"unknown_target"},
+  {"op":"inspect","target":"blocked_item","expectReason":"occluded"},
+  {"op":"use","target":"blocked_item","expectEvent":"target_unavailable","expectReason":"occluded"},
+  {"op":"inspect","target":"loot_bag","expectReason":"drop_pending"},
+  {"op":"wait","ticks":12},
+  {"op":"use","target":"npc","expectEvent":"npc_defeated","expectReason":"ready"},
+  {"op":"inspect","target":"loot_bag","expectReason":"drop_scheduled"},
+  {"op":"wait","ticks":299},
+  {"op":"inspect","target":"loot_bag","expectReason":"drop_scheduled"},
+  {"op":"wait","ticks":1},
+  {"op":"inspect","target":"loot_bag","expectReason":"ready"},
+  {"op":"use","target":"loot_bag","expectEvent":"item_collected","expectReason":"ready"},
+  {"op":"inspect","target":"loot_bag","expectReason":"already_collected"},
+  {"op":"assert","path":"/player/inventory/supply","equals":1}
+]

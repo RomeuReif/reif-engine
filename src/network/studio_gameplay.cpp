@@ -6,13 +6,21 @@ using studio::Json;
 using studio::Vec;
 StudioGameplay::StudioGameplay(const Level& level):scene_(level.scene.scene),play_(scene_) {}
 
-std::string StudioGameplay::interact(Json& players,const std::string& player,const std::string& target) {
+StudioGameplay::InteractionResult StudioGameplay::interact(Json& players,const std::string& player,const std::string& target) {
     auto& actor=players.at(player);
     const auto& pos=actor.at("position");
     scene_.entities[scene_.actor].position={pos.at(0).get<float>(),0,pos.at(1).get<float>()};
     const auto before=checkpoint();
+    auto diagnostic=play_.explain(scene_,target,actor.at("inventory"));
     const auto event=play_.interact(scene_,target,actor.at("inventory"));
-    if(event!="door_opened" && event!="door_closed") return event;
+    if(event!="door_opened" && event!="door_closed" && event!="door_obstructed")
+        return {event,std::move(diagnostic)};
+    const auto obstructed=[&] {
+        diagnostic["reason"]="door_obstructed";
+        diagnostic["available"]=false;
+        return InteractionResult{"door_obstructed",std::move(diagnostic)};
+    };
+    if(event=="door_obstructed") return obstructed();
     const auto door=std::ranges::find(scene_.entities,target,&studio::Entity::id)-scene_.entities.begin();
     for(const auto& [name,other]:players.items()) {
         if(name==player || other.at("health")==0) continue;
@@ -23,10 +31,10 @@ std::string StudioGameplay::interact(Json& players,const std::string& player,con
             return box.entity==door && studio::colliderOccupiesCharacter(box,foot);
         })) {
             restore(before);
-            return "door_obstructed";
+            return obstructed();
         }
     }
-    return event;
+    return {event,std::move(diagnostic)};
 }
 
 Vec StudioGameplay::move(Vec from,Vec delta) {

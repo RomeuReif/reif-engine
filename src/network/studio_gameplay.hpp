@@ -5,7 +5,11 @@ namespace reif::net {
 class StudioGameplay {
 public:
     explicit StudioGameplay(const Level& level);
-    std::string interact(studio::Json& players,const std::string& player,const std::string& target);
+    struct InteractionResult {
+        std::string event;
+        studio::Json diagnostic;
+    };
+    InteractionResult interact(studio::Json& players,const std::string& player,const std::string& target);
     studio::Vec move(studio::Vec from,studio::Vec delta);
     void advance();
     studio::Json checkpoint() const;

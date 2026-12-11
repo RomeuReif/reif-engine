@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.12.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.13.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
