@@ -1,4 +1,4 @@
-# Reif Engine · 1.13
+# Reif Engine · 1.14
 
 Runtime C++20 escrito para o projeto. SDL3 fornece janela, entrada e desenho, e nlohmann/json fornece leitura de JSON. O executável **engine** roda a amostra 2D de movimento do M0. **survival** roda **Linha do Vale**, uma demo original de sobrevivência em primeira pessoa.
 
@@ -75,10 +75,11 @@ A [Fase 1.1](PHASE_11.md) integra o servidor ao cliente 3D e inclui replay de do
 - [1.3 · Protocolo de benchmark OpenGL e estado da medição em hardware](PHASE_13.md)
 - [1.4 · Loop de sobrevivência multiplayer](PHASE_14.md)
 - [1.5 · Resultados de autonomia e comandos de reprodução](PHASE_15.md)
-- [1.6 · Medição em GPU física](PHASE_16.md) — duas medições físicas pendentes. Controle Mesa llvmpipe (software) com **133,24 FPS médios** e **18,58 ms de p95** a 1280×720.
+- [1.6 · Medição em GPU física](PHASE_16.md) — GTX 1650 e Radeon integrada do 5600GT aguardando medição. Controle Mesa llvmpipe (software) com **133,24 FPS médios** e **18,58 ms de p95** a 1280×720.
 - [1.8 · Inventário, condições de interação e colisão no Studio](PHASE_18.md)
 - [1.9 · Patrulha de NPC, drop por evento e checkpoints de replay](PHASE_19.md)
 - [1.10 · Missões persistentes e portões no servidor multiplayer](PHASE_110.md)
 - [1.11 · Missão com sobrevivência, morte e respawn persistentes](PHASE_111.md)
 - [1.12 · Cenas e regras do Studio no servidor dedicado](PHASE_112.md)
 - [1.13 · Diagnóstico de interações e relatórios de replay via MCP](PHASE_113.md)
+- [1.14 · Correção de missões por MCP com replays antes da aplicação](PHASE_114.md)

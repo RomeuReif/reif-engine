@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.14.0 · Correção de missões no MCP
+
+- `studio_verify` testa uma transação em preview com replays independentes e registra asserções, capturas e estado por caso.
+- O caso do caixa-forte demonstra a correção de um colisor e rejeita uma alteração que permitiria abrir o portão sem a chave.
+- O coletor de GPU valida o adaptador OpenGL informado sem mudar a cena, o renderer ou as métricas do benchmark de referência.
+
 ## 1.13.0 · Diagnóstico de interações
 
 - Playtests, replays e respostas do servidor dedicado expõem o motivo de cada recusa de interação suportada.

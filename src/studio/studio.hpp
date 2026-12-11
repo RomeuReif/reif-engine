@@ -151,6 +151,7 @@ Json playMoves(Scene& scene,PlaySession& session,const fs::path& script);
 Json playMoves(Scene& scene,PlaySession& session,const Json& commands);
 struct Document { fs::path path; Json data; Scene scene; std::string revision; };
 Document load(const fs::path& path);
+Document load(const fs::path& path,const std::string& source);
 Scene parse(const Json& data, const fs::path& base);
 Mesh loadObj(const fs::path& path);
 Mesh loadMesh(const fs::path& path);

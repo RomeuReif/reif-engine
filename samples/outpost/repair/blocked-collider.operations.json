@@ -1,0 +1,4 @@
+[
+  {"op":"add","id":"shed_support","label":"Apoio do galpão","asset":"porta.obj","position":[-5.98,0,-0.93]},
+  {"op":"transform","entity":"shed_support","solid":true,"collisionBoxes":[{"min":[0,0,-0.10],"max":[2.00,2,0.10]}]}
+]

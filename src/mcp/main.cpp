@@ -116,6 +116,11 @@ Json tools() {
     result.push_back(description("studio_play","Replay Studio gameplay and optionally save a report for an applied transaction",
         {{"scene",file},{"replay",file},{"transaction",file},
          {"capture",{{"enum",{"first","third","none"}}}}},{"scene","replay"}));
+    const Json replayCase={{"type","object"},{"properties",{{"replay",file},
+        {"capture",{{"enum",{"first","third","none"}}}}}},{"required",{"replay"}},{"additionalProperties",false}};
+    result.push_back(description("studio_verify","Verify a pending Studio patch against multiple independent replays before apply",
+        {{"transaction",file},{"cases",{{"type","array"},{"minItems",1},{"maxItems",8},{"items",replayCase}}}},
+        {"transaction","cases"}));
     result.push_back(description("studio_validate","Run a 3D world replay, optional capture and transaction verification",
         {{"world",file},{"replay",file},{"transaction",file},{"backend",{{"enum",{"cpu","gpu","auto","none"}}}}},{"world","replay"}));
 #endif
@@ -172,6 +177,7 @@ public:
             return studio::PlaySession(doc.scene).explain(doc.scene,args.at("target").get<std::string>());
         }
         if (name == "studio_play") return studioPlay(args);
+        if (name == "studio_verify") return studioVerify(args);
         if (name == "studio_capture") {
 #ifdef ENGINE_WITH_VIDEO
             const auto doc=studio::load(scenePath(args));
@@ -316,9 +322,6 @@ private:
     Json studioPlay(const Json& args) {
         const auto scene=scenePath(args);
         const auto replay=resolve(args.at("replay").get<std::string>());
-        const auto camera=args.value("capture",std::string("none"));
-        if(camera!="none" && camera!="first" && camera!="third")
-            throw std::runtime_error("capture must be first, third or none");
         std::unique_ptr<SceneLock> lock;
         Json record;
         if(args.contains("transaction")) {
@@ -330,10 +333,22 @@ private:
             if(read(scene)!=read(directory/"staged.json"))
                 throw std::runtime_error("transaction is not applied to the current scene revision");
         }
-        auto doc=studio::load(scene);
+        auto result=studioReplay(studio::load(scene),replay,args.value("capture",std::string("none")),record);
+        state_=result.at("state");
+        return result;
+    }
+
+    Json studioReplay(studio::Document doc,const fs::path& replay,const std::string& camera,
+                      const Json& record,bool preview=false) {
+        if(camera!="none" && camera!="first" && camera!="third")
+            throw std::runtime_error("capture must be first, third or none");
         studio::PlaySession session(doc.scene);
         const auto commands=Json::parse(read(replay));
         auto result=studio::playMoves(doc.scene,session,commands);
+        if(preview && result.at("checks").empty()) {
+            result["ok"]=false;
+            result["error"]="replay contains no assertions";
+        }
         result["capture"]={{"status",camera=="none"?"skipped":"unavailable"}};
 #ifdef ENGINE_WITH_VIDEO
         if(camera!="none") {
@@ -344,15 +359,56 @@ private:
         }
 #endif
         if(!record.is_null()) {
-            const auto output=resolve(fs::path(".reif-mcp/artifacts")/(newId()+".json"));
             result["sceneRevision"]=doc.revision;
             result["replay"]={{"file",replay.lexically_relative(root_).generic_string()},{"commands",commands}};
-            result["edit"]=std::move(record);
-            result["report"]=output.lexically_relative(root_).generic_string();
-            fs::create_directories(output.parent_path());
-            write(output,result.dump(2)+"\n");
+            result["edit"]=record;
+            if(preview) result["mode"]="preview";
+            saveStudioReport(result);
         }
-        state_=result.at("state");
+        return result;
+    }
+
+    void saveStudioReport(Json& result) {
+        const auto output=resolve(fs::path(".reif-mcp/artifacts")/(newId()+".json"));
+        result["report"]=output.lexically_relative(root_).generic_string();
+        fs::create_directories(output.parent_path());
+        write(output,result.dump(2)+"\n");
+    }
+
+    Json studioVerify(const Json& args) {
+        const auto& cases=args.at("cases");
+        if(!cases.is_array() || cases.empty() || cases.size()>8)
+            throw std::runtime_error("expected between 1 and 8 replay cases");
+        const auto directory=transactionDirectory(args.at("transaction").get<std::string>());
+        const auto record=Json::parse(read(directory/"record.json"));
+        if(record.at("kind")!="studio")
+            throw std::runtime_error("expected a Studio transaction");
+        const auto scene=scenePath(record);
+        const SceneLock lock(scene,".studio-lock");
+        if(read(scene)!=read(directory/"backup.json"))
+            throw std::runtime_error("revision conflict: scene no longer matches the preview base");
+        const auto doc=studio::load(scene,read(directory/"staged.json"));
+        Json results=Json::array();
+        std::set<fs::path> paths;
+        std::vector<std::pair<fs::path,std::string>> replays;
+        for(const auto& test:cases) {
+            const auto path=resolve(test.at("replay").get<std::string>());
+            if(!paths.insert(path).second) throw std::runtime_error("duplicate replay case");
+            replays.emplace_back(path,test.value("capture",std::string("none")));
+        }
+        bool passed=true;
+        for(const auto& [replay,camera]:replays) {
+            const auto result=studioReplay(doc,replay,camera,record,true);
+            const auto ok=result.at("ok").get<bool>();
+            Json summary={{"ok",ok},{"replay",replay.lexically_relative(root_).generic_string()},{"report",result.at("report")},
+                          {"checks",result.at("checks").size()},{"capture",result.at("capture")}};
+            if(result.contains("error")) summary["error"]=result.at("error");
+            results.push_back(std::move(summary));
+            passed=passed && ok;
+        }
+        Json result={{"ok",passed},{"mode","preview"},{"sceneRevision",doc.revision},
+                     {"edit",record},{"cases",std::move(results)}};
+        saveStudioReport(result);
         return result;
     }
 

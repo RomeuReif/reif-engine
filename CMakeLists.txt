@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.13.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.14.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -313,6 +313,11 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "$<TARGET_FILE:reifmcp>" "$<TARGET_FILE:studio>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
             "${CMAKE_CURRENT_BINARY_DIR}/studio-rules-evidence" "${ENGINE_VIDEO}")
     set_tests_properties(mcp_studio_inventory_conditions_and_collision PROPERTIES TIMEOUT 40)
+    add_test(NAME mcp_studio_repair_with_negative_controls
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/studio_repair.py"
+            "$<TARGET_FILE:reifmcp>" "${CMAKE_CURRENT_SOURCE_DIR}/samples/outpost"
+            "${CMAKE_CURRENT_BINARY_DIR}/studio-repair-evidence" "${ENGINE_VIDEO}")
+    set_tests_properties(mcp_studio_repair_with_negative_controls PROPERTIES TIMEOUT 40)
 endif()
 
 if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)

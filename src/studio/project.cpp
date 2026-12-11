@@ -394,7 +394,10 @@ Scene parse(const Json& j,const fs::path& base) {
 }
 
 Document load(const fs::path& path) {
-    const auto source=read(path);
+    return load(path,read(path));
+}
+
+Document load(const fs::path& path,const std::string& source) {
     auto data=Json::parse(source);
     auto scene=parse(data,path.parent_path());
     return {path,std::move(data),std::move(scene),fingerprint(source)};
