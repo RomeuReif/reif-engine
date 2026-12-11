@@ -33,12 +33,18 @@ Quest::Quest(const Level& level):level_(level) {
 
 void Quest::seed(Json& save) const { save["quest"]=definition_; }
 
-void Quest::bindInventory(Json& actor,Json& corpseInventory) const {
+Json Quest::extractBoundItems(Json& inventory) {
+    auto bound=Json::object();
     for(const char* item:{key,rewardItem}) {
-        if(!corpseInventory.contains(item)) continue;
-        actor.at("inventory")[item]=corpseInventory.at(item);
-        corpseInventory.erase(item);
+        if(!inventory.contains(item)) continue;
+        bound[item]=inventory.at(item);
+        inventory.erase(item);
     }
+    return bound;
+}
+
+bool Quest::gateClosed(const Json& state) {
+    return state.contains("quest") && state.at("quest").at("gate").at("open")==false;
 }
 
 void Quest::addPlayer(Json& save,const std::string& name) const {

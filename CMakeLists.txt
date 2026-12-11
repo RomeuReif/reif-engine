@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(engine_survival VERSION 1.10.0 LANGUAGES C CXX)
+project(engine_survival VERSION 1.11.0 LANGUAGES C CXX)
 
 include(FetchContent)
 include(CTest)
@@ -331,4 +331,14 @@ if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
             "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/quest.replay.json"
             "${CMAKE_CURRENT_BINARY_DIR}/network-quest-evidence" "${multiplayer_backend}")
     set_tests_properties(world_network_quest_key_gate_and_restart PROPERTIES TIMEOUT 55)
+endif()
+
+if(ENGINE_PHYSICS AND BUILD_TESTING AND Python3_Interpreter_FOUND)
+    add_test(NAME world_survival_quest_death_respawn_and_restart
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/network_survival_quest.py"
+            "$<TARGET_FILE:reifnet>" "$<TARGET_FILE:world>" "$<TARGET_FILE:reifmcp>"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival-quest.world.json"
+            "${CMAKE_CURRENT_SOURCE_DIR}/samples/network/survival-quest.replay.json"
+            "${CMAKE_CURRENT_BINARY_DIR}/survival-quest-evidence" "${multiplayer_backend}")
+    set_tests_properties(world_survival_quest_death_respawn_and_restart PROPERTIES TIMEOUT 55)
 endif()

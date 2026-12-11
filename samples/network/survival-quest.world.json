@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scene": "../outpost/scene.json",
+  "clock": {"hour": 14, "hoursPerSecond": 0},
+  "entities": [],
+  "multiplayer": {
+    "spawns": [[-5.65,-0.45],[-2.95,-0.45]],
+    "loot": [-4.3,-1.9],
+    "base": [-1.85,-2.25],
+    "respawnMs": 120000
+  },
+  "quest": {
+    "giver": [-4.55,0.5],
+    "targets": [[-5.2,-1.35],[-3.0,-1.45]],
+    "gate": [-1.25,-2.45],
+    "reward": [-1.25,-3.50]
+  },
+  "survival": {
+    "stash": [-4.35,0.45],
+    "infected": [2.1,-0.75],
+    "drainEvery": 20,
+    "hungerDrain": 3,
+    "thirstDrain": 4,
+    "attackEvery": 7,
+    "respawnTicks": 14,
+    "infectedDamage": 38
+  }
+}

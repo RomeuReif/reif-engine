@@ -118,8 +118,9 @@ Json tools() {
 #endif
     result.push_back(description("survival_validate_save","Validate the multiplayer survival loop and compare persisted snapshots",
         {{"save",file},{"before",file},{"player",file},{"observer",file}},{"save","player","observer"}));
-    result.push_back(description("quest_validate_save","Inspect persisted quest progression, inventory and optional restart equivalence",
-        {{"save",file},{"before",file},{"player",file},{"expectedState",{{"enum",{"not_started","in_progress","ready","completed"}}}}},
+    result.push_back(description("quest_validate_save","Inspect quest progression, inventory, optional respawn evidence and restart equivalence",
+        {{"save",file},{"before",file},{"player",file},{"expectedLife",{{"type","integer"},{"minimum",2}}},
+         {"expectedState",{{"enum",{"not_started","in_progress","ready","completed"}}}}},
         {"save","player"}));
     return result;
 }
@@ -491,6 +492,30 @@ private:
         if(args.contains("before")) {
             const auto before=Json::parse(read(resolve(args.at("before").get<std::string>())));
             checks["restartPreserved"]=before==save;
+        }
+        if(args.contains("expectedLife")) {
+            const auto& life=args.at("expectedLife");
+            if(!life.is_number_integer() || life<2 || life>1'000'000)
+                throw std::runtime_error("expectedLife must be in [2,1000000]");
+            const auto& actor=save.at("players").at(player);
+            const auto corpseId=player+"."+std::to_string(life.get<int>()-1);
+            const auto& bodies=save.at("bodies");
+            bool infectedDeath=false, respawn=false;
+            for(const auto& event:save.at("survival").at("events")) {
+                if(event.at("player")!=player) continue;
+                if(event.at("type")=="death" && event.at("details").value("body",std::string{})==corpseId)
+                    infectedDeath=event.at("details").at("cause")=="infected";
+                if(infectedDeath && event.at("type")=="respawn" && event.at("details").at("life")==life)
+                    respawn=true;
+            }
+            checks["survivalLife"]=actor.at("life")==life && actor.at("health")>0 && respawn;
+            checks["previousCorpseExists"]=bodies.contains(corpseId);
+            bool boundItemsAbsent=false;
+            if(bodies.contains(corpseId)) {
+                const auto& corpseItems=bodies.at(corpseId).at("inventory");
+                boundItemsAbsent=corpseItems.value("quest_key",0)==0 && corpseItems.value("quest_reward",0)==0;
+            }
+            checks["noBoundQuestItemsInCorpse"]=boundItemsAbsent;
         }
         bool ok=true;
         for(const auto& check:checks) ok=ok && check==true;

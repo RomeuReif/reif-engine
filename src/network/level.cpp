@@ -39,8 +39,7 @@ Level::Level(const studio::fs::path& file) {
     const auto& rules = world.at("multiplayer");
     survival=world.value("survival",Json(nullptr));
     quest=world.value("quest",Json(nullptr));
-    if(!quest.is_null() && (!quest.is_object() || !survival.is_null()))
-        throw std::runtime_error("quest requires an object in a sector without survival mode");
+    if(!quest.is_null() && !quest.is_object()) throw std::runtime_error("quest must be an object");
     const auto& starts = rules.at("spawns");
     if (!starts.is_array() || starts.size() != spawns.size()) throw std::runtime_error("expected two spawn points");
     for (std::size_t i = 0; i < spawns.size(); ++i) spawns[i] = point(starts[i]);

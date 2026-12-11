@@ -213,7 +213,7 @@ public:
     }
 
 private:
-    bool gateClosed() const { return quest_ && state_.at("quest").at("gate").at("open")==false; }
+    bool gateClosed() const { return reif::net::Quest::gateClosed(state_); }
     int baseLevel() const { return state_.at("bases").at("camp").value("level",0); }
 
     Json reply(bool ok=true,const std::string& error={}) const {
@@ -385,8 +385,8 @@ private:
             target["health"]=std::max(0,was-amount);
             if(was>0 && target.at("health")==0) {
                 next.at("bodies")[id]={{"position",target.at("position")},{"inventory",target.at("inventory")}};
-                target["inventory"]=Json::object();
-                if(quest_) quest_->bindInventory(target,next.at("bodies").at(id).at("inventory"));
+                target["inventory"]=quest_?reif::net::Quest::extractBoundItems(next.at("bodies").at(id).at("inventory")):
+                    Json::object();
             }
         } else if(type=="vehicle" || type=="base") {
             const auto condition=event.at("value").get<int>();

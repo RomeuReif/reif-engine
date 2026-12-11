@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.11.0 · Sobrevivência e missão integradas
+
+- Quest persistente convive com necessidades, infectado, corpo, stash e respawn.
+- Dois reinícios forçados verificam a conservação de itens da missão e o progresso no MCP.
+
 ## 1.10.0 · Missões persistentes no multiplayer
 
 - Progresso individual, recompensas únicas e portão compartilhado com colisão autoritativa.

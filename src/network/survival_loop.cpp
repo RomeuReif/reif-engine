@@ -1,4 +1,5 @@
 #include "survival_loop.hpp"
+#include "quest.hpp"
 
 #include <algorithm>
 #include <stdexcept>
@@ -50,8 +51,9 @@ void SurvivalLoop::record(Json& state,const std::string& event,const std::string
 void SurvivalLoop::spawn(Json& state,const std::string& name,Vec start,bool respawn) const {
     auto& actor=state["players"][name];
     const auto life=(actor.is_object()?actor.value("life",0):0)+1;
+    auto inventory=respawn && state.contains("quest")?Quest::extractBoundItems(actor.at("inventory")):Json::object();
     actor={{"position",coordinates(start)},{"yaw",180},{"health",100},{"hunger",100},{"thirst",100},
-           {"life",life},{"respawnAtTick",0},{"inventory",Json::object()}};
+           {"life",life},{"respawnAtTick",0},{"inventory",std::move(inventory)}};
     record(state,respawn?"respawn":"spawn",name,{{"life",life}});
 }
 
@@ -69,7 +71,8 @@ void SurvivalLoop::damage(Json& state,const std::string& name,int amount,const s
     if(health!=0) return;
     const auto id=name+"."+actor.at("life").dump();
     state.at("bodies")[id]={{"position",actor.at("position")},{"inventory",actor.at("inventory")},{"owner",name}};
-    actor["inventory"]=Json::object();
+    actor["inventory"]=state.contains("quest")?Quest::extractBoundItems(state.at("bodies").at(id).at("inventory")):
+        Json::object();
     actor["respawnAtTick"]=state.at("survival").at("tick").get<std::uint64_t>()+respawnTicks_;
     record(state,"death",name,{{"cause",cause},{"body",id}});
 }
@@ -82,6 +85,7 @@ bool SurvivalLoop::step(Json& state,const std::vector<std::string>& active) cons
     survival["tick"]=tick;
     const auto baseLevel=state.at("bases").at("camp").value("level",0);
     const auto position=level_.point(infected.at("position"));
+    const bool gateClosed=Quest::gateClosed(state);
     std::string nearest;
     Vec target{};
     float radius=2.35f;
@@ -105,9 +109,9 @@ bool SurvivalLoop::step(Json& state,const std::vector<std::string>& active) cons
     const Vec direction=studio::unit({target.x-position.x,0,target.z-position.z});
     infected["yaw"]=std::atan2(direction.x,direction.z)*57.2957795f;
     if(radius>.73f) {
-        infected["position"]=coordinates(level_.move(position,direction*.10f,baseLevel));
+        infected["position"]=coordinates(level_.move(position,direction*.10f,baseLevel,gateClosed));
     } else if(tick>=infected.at("attackAfter").get<std::uint64_t>() &&
-              level_.reachable(position,target,.86f,baseLevel)) {
+              level_.reachable(position,target,.86f,baseLevel,gateClosed)) {
         infected["attackAfter"]=tick+attackEvery_;
         damage(state,nearest,damage_,"infected");
     }
@@ -140,7 +144,8 @@ std::optional<std::string> SurvivalLoop::action(Json& state,const std::string& n
         return {};
     }
     if(op!="stash") return "unknown survival action";
-    if(!level_.reachable(level_.point(actor.at("position")),stash_,1.9f,state.at("bases").at("camp").value("level",0)))
+    if(!level_.reachable(level_.point(actor.at("position")),stash_,1.9f,state.at("bases").at("camp").value("level",0),
+                         Quest::gateClosed(state)))
         return "stash is out of reach";
     const auto kind=request.at("item").get<std::string>();
     if(kind!="supply" && kind!="food" && kind!="water") return "unknown item kind";

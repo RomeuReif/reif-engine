@@ -9,7 +9,8 @@ public:
     struct Action { bool accepted, changed; std::string feedback; };
     void seed(studio::Json& save) const;
     void validate(const studio::Json& save) const;
-    void bindInventory(studio::Json& actor,studio::Json& corpseInventory) const;
+    static studio::Json extractBoundItems(studio::Json& inventory);
+    static bool gateClosed(const studio::Json& state);
     void addPlayer(studio::Json& save,const std::string& name) const;
     Action interact(studio::Json& save,const std::string& name,const std::string& target) const;
 private:
